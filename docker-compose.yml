@@ -62,7 +62,9 @@ services:
   web:
     build:
       context: ./frontend
-      dockerfile: Dockerfile
+      # Dockerfile is the production nginx image (Railway); the dev server lives
+      # in Dockerfile.dev so a compose run keeps hot reload.
+      dockerfile: Dockerfile.dev
     image: sial-website/frontend:dev
     container_name: sial-web
     environment:

@@ -1,0 +1,14 @@
+# Railway service: frontend (CRM dashboard SPA).
+# In the Railway UI set Root Directory = /frontend; Railway picks this file up
+# as the service config. The image is the production nginx build (Dockerfile),
+# so nothing here needs a start command.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+watchPatterns = ["/frontend/**"]
+
+[deploy]
+healthcheckPath = "/"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5

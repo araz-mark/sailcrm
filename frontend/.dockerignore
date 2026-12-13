@@ -2,6 +2,9 @@ node_modules
 dist
 .git
 .gitignore
+# The parked clone of an unrelated repo (was frontend/.git): history only, and
+# it would be shipped into the image as dead weight otherwise.
+.git-aerosolar-backup
 .env
 .env.local
 .env.*.local
