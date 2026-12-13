@@ -1,9 +1,9 @@
 # SPA host for the CRM dashboard (crm.sial-accountants.co.uk).
-# ${PORT} is substituted at container start by the nginx image entrypoint
-# (envsubst over /etc/nginx/templates/*.template), so the same image works on
-# Railway (PORT injected) and under a plain `docker run -p 8080:8080`.
+# __LISTEN__ is replaced at container start by docker-entrypoint.d/40-listen-port.sh
+# with one `listen` directive per candidate port (Railway's $PORT, 8080, 5173,
+# 80), so a mismatched Railway target port cannot produce a 502.
 server {
-    listen ${PORT};
+    __LISTEN__
     server_name _;
 
     root /usr/share/nginx/html;

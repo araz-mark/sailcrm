@@ -34,11 +34,14 @@ RUN npm run build
 
 FROM nginx:1.27-alpine
 
-# Railway injects PORT; the official image's entrypoint runs envsubst over
-# /etc/nginx/templates/*.template at startup, so the listener follows it.
+# Railway injects PORT, and the official entrypoint runs envsubst over
+# /etc/nginx/templates/*.template at startup. 40-listen-port.sh then turns the
+# template's __LISTEN__ placeholder into one listener per candidate port, so the
+# container answers on Railway's target port whatever it is set to.
 ENV PORT=8080
 
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --chmod=755 docker-entrypoint.d/40-listen-port.sh /docker-entrypoint.d/40-listen-port.sh
 
 COPY --from=build /app/dist /usr/share/nginx/html
 
