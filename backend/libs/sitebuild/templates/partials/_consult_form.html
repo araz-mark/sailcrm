@@ -1,0 +1,111 @@
+{# Question card in the page hero of every sector and service page.
+
+   Two shapes, chosen by the page:
+
+   1. Inline (the default) - the shared contact form (partials/_contact_form.html)
+      sits in the card itself, so a visitor types the question and sends it with
+      no click in between. The card is deliberately just a badge plus the
+      fields: a headline and a supporting line used to sit between them but
+      pushed the card to about twice the height of the hero copy next to it.
+
+   2. Button and dialog - a page that sets `consult_modal` gets the button
+      "Submit your question" instead, which opens the same form in a <dialog>.
+      Only the deadline-campaign page (pages/tax-returns.html) opts in, because
+      its card leads with a video and the form underneath it would double the
+      height of the hero.
+
+   Either shape posts the same fields to the same CRM intake route as /contact/
+   - site.json api.base_url + api.lead_endpoint - so the sector pages and the
+   contact page cannot drift apart. Handler: website/assets/js/forms.js (the
+   lead-form handler submits, its last IIFE owns the dialog).
+
+   Optional video, set on the lines BEFORE the include: `consult_video_src` plus
+   `consult_video_poster` and optionally `consult_video_title` swaps the badge
+   for a click-to-play still. The player is emitted as a dialog next to the
+   card, so the card carries no YouTube chrome and no third-party request until
+   play is pressed. Handler: website/assets/js/video.js.
+
+   The source page is rendered by Jinja (page.path) instead of being guessed in
+   JS, which keeps attribution correct even when a page is reached through a
+   redirect. #}
+<div class="consult-card {% if consult_modal %}consult-card--promo{% else %}consult-card--form{% endif %}">
+  {% if consult_video_src %}
+  <div class="hero-video">
+    <button class="hero-video__play" type="button"
+            data-video-open
+            aria-haspopup="dialog"
+            aria-controls="videoModal">
+      <img class="hero-video__poster" src="{{ consult_video_poster }}"
+           alt="" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="hero-video__play-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      </span>
+      <span class="sr-only">Play the video: {{ consult_video_title|default('Watch the video') }}</span>
+    </button>
+  </div>
+  {% if not consult_modal %}
+  {# The video replaced the visible heading, so the form still needs a name of
+     its own for screen readers. #}
+  <h2 class="sr-only" id="consult-card-title">Ask us a question</h2>
+  {% endif %}
+  {% else %}
+  {# The badge is the only visible label the card carries. In the inline shape
+     it also names the form, since no heading sits above the fields. #}
+  <p class="consult-card__badge"{% if not consult_modal %} id="consult-card-title"{% endif %}>
+    <span class="consult-card__badge-dot" aria-hidden="true"></span>Share your query
+  </p>
+  {% endif %}
+
+  {% if consult_modal %}
+  <button class="btn consult-card__cta" type="button"
+          data-consult-open
+          aria-haspopup="dialog"
+          aria-controls="consultModal">
+    Submit your question
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+  </button>
+  {% else %}
+  {% set contact_form_key = "free_consultation" %}
+  {% set contact_form_labelledby = "consult-card-title" %}
+  {% set contact_form_submit = "Submit your question" %}
+  {% include "partials/_contact_form.html" %}
+  {% endif %}
+</div>
+
+{% if consult_modal %}
+<dialog class="profile-modal consult-modal" id="consultModal" aria-labelledby="consult-modal-title">
+  <div class="profile-modal__panel enquiry-panel consult-modal__panel">
+    <button class="profile-modal__close" type="button" data-consult-close aria-label="Close the question form">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h2 class="enquiry-panel__title" id="consult-modal-title">Submit your question</h2>
+    <p class="enquiry-panel__note">Tell us a little about you and what you need. It only takes a minute.</p>
+
+    {% set contact_form_key = "free_consultation" %}
+    {% set contact_form_labelledby = "consult-modal-title" %}
+    {% include "partials/_contact_form.html" %}
+  </div>
+</dialog>
+{% endif %}
+
+{% if consult_video_src %}
+<dialog class="profile-modal video-modal" id="videoModal" aria-labelledby="video-modal-title">
+  <div class="profile-modal__panel video-modal__panel">
+    <button class="profile-modal__close video-modal__close" type="button" data-video-close aria-label="Close the video">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h2 class="sr-only" id="video-modal-title">{{ consult_video_title|default('Watch the video') }}</h2>
+    {# The iframe has no src until the play button is pressed, so the page ships
+       no YouTube script or cookie and playback can be stopped on close by
+       removing it again (a hidden dialog keeps the audio running otherwise). #}
+    <div class="video-modal__frame">
+      <iframe class="video-modal__embed" data-video-embed
+              data-src="{{ consult_video_src }}"
+              title="{{ consult_video_title|default('Watch the video') }}"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+    </div>
+  </div>
+</dialog>
+{% endif %}

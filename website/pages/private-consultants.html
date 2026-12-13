@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/medical-accountants/">Medical Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Private Consultants</span>
+      </nav>
+      <p class="page-hero__eyebrow">Medical accountants</p>
+      <h1 class="page-hero__title" id="page-title">Accountants for Consultants in Private Practice</h1>
+      <p class="page-hero__lede">Establishing or growing a private medical practice brings exciting opportunities, but it also introduces additional financial, tax and regulatory responsibilities. Whether you are undertaking your first private consultations alongside your NHS role or managing an established private practice, our specialist accountants help you choose an appropriate business structure, manage your finances and plan tax-efficiently.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Introduction ---------------------------------------------------- -->
+<section class="section" aria-labelledby="intro-title">
+  <div class="wrap intro-split">
+    <p class="eyebrow">Private consultants</p>
+    <h2 class="h2" id="intro-title">Running a private practice alongside your NHS role</h2>
+
+    <div class="intro-split__body">
+      <p class="copy">Most consultants start private work as self-employed, and the income goes on their tax return next to their NHS salary. As private income grows, it is worth reviewing whether a limited company, a shared practice or a different way of paying yourself would leave you better off. We look at the full picture, including your NHS pension, before recommending a change.</p>
+    </div>
+  </div>
+</section>
+
+<!-- How we support --------------------------------------------------- -->
+<section class="section section--mist" id="help" aria-labelledby="help-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">How we support your practice</p>
+        <h2 class="h2" id="help-title">Set up, run, share and plan your private practice</h2>
+      </div>
+    </div>
+
+    <div class="divide-cols divide-cols--rules">
+      <div>
+        <h3>Set up</h3>
+        <p>Registering as self-employed or forming a limited company, HMRC registrations, a business bank account and bookkeeping software from day one.</p>
+      </div>
+      <div>
+        <h3>Run</h3>
+        <p>Bookkeeping, invoicing records, payroll if you employ a secretary or family member, and VAT registration if your medico-legal or other taxable work goes over the threshold.</p>
+      </div>
+      <div>
+        <h3>Share</h3>
+        <p>Advice on sharing income with a spouse or family members properly, and on shared practices with other consultants, so the arrangement stands up if HMRC asks.</p>
+      </div>
+      <div>
+        <h3>Plan</h3>
+        <p>Year-end tax planning, payments on account, pension contributions and planning for when you reduce NHS sessions or retire.</p>
+      </div>
+    </div>
+
+    <p class="copy mt-20">Related: <a href="/services/nhs-pension-services/">NHS pension services</a> &middot; <a href="/services/tax-returns/">Self Assessment tax returns for doctors</a></p>
+  </div>
+</section>
+
+<!-- Structure -------------------------------------------------------- -->
+<section class="section" id="structure" aria-labelledby="structure-title">
+  <div class="wrap">
+    <div class="statement-card">
+      <h2 id="structure-title">Should I set up a limited company for my private practice?</h2>
+      <div>
+        <p>Operating through a limited company can offer tax planning opportunities and greater flexibility in managing private practice income. However, incorporation is not automatically the most tax-efficient option for every consultant.</p>
+        <p class="mt-20">We assess your anticipated profits, personal income requirements, extraction of funds, pension considerations, administrative costs, business risks and longer-term objectives before recommending an appropriate structure.</p>
+        <p class="mt-20"><strong>VAT treatment</strong> depends on the nature and purpose of the medical service, the professional qualifications of the provider and the arrangements under which the service is supplied. Medical care whose principal purpose is the protection, maintenance or restoration of health may qualify for VAT exemption when the relevant conditions are met. Certain medico-legal reports, expert witness services, cosmetic procedures and other services may be standard-rated. We review your services and taxable turnover to establish your VAT obligations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NHS CTA ---------------------------------------------------------- -->
+<section class="section" aria-labelledby="nhs-cta-title">
+  <div class="wrap">
+    <div class="cta-bar">
+      <div>
+        <h2 id="nhs-cta-title">Also work in the NHS?</h2>
+        <p>Your NHS salary, pension and annual allowance are covered on our NHS consultants page. Private income can affect your tax band and your tapered annual allowance, so we always look at both together.</p>
+      </div>
+      <a class="btn btn--primary" href="/sector/accountant-for-hospital-consultants/">Accountants for NHS consultants</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section section--mist" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Private consultants</p>
+      <h2 class="h2" id="faq-title">Private practice tax questions</h2>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>Do I need to complete a tax return if I have private practice income?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Private practice income may create a requirement to register for Self Assessment, depending on the nature and level of the income and your other circumstances. Where you operate through a limited company, the company has its own accounting and Corporation Tax obligations, and income you receive personally may also need to be reported.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How can I reduce my tax liability?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>By claiming every allowable cost, choosing the right structure, using pension contributions where they make sense, and timing income and spending carefully. We plan this before the year ends, not after.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Is private medical work VAT-exempt?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Medical care by a registered professional usually is. Medico-legal reports and expert-witness work generally are not, which can mean registering for VAT.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>When should a consultant form a limited company?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Usually only when private profits are high and you don&rsquo;t need all the income personally. We compare both options with your figures first.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can you work alongside my practice manager or secretary?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We can take records from your practice software, secretary or bookkeeper, and set up a simple monthly routine.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to an accountant for private practice" %}
+    {% set form_intro = "Tell us roughly how your private income is earned and we will recommend the right set-up." %}
+    {% set services = [
+      ("private-practice-set-up", "Private practice set-up"),
+      ("incorporation-advice", "Incorporation advice"),
+      ("vat-registration", "VAT registration"),
+      ("bookkeeping-and-payroll", "Bookkeeping and payroll"),
+      ("self-assessment-tax-return", "Self Assessment tax return"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <p class="copy contact-card__map"><a href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">8 Station Parade, Wanstead &mdash; open in Google Maps &rarr;</a></p>
+      <p class="copy mt-20"><a href="/medical-accountants/">&larr; Back to medical accountants</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/medical-accountants/">Medical Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Trainee Doctors &amp; Registrars</span>
+      </nav>
+      <p class="page-hero__eyebrow">Medical accountants</p>
+      <h1 class="page-hero__title" id="page-title">Accountants for Trainee Doctors and Medical Registrars</h1>
+      <p class="page-hero__lede">As a resident doctor or medical registrar, your career involves changing rotations, different employers, professional training and demanding working hours.</p>
+      <p class="page-hero__lede">Understanding tax codes, professional expense claims, student loan repayments and additional locum income can be challenging. Our specialist medical accountants help you manage your financial affairs with confidence as your medical career progresses.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Introduction ---------------------------------------------------- -->
+<section class="section" aria-labelledby="intro-title">
+  <div class="wrap two-col two-col--aside">
+    <div>
+      <p class="eyebrow">Resident doctors and registrars</p>
+      <h2 class="h2" id="intro-title">Managing your finances as a resident doctor, trainee doctor or registrar</h2>
+      <p class="mt-20"><a class="btn btn--ink" href="#enquiry">Get help with your tax</a></p>
+    </div>
+    <div class="copy">
+      <p>Every rotation can mean a new employer, a new payroll and a new tax code. Many resident doctors overpay tax for months without knowing it, and never claim relief on their professional fees.</p>
+      <p>Reviewing your tax position regularly can help identify potential overpayments, eligible expense claims and unexpected tax liabilities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Six things ------------------------------------------------------- -->
+<section class="section section--mist" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Why resident doctors need specialists</p>
+        <h2 class="h2" id="why-title">Six things resident doctors, trainee doctors and registrars have to juggle</h2>
+      </div>
+    </div>
+
+    <div class="ghost-grid">
+      <div class="ghost-item">
+        <span class="ghost-num">01</span>
+        <h3>Income from more than one place</h3>
+        <p>Your main training post, bank or locum shifts, and sometimes teaching or private work. Each needs to be taxed correctly.</p>
+      </div>
+      <div class="ghost-item">
+        <span class="ghost-num">02</span>
+        <h3>Tax codes and rebates</h3>
+        <p>Changing trusts often leads to emergency or wrong tax codes. We check them and claim back overpaid tax.</p>
+      </div>
+      <div class="ghost-item">
+        <span class="ghost-num">03</span>
+        <h3>Student loans and pension contributions</h3>
+        <p>We check student loan deductions are on the right plan and that pension contributions follow you between employers.</p>
+      </div>
+      <div class="ghost-item">
+        <span class="ghost-num">04</span>
+        <h3>The NHS pension scheme</h3>
+        <p>Your contributions build a valuable pension from the start of training. We explain what you are building and when it may affect your tax later.</p>
+      </div>
+      <div class="ghost-item">
+        <span class="ghost-num">05</span>
+        <h3>Professional subscriptions and examination fees</h3>
+        <p>You may be entitled to tax relief on eligible professional subscriptions, registration fees and certain examination or training costs where the relevant HMRC conditions are satisfied. We review your individual circumstances to establish which expenses can be claimed.</p>
+      </div>
+      <div class="ghost-item">
+        <span class="ghost-num">06</span>
+        <h3>Moving up to consultant</h3>
+        <p>A big pay rise can bring higher-rate tax, child benefit charges and, later, pension allowance questions. We plan for it before your CCT.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our services ----------------------------------------------------- -->
+<section class="section section--navy" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Our services for resident and trainee doctors</p>
+        <h2 class="h2" id="services-title">Support from training to consultant</h2>
+      </div>
+    </div>
+
+    <div class="divide-cols">
+      <div class="divide-col">
+        <h3>While you train</h3>
+        <p class="copy">Tax code checks, claims for eligible professional and exam fees, and student loan checks each year.</p>
+      </div>
+
+      <div class="divide-col">
+        <h3>With locum shifts</h3>
+        <p class="copy">Additional bank or agency shifts may be taxed through PAYE, while genuine self-employed locum work may create a Self Assessment reporting requirement. We review how your additional work is engaged and paid to establish your tax obligations.</p>
+        <p class="mt-20"><a class="arrow-link" href="/sector/accountants-for-locum-doctors/">Accountants for locum doctors</a></p>
+      </div>
+
+      <div class="divide-col">
+        <h3>Towards consultant</h3>
+        <p class="copy">Planning for the jump in income, your first private work and your NHS pension position.</p>
+        <p class="mt-20"><a class="arrow-link" href="/sector/accountant-for-hospital-consultants/">Accountants for NHS consultants</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why choose us ---------------------------------------------------- -->
+<section class="section" aria-labelledby="choose-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Working with SIAL</p>
+        <h2 class="h2" id="choose-title">Advice built around a resident doctor&rsquo;s life</h2>
+      </div>
+    </div>
+
+    <div class="mini-cards">
+      <div class="mini-card">
+        <h3>Tailored advice</h3>
+        <p>Advice by phone or video around your rota, not office hours.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Ongoing support</h3>
+        <p>A regular review of your tax codes and claims, and reminders before any tax return deadline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section section--mist" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Resident doctors and registrars</p>
+      <h2 class="h2" id="faq-title">Tax questions from resident doctors, trainee doctors and registrars</h2>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>Can you help with student loan repayments?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>We help you understand how student loan repayments are calculated through PAYE and Self Assessment, including how additional income may affect your repayment obligations. Where payroll deductions appear incorrect, we can help you identify the appropriate next steps.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How do resident doctors and registrars claim tax rebates?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Eligible professional fees and other allowable costs can be claimed from HMRC online if you don&rsquo;t file a tax return, or through your return if you do. Claims can cover up to the last four tax years. We prepare and submit them for you.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How can I prepare financially for becoming a consultant?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Plan for higher-rate tax, check how your pension will grow, and decide early how you will handle private work. We start this planning in your final training years.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can resident and trainee doctors claim exam fees?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Sometimes. Tax relief may be available on eligible royal college exam and training fees, as well as GMC, BMA and royal college membership subscriptions, where the relevant HMRC conditions are satisfied. We review your individual circumstances to establish which of your expenses qualify.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Why do I keep getting an emergency tax code?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>New employers often don&rsquo;t receive your previous pay details in time when you rotate. We check your code and ask HMRC to correct it, and claim back any overpayment.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do I need a tax return as a resident or trainee doctor?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Not usually, if all your income is taxed through PAYE, including your training post and any bank or agency shifts. Genuine self-employed locum work may create a Self Assessment reporting requirement, and so may other untaxed income. We review how your work is engaged and paid to establish your obligations.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Guides ----------------------------------------------------------- -->
+<section class="section" aria-labelledby="read-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Read more on</p>
+        <h2 class="h2" id="read-title">Guides for resident and trainee doctors</h2>
+      </div>
+    </div>
+
+    <div class="row-links row-links--single">
+      <a class="row-link" href="/services/nhs-pension-services/">
+        <b>NHS pension services</b>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/self-assessment-tax-returns-for-doctors/">
+        <b>Self Assessment tax returns for doctors (guide)</b>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to an accountant for resident and trainee doctors" %}
+    {% set form_intro = "Send us your latest payslip and we will check your tax code." %}
+    {% set services = [
+      ("self-assessment-tax-return", "Self Assessment tax return"),
+      ("tax-rebate-or-tax-code-review", "Tax rebate or tax code review"),
+      ("student-loan-repayments", "Student loan repayments"),
+      ("locum-income", "Locum income"),
+      ("nhs-pension", "NHS pension"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <p class="copy contact-card__map"><a href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">8 Station Parade, Wanstead &mdash; open in Google Maps &rarr;</a></p>
+      <p class="copy mt-20"><a href="/medical-accountants/">&larr; Back to medical accountants</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

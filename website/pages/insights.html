@@ -1,0 +1,479 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero insight-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Insights</span>
+      </nav>
+      <h1 class="page-hero__title" id="page-title"><span class="page-hero__eyebrow">Tax &amp; accounting news / blogs</span>Tax and Accounting Insights</h1>
+      <p class="page-hero__lede">Practical guidance on tax, VAT and pensions for doctors, dentists, pharmacists and opticians, from our specialist healthcare accountants.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Sector filter --------------------------------------------------- -->
+<section class="insight-filter" aria-label="Filter articles by sector">
+  <div class="wrap insight-filter__inner">
+    <span class="insight-filter__label" id="filter-label">Filter by sector</span>
+    <div class="insight-filter__chips" role="group" aria-labelledby="filter-label">
+      <button class="chip chip--active" type="button" data-sector="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-sector="medical" aria-pressed="false">Medical / GPs</button>
+      <button class="chip" type="button" data-sector="dental" aria-pressed="false">Dental</button>
+      <button class="chip" type="button" data-sector="opticians" aria-pressed="false">Opticians</button>
+      <button class="chip" type="button" data-sector="pharmacists" aria-pressed="false">Pharmacists</button>
+    </div>
+  </div>
+</section>
+
+<!-- Latest articles ------------------------------------------------- -->
+<section class="section insight-latest" aria-labelledby="latest-title">
+  <div class="wrap">
+    <h2 class="h2 h2--sm" id="latest-title">Latest articles</h2>
+
+    <!-- Lead article: the most recent post, laid out across the width -->
+    <article class="lead-article" data-sectors="medical">
+      <div class="lead-article__art">
+        <img src="/assets/img/insights-hmrc-vat-locum-gps.webp" alt="HMRC update 2026: VAT changes for locum GPs" width="980" height="980">
+      </div>
+      <div class="lead-article__body">
+        <p class="post-card__meta"><span>Latest &middot; Medical / GPs</span>12 November 2026</p>
+        <h3><a href="/hmrc-locum-doctors-vat-2026/">HMRC Locum Doctors VAT Changes 2026: What GPs, Locum Doctors and Medical Practices Need to Know</a></h3>
+        <p>HMRC has announced significant changes to the VAT treatment of locum doctors, with new rules expected to take effect from 1 May 2027. The changes could affect GP locums, NHS healthcare providers, medical staffing agencies, umbrella companies and private healthcare&hellip;</p>
+        <a class="btn btn--ink" href="/hmrc-locum-doctors-vat-2026/">Read the article <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </article>
+
+    <!-- Article grid: add a new .art-card here for each new post -->
+    <div class="art-cards insight-grid">
+      <article class="art-card post-card" data-sectors="medical">
+        <div class="art-card__art">
+          <img src="/assets/img/blog-gps.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Medical / GPs</span>29 October 2026</p>
+          <h3><a href="/autumn-budget-2026-gps-nhs-doctors/">Autumn Budget 2026: what it means for GPs and NHS doctors</a></h3>
+          <p class="post-card__excerpt">If you are a GP, hospital doctor or consultant, you want to know&hellip;</p>
+          <a class="arrow-link" href="/autumn-budget-2026-gps-nhs-doctors/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="dental">
+        <div class="art-card__art">
+          <img src="/assets/img/blog-dental.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Dental</span>29 October 2026</p>
+          <h3><a href="/autumn-budget-2026-dentists/">Autumn Budget 2026: what dentists need to know</a></h3>
+          <p class="post-card__excerpt">Whether you own a dental practice or work as an associate dentist,&hellip;</p>
+          <a class="arrow-link" href="/autumn-budget-2026-dentists/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="pharmacists">
+        <div class="art-card__art">
+          <img src="/assets/img/blog-pharmacists.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Pharmacists</span>29 October 2026</p>
+          <h3><a href="/autumn-budget-2026-pharmacists/">Autumn Budget 2026: what pharmacists need to know</a></h3>
+          <p class="post-card__excerpt">If you own a community pharmacy, staff bills and the money available&hellip;</p>
+          <a class="arrow-link" href="/autumn-budget-2026-pharmacists/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="opticians">
+        <div class="art-card__art">
+          <img src="/assets/img/blog-opticians.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Opticians</span>29 October 2026</p>
+          <h3><a href="/autumn-budget-2026-opticians-optometrists/">Autumn Budget 2026: what opticians and optometrists need to know</a></h3>
+          <p class="post-card__excerpt">If you run an optical practice or work as a locum optometrist, you&hellip;</p>
+          <a class="arrow-link" href="/autumn-budget-2026-opticians-optometrists/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="opticians">
+        <div class="art-card__art">
+          <img src="/assets/img/business-coaching-for-optical-practices.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Opticians</span>27 August 2026</p>
+          <h3><a href="/business-coaching-for-independent-optical-practices/">Business Coaching for Independent Optical Practices</a></h3>
+          <p class="post-card__excerpt">Beyond the numbers: why independent optical practices are turning to&hellip;</p>
+          <a class="arrow-link" href="/business-coaching-for-independent-optical-practices/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="medical">
+        <div class="art-card__art">
+          <img src="/assets/img/Type-2-Self-Assessment-for-NHS-Pension.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Medical / GPs</span>27 January 2026</p>
+          <h3><a href="/type-2-self-assessment-nhs-pension-gps/">Type 2 Self-Assessment for Salaried and Assistant GPs</a></h3>
+          <p class="post-card__excerpt">Type 2 Self-Assessment for Salaried and Assistant GPs. If you are a&hellip;</p>
+          <a class="arrow-link" href="/type-2-self-assessment-nhs-pension-gps/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="medical">
+        <div class="art-card__art">
+          <img src="/assets/img/VAT-and-locum-doctors.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Medical / GPs</span>17 December 2025</p>
+          <h3><a href="/vat-locum-doctors-hmrc-update-2025/">Important VAT Update for Doctors</a></h3>
+          <p class="post-card__excerpt">Important update for doctors and PCNs. HMRC has recently published&hellip;</p>
+          <a class="arrow-link" href="/vat-locum-doctors-hmrc-update-2025/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="dental medical opticians pharmacists">
+        <div class="art-card__art">
+          <img src="/assets/img/Companies-House-Identity-Verification.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta post-card__meta--stack"><span>Dental &middot; Medical &middot; Opticians &middot; Pharmacists</span>7 November 2025</p>
+          <h3><a href="/companies-house-identity-verification-for-healthcare-professionals/">Companies House Identity Verification</a></h3>
+          <p class="post-card__excerpt">What it means for healthcare professionals. From 18 November 2025,&hellip;</p>
+          <a class="arrow-link" href="/companies-house-identity-verification-for-healthcare-professionals/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="medical">
+        <div class="art-card__art">
+          <img src="/assets/img/Type-2-Self-Assessment-for-GPs.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Medical / GPs</span>24 January 2025</p>
+          <h3><a href="/type-2-self-assessment-for-gps/">Hassle-Free Type 2 Self-Assessment for Salaried and Assistant GPs</a></h3>
+          <p class="post-card__excerpt">Type 2 Self-Assessment for GPs. For salaried and assistant GPs,&hellip;</p>
+          <a class="arrow-link" href="/type-2-self-assessment-for-gps/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="medical">
+        <div class="art-card__art">
+          <img src="/assets/img/type-1-pension-certificate.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Medical / GPs</span>21 January 2025</p>
+          <h3><a href="/type-1-pension-certificate/">Simplify Your Type 1 Pension Certificate Submission with Expert Help</a></h3>
+          <p class="post-card__excerpt">Type 1 Pension Certificate. Annual Certificate of Pensionable Profits&hellip;</p>
+          <a class="arrow-link" href="/type-1-pension-certificate/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="pharmacists">
+        <div class="art-card__art">
+          <img src="/assets/img/self-assessment-tax-returns-for-pharmacists.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Pharmacists</span>8 January 2025</p>
+          <h3><a href="/self-assessment-tax-returns-for-pharmacists/">Self-assessment tax returns for pharmacists</a></h3>
+          <p class="post-card__excerpt">Income streams, allowable expenses and record-keeping for pharmacists&hellip;</p>
+          <a class="arrow-link" href="/self-assessment-tax-returns-for-pharmacists/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="medical">
+        <div class="art-card__art">
+          <img src="/assets/img/self-assessment-tax-returns-for-doctors.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Medical / GPs</span>8 January 2025</p>
+          <h3><a href="/self-assessment-tax-returns-for-doctors/">Self-assessment tax returns for doctors</a></h3>
+          <p class="post-card__excerpt">Income streams, allowable expenses and deadlines for salaried GPs and locums&hellip;</p>
+          <a class="arrow-link" href="/self-assessment-tax-returns-for-doctors/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="opticians">
+        <div class="art-card__art">
+          <img src="/assets/img/self-assessment-tax-returns-for-opticians.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Opticians</span>7 January 2025</p>
+          <h3><a href="/self-assessment-tax-returns-for-opticians/">Self-assessment tax returns for opticians</a></h3>
+          <p class="post-card__excerpt">Consultations, retail sales and locum shifts in one return &mdash; what opticians can claim&hellip;</p>
+          <a class="arrow-link" href="/self-assessment-tax-returns-for-opticians/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="dental">
+        <div class="art-card__art">
+          <img src="/assets/img/self-assessment-tax-returns-for-dentists.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Dental</span>7 January 2025</p>
+          <h3><a href="/self-assessment-tax-returns-for-dentists/">Self-assessment tax returns for dentists</a></h3>
+          <p class="post-card__excerpt">NHS contracts, private work and locum sessions in one return &mdash; what dentists can claim&hellip;</p>
+          <a class="arrow-link" href="/self-assessment-tax-returns-for-dentists/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="dental">
+        <div class="art-card__art">
+          <img src="/assets/img/vat-for-dentists.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Dental</span>1 January 2025</p>
+          <h3><a href="/vat-for-dentists/">VAT for dentists</a></h3>
+          <p class="post-card__excerpt">Most NHS dentistry is VAT-exempt, cosmetic work usually is not. How partial exemption&hellip;</p>
+          <a class="arrow-link" href="/vat-for-dentists/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="opticians">
+        <div class="art-card__art">
+          <img src="/assets/img/tax-solutions-for-locum-opticians.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Opticians</span>25 December 2024</p>
+          <h3><a href="/tax-solutions-for-locum-opticians/">Tax solutions for locum opticians</a></h3>
+          <p class="post-card__excerpt">Several practices, several invoices, one return &mdash; what locum opticians can claim&hellip;</p>
+          <a class="arrow-link" href="/tax-solutions-for-locum-opticians/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="dental">
+        <div class="art-card__art">
+          <img src="/assets/img/taxation-services-for-dentists.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Dental</span>18 December 2024</p>
+          <h3><a href="/taxation-services-for-dentists/">Taxation services for dentists</a></h3>
+          <p class="post-card__excerpt">NHS contracts, private fees and locum sessions all carry different tax treatment&hellip;</p>
+          <a class="arrow-link" href="/taxation-services-for-dentists/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="pharmacists">
+        <div class="art-card__art">
+          <img src="/assets/img/comprehensive-accounting-services-for-pharmacies.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Pharmacists</span>11 December 2024</p>
+          <h3><a href="/comprehensive-accounting-services-for-pharmacies/">Accounting services for pharmacies</a></h3>
+          <p class="post-card__excerpt">Zero-rated dispensing, standard-rated retail and thin margins &mdash; where pharmacy accounts go wrong&hellip;</p>
+          <a class="arrow-link" href="/comprehensive-accounting-services-for-pharmacies/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="opticians">
+        <div class="art-card__art">
+          <img src="/assets/img/tax-and-accounting-services-for-opticians.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Opticians</span>4 December 2024</p>
+          <h3><a href="/tax-and-accounting-services-for-opticians/">Accounting for opticians: 7 ways to improve financial health</a></h3>
+          <p class="post-card__excerpt">A clinic and a shop in one set of accounts &mdash; seven areas worth reviewing, from margin to VAT&hellip;</p>
+          <a class="arrow-link" href="/tax-and-accounting-services-for-opticians/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="dental">
+        <div class="art-card__art">
+          <img src="/assets/img/financial-expertise-for-dentists.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Dental</span>27 November 2024</p>
+          <h3><a href="/financial-expertise-for-dentists/">Financial expertise for dentists</a></h3>
+          <p class="post-card__excerpt">Tax planning, dental VAT, payroll and growth decisions &mdash; the practice&rsquo;s finances as one picture&hellip;</p>
+          <a class="arrow-link" href="/financial-expertise-for-dentists/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="pharmacists">
+        <div class="art-card__art">
+          <img src="/assets/img/tax-solutions-for-pharmacists.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Pharmacists</span>20 November 2024</p>
+          <h3><a href="/tax-solutions-for-pharmacists/">Tax solutions for pharmacists</a></h3>
+          <p class="post-card__excerpt">Salaried under PAYE, locum shifts self-employed &mdash; one return for both, and where the reliefs sit&hellip;</p>
+          <a class="arrow-link" href="/tax-solutions-for-pharmacists/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="medical">
+        <div class="art-card__art">
+          <img src="/assets/img/the-benefits-of-specialist-accounting-services-for-doctors.webp" alt="" width="1080" height="1080" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Medical / GPs</span>13 November 2024</p>
+          <h3><a href="/financial-wellbeing-for-doctors/">Financial wellbeing for doctors</a></h3>
+          <p class="post-card__excerpt">NHS income, pension mechanics, locum earnings and private work &mdash; what specialist accounting changes&hellip;</p>
+          <a class="arrow-link" href="/financial-wellbeing-for-doctors/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="dental medical opticians pharmacists">
+        <div class="art-card__art">
+          <img src="/assets/img/2024-Autumn-Budget-for-Healthcare-Professionals.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta post-card__meta--stack"><span>Dental &middot; Medical &middot; Opticians &middot; Pharmacists</span>8 November 2024</p>
+          <h3><a href="/2024-autumn-budget-for-healthcare-professionals/">The 2024 Autumn Budget for healthcare professionals</a></h3>
+          <p class="post-card__excerpt">Employer NICs at 15% from a &pound;5,000 threshold, higher CGT on a practice sale, and pensions inside the estate&hellip;</p>
+          <a class="arrow-link" href="/2024-autumn-budget-for-healthcare-professionals/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="art-card post-card" data-sectors="dental">
+        <div class="art-card__art">
+          <img src="/assets/img/Self-Assessment-Tax-Returns-for-Dental-Associates.webp" alt="" width="1080" height="1080" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Dental</span>6 November 2024</p>
+          <h3><a href="/self-assessment-tax-returns-for-dental-associates/">Self-assessment tax returns for dental associates</a></h3>
+          <p class="post-card__excerpt">Fees from several practices, one return &mdash; what associates can claim, how payments on account work&hellip;</p>
+          <a class="arrow-link" href="/self-assessment-tax-returns-for-dental-associates/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="art-card post-card" data-sectors="opticians">
+        <div class="art-card__art">
+          <img src="/assets/img/vat-services-for-opticians.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Opticians</span>30 October 2024</p>
+          <h3><a href="/vat-services-for-opticians/">VAT services for opticians: navigating complex VAT rules</a></h3>
+          <p class="post-card__excerpt">Exempt sight tests, taxable frames and a partial exemption calculation that decides how much VAT the practice really bears&hellip;</p>
+          <a class="arrow-link" href="/vat-services-for-opticians/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="art-card post-card" data-sectors="medical">
+        <div class="art-card__art">
+          <img src="/assets/img/taxation-for-doctors.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Medical / GPs</span>16 October 2024</p>
+          <h3><a href="/taxation-for-locum-doctors/">Taxation for locum doctors: maximising savings and staying compliant</a></h3>
+          <p class="post-card__excerpt">Gross pay from every trust and clinic, one return due in January &mdash; tax strategy, expenses, IR35 and National Insurance&hellip;</p>
+          <a class="arrow-link" href="/taxation-for-locum-doctors/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="art-card post-card" data-sectors="dental medical opticians pharmacists">
+        <div class="art-card__art">
+          <img src="/assets/img/SIAL-Accountants-Wins-Prestigious-AVN-Award-for-Practice-Differentiation.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Healthcare</span>30 September 2024</p>
+          <h3><a href="/sial-accountants-wins-prestigious-avn-award-for-practice-differentiation/">SIAL Accountants wins AVN award for practice differentiation</a></h3>
+          <p class="post-card__excerpt">Named winner in the Practice Differentiation category at the 2024 AVN Most Inspiring Accountants Awards&hellip;</p>
+          <a class="arrow-link" href="/sial-accountants-wins-prestigious-avn-award-for-practice-differentiation/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="art-card post-card" data-sectors="medical">
+        <div class="art-card__art">
+          <img src="/assets/img/GP-Practice-Accounts-for-UK-Medical-Professionals.webp" alt="" width="1000" height="1000" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Medical / GPs</span>27 September 2024</p>
+          <h3><a href="/gp-practice-accounts/">GP practice accounts for UK medical professionals</a></h3>
+          <p class="post-card__excerpt">NHS contracts, partners&rsquo; drawings, capital allowances and the VAT treatment of practice income&hellip;</p>
+          <a class="arrow-link" href="/gp-practice-accounts/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="art-card post-card" data-sectors="dental medical opticians pharmacists">
+        <div class="art-card__art">
+          <img src="/assets/img/SME.webp" alt="" width="1000" height="1001" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Business / SME</span>5 December 2023</p>
+          <h3><a href="/a-guide-to-the-autumn-statement-2023/">A guide to the Autumn Statement 2023</a></h3>
+          <p class="post-card__excerpt">Full expensing made permanent, R&amp;D reliefs reworked, Class 2 abolished and Class 4 cut &mdash; the measures that still shape the tax year&hellip;</p>
+          <a class="arrow-link" href="/a-guide-to-the-autumn-statement-2023/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="art-card post-card" data-sectors="opticians">
+        <div class="art-card__art">
+          <img src="/assets/img/Recent-Article-Image-2.webp" alt="" width="456" height="456" loading="lazy">
+        </div>
+        <div class="art-card__body">
+          <p class="post-card__meta"><span>Opticians</span>3 June 2022</p>
+          <h3><a href="/how-to-start-and-run-a-successful-optical-practice/">How to start and run a successful optical practice</a></h3>
+          <p class="post-card__excerpt">GOC registration, the NHS and private income split, VAT on eye tests versus spectacles and equipment allowances&hellip;</p>
+          <a class="arrow-link" href="/how-to-start-and-run-a-successful-optical-practice/">Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="insight-more">
+      <a class="btn btn--ink" href="/blog/">Older entries <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter ------------------------------------------------------ -->
+<section class="section section--mist" aria-labelledby="newsletter-title">
+  <div class="wrap insight-news">
+    <div>
+      <p class="eyebrow">Newsletter</p>
+      <h2 class="h2 h2--sm" id="newsletter-title">Stay up to date with our latest news</h2>
+      <p class="insight-news__lede">Choose your sector and we will send you the updates that matter to you.</p>
+    </div>
+
+    <div class="news-card">
+      <p class="insight-news__lede">Sector updates are sent by our team: email
+        <a href="mailto:info@sial-accountants.co.uk?subject=Sector%20updates">info@sial-accountants.co.uk</a>
+        and tell us which sector you work in.</p>
+      <a class="btn btn--ink" href="/contact/">Ask to be added <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- What the insights cover ----------------------------------------- -->
+<section class="section" aria-labelledby="about-title">
+  <div class="wrap insight-about">
+    <h2 class="h2 h2--sm" id="about-title">Insights for Healthcare Professionals: Accounting &amp; Tax Guidance</h2>
+    <p class="copy">Managing finances in healthcare comes with its own complexities, whether you run a GP practice, work as a locum doctor or own a dental, optical or pharmacy business. Our articles are written for the people who do that work, and we update them regularly as tax rules and NHS requirements change.</p>
+  </div>
+
+  <div class="wrap rule-cols">
+    <div>
+      <h3>Understand tax reliefs</h3>
+      <p>Allowable expenses, capital allowances and pension contributions.</p>
+    </div>
+    <div>
+      <h3>Navigate NHS pension schemes</h3>
+      <p>Clarity on pension tax issues, including the annual allowance.</p>
+    </div>
+    <div>
+      <h3>Stay compliant with VAT</h3>
+      <p>Rules that matter to opticians, pharmacists and locum doctors.</p>
+    </div>
+    <div>
+      <h3>Manage locum finances</h3>
+      <p>Handling irregular income and claiming allowable expenses.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Closing call to action ------------------------------------------ -->
+<section class="section" aria-labelledby="question-title">
+  <div class="wrap">
+    <div class="cta-bar cta-bar--navy post-endcta">
+      <div>
+        <h2 id="question-title">Have a question about an article?</h2>
+        <p>Our specialist team is happy to talk through how any of these updates affect you.</p>
+      </div>
+      <div class="post-endcta__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query</a>
+        <a class="btn btn--outline" href="tel:+442085329999">0208 532 9999</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

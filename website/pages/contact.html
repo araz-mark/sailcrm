@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero contact-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap contact-hero__inner">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Contact</span>
+      </nav>
+
+      <p class="page-hero__eyebrow">Get in touch</p>
+      <h1 class="page-hero__title" id="page-title">Contact SIAL Accountants</h1>
+      <p class="page-hero__lede">Our office is in Wanstead, East London, and we act for doctors, dentists, pharmacists, opticians and businesses across the UK. Call, email or send the form and one of our accountants will reply within one hour on working days.</p>
+
+      <div class="contact-hero__rows">
+        <a class="contact-row" href="tel:+442085329999">
+          <span class="contact-row__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          </span>
+          <span>
+            <span class="contact-row__label">Phone</span>
+            <span class="contact-row__value">0208 532 9999</span>
+          </span>
+        </a>
+        <a class="contact-row" href="mailto:info@sial-accountants.co.uk">
+          <span class="contact-row__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          </span>
+          <span>
+            <span class="contact-row__label">Email</span>
+            <span class="contact-row__value">info@sial-accountants.co.uk</span>
+          </span>
+        </a>
+        <a class="contact-row" href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">
+          <span class="contact-row__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          </span>
+          <span>
+            <span class="contact-row__label">Address</span>
+            <span class="contact-row__value">SIAL Accountants, 8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+          </span>
+        </a>
+        <div class="contact-row">
+          <span class="contact-row__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg>
+          </span>
+          <span>
+            <span class="contact-row__label">Opening hours</span>
+            <span class="contact-row__value">Monday to Friday, 9am to 5:30pm</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="contact-socials">
+        <span class="contact-socials__label">Follow us</span>
+        <a href="https://www.facebook.com/SIALAccountants" target="_blank" rel="noopener" aria-label="SIAL Accountants on Facebook">Facebook</a>
+        <a href="https://www.instagram.com/SIALAccountants/" target="_blank" rel="noopener" aria-label="SIAL Accountants on Instagram">Instagram</a>
+        <a href="https://www.linkedin.com/company/sialaccountants/" target="_blank" rel="noopener" aria-label="SIAL Accountants on LinkedIn">LinkedIn</a>
+        <a href="https://www.twitter.com/SIALAccountants/" target="_blank" rel="noopener" aria-label="SIAL Accountants on X">X</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      <div class="enquiry-panel" id="enquiry">
+        <h2 class="enquiry-panel__title" id="enquiry-title">Send us a message</h2>
+        <p class="enquiry-panel__note">Tell us a little about you and what you need. It only takes a minute.</p>
+
+        {# The contact panel reuses the shared contact form
+           (partials/_contact_form.html), which the hero card of every sector and
+           service page also renders, so both post to the CRM intake route. The
+           form-key attribute is what separates them in the lead list. forms.js
+           posts the JSON body and mints the reCAPTCHA token from
+           data-recaptcha-site-key. #}
+        {% set contact_form_key = "contact_enquiry" %}
+        {% set contact_form_labelledby = "enquiry-title" %}
+        {% include "partials/_contact_form.html" %}
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- How to get to us ------------------------------------------------ -->
+<section class="section" aria-labelledby="visit-title">
+  <div class="wrap visit">
+    <figure class="visit-map">
+      <img src="/assets/img/contact-map-visit.webp" width="900" height="980" alt="Illustrated street map showing our office at 8 Station Parade in Wanstead" loading="lazy" decoding="async">
+      <figcaption class="visit-map__card">
+        <span>8 Station Parade, High Street,<br>Wanstead</span>
+        <a href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">Open in Google Maps
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
+      </figcaption>
+    </figure>
+
+    <div>
+      <p class="eyebrow">Visit us</p>
+      <h2 class="h2" id="visit-title">How to get to our Wanstead office</h2>
+
+      <div class="visit-rows">
+        <div class="visit-row">
+          <span class="visit-row__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M3 11h18M7 20v-3M17 20v-3"/><path d="M7.5 14.5v.01M16.5 14.5v.01"/></svg>
+          </span>
+          <div>
+            <h3>By bus</h3>
+            <p>Bus W14 stops outside our office. Bus W19 stops on Snaresbrook Road and Woodford Road, a three-minute walk away.</p>
+          </div>
+        </div>
+
+        <div class="visit-row">
+          <span class="visit-row__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-6.5A3 3 0 0 0 14.6 8H9.4a3 3 0 0 0-2.9 2.5L5 17z"/><path d="M3 17h18"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg>
+          </span>
+          <div>
+            <h3>Ride share / car</h3>
+            <p>One hour of free parking at the front of the office. Pay and display after that.</p>
+          </div>
+        </div>
+
+        <div class="visit-row">
+          <span class="visit-row__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12"/><path d="m8 19-2 3M16 19l2 3"/><path d="M9 6h.01M15 6h.01"/></svg>
+          </span>
+          <div>
+            <h3>By train / tube</h3>
+            <p>Snaresbrook Underground Station (Central line) is a one-minute walk away.</p>
+          </div>
+        </div>
+
+        <div class="visit-row">
+          <span class="visit-row__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M7 2v3M12 2v3M16 9h4M18 9v3a2 2 0 0 1-2 2h0"/><path d="M6.5 12h6M6.5 16h4"/></svg>
+          </span>
+          <div>
+            <h3>Pay and display</h3>
+            <p>Pay and display parking is available on the High Street after the first free hour.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQs ------------------------------------------------------------ -->
+<section class="section section--mist" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Answers from our specialists</p>
+      <h2 class="h2" id="faq-title">Questions before you get in touch</h2>
+      <p>Looking for more detail? See <a href="/sectors/">our sectors</a>, or read about <a href="/medical-accountants/">medical accountants</a> and <a href="/healthcare-accountants/">healthcare accountants</a>.</p>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>What makes SIAL Accountants different from other local accountants?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>We specialise in healthcare. Most of our clients are doctors, dentists, pharmacists and opticians, so we know the NHS pension, VAT and contract rules that apply to them.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do you offer accounting services for healthcare professionals?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We act for GPs and GP practices, consultants, locum doctors, dentists, pharmacies and optical practices.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can I work with SIAL Accountants if I&rsquo;m not in London?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We act for clients across the UK by phone, video and secure online document sharing.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How do I book a consultation?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Use the <a href="{{ site.booking.url }}" data-booking-open>"Discuss your query online"</a> button to choose a time, call <a href="tel:+442085329999">0208 532 9999</a> or send the form on this page.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What areas do you serve as local accountants?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Our office is in Wanstead, so we see many clients from East London and Essex, including Woodford, Leytonstone, Walthamstow, Ilford and Chigwell.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do I need to visit your office to work with you?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>No. We work with healthcare professionals and businesses across the UK, and consultations, document sharing and ongoing communication can all be handled remotely by telephone, video meeting or secure online exchange.</p>
+        <p>In-person meetings can also be arranged at our Wanstead office where that is easier for you.</p>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{
+  "name": "SIAL Accountants",
+  "short_name": "SIAL",
+  "legal_name": "SIAL Chartered Certified Accountants",
+  "url": "https://sial-accountants.co.uk",
+  "lang": "en-GB",
+  "theme_color": "#002352",
+  "og_image": "/assets/img/og-image.png",
+  "og_image_alt": "SIAL Accountants — specialist accountants for healthcare professionals",
+  "twitter_card": "summary_large_image",
+  "gtm_id": "GTM-WWL45N6B",
+  "default_robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "noindex": false,
+  "phone": {
+    "display": "0208 532 9999",
+    "e164": "+442085329999",
+    "href": "tel:+442085329999"
+  },
+  "email": "info@sial-accountants.co.uk",
+  "address": {
+    "street": "8 Station Parade, High Street",
+    "locality": "Wanstead",
+    "region": "London",
+    "postal_code": "E11 1QF",
+    "country": "GB"
+  },
+  "calendly": "https://calendly.com/usman-sial/30min",
+  "booking": {
+    "url": "/book-a-call/",
+    "thanks": "/onlineMeeting-thank-you/"
+  },
+  "portal": "http://clients.karbonhq.com/us2/YL5XzQpC9Fg/login",
+  "announcement": {
+    "text": "Autumn Budget 2026: what it means for GPs, dentists, opticians and pharmacists.",
+    "label": "Read the guides",
+    "href": "/insights/"
+  },
+  "api": {
+    "base_url": "https://api.sial-accountants.co.uk/api/v1",
+    "lead_endpoint": "/public/leads",
+    "newsletter_endpoint": "/public/newsletter",
+    "tracking_endpoint": "/public/tracking/collect",
+    "consent_endpoint": "/public/consent"
+  },
+  "tracking": {
+    "enabled": true,
+    "site_key": "sial"
+  },
+  "forms": {
+    "recaptcha_site_key": "6LdFKj0uAAAAAE-Rd_EJGwTeGKXAtwweWbHFI5Cb"
+  }
+}

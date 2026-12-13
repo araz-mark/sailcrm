@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+{% include "partials/_head.html" %}
+{# A page's own stylesheet or preload. Used by /get-quote/, whose builder CSS is
+   ~4 KB and has no business being downloaded by the other 45 pages. #}
+{% block head %}{% endblock %}
+</head>
+<body data-page="{{ page.data_page }}">
+{% if site.gtm_id %}
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id={{ site.gtm_id }}"
+            height="0" width="0" style="display:none;visibility:hidden"
+            title="Google Tag Manager"></iframe>
+  </noscript>
+{% endif %}
+  <a class="skip-link" href="#main">Skip to main content</a>
+{% include "partials/_announcement.html" %}
+{% include "partials/_header.html" %}
+
+  <main id="main">
+{% block content %}{% endblock %}
+  </main>
+{% include "partials/_footer.html" %}
+{% include "partials/_consent.html" %}
+{# The booking wizard is one dialog per page, opened by every "Discuss your
+   query" CTA. It sits after the footer so the dialog is out of the reading
+   flow and out of the tab order until it is opened. #}
+{% include "partials/_booking_modal.html" %}
+{% include "partials/_scripts.html" %}
+{# A page's own script, loaded after the shared ones. Same rule as the head
+   block: the fee builder's calculator ships only on the page that has it. #}
+{% block scripts %}{% endblock %}
+</body>
+</html>

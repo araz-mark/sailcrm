@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/medical-accountants/">Medical Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">GP Practices</span>
+      </nav>
+      <p class="page-hero__eyebrow">Medical accountants</p>
+      <h1 class="page-hero__title" id="page-title">Specialist GP Accountants for GP Practices</h1>
+      <p class="page-hero__lede">Running a GP practice involves balancing patient care with increasingly complex financial, contractual and operational responsibilities.</p>
+      <p class="page-hero__lede">From reconciling NHS income and managing partnership finances to preparing pension certificates, monitoring cash flow and understanding practice profitability, our specialist GP accountants provide the financial expertise and ongoing support your practice needs.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Introduction ---------------------------------------------------- -->
+<section class="section" aria-labelledby="intro-title">
+  <div class="wrap two-col two-col--aside">
+    <div>
+      <p class="eyebrow">GP medical practices</p>
+      <h2 class="h2" id="intro-title">Accounting services for GP practices, from year-end accounts to payroll</h2>
+    </div>
+    <div class="copy">
+      <p>Running a practice means NHS contract income, enhanced services, PCN payments, partner drawings and staff costs, all reported to tight deadlines. We work with GP surgeries every week, so we already know how practice accounts feed into each partner&rsquo;s tax return and NHS pension certificate.</p>
+      <p>Our office is in Wanstead, East London, and we act for GP practices across London and the rest of the UK.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Our services ---------------------------------------------------- -->
+<section class="section section--navy" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Our services</p>
+        <h2 class="h2" id="services-title">Why GP practices choose SIAL Accountants</h2>
+      </div>
+    </div>
+
+    <div class="glass-cards">
+      <div class="glass-card">
+        <span class="glass-card__num">01</span>
+        <h3>Accounts &amp; benchmarking</h3>
+        <p>Year-end practice and partnership accounts, partnership tax returns and partner capital and current accounts. We show how your income and costs compare with similar practices, so you can see where profit is being lost.</p>
+      </div>
+      <div class="glass-card">
+        <span class="glass-card__num">02</span>
+        <h3>Bookkeeping &amp; payroll</h3>
+        <p>Bookkeeping in Xero or QuickBooks, monthly management accounts, staff payroll with pension auto-enrolment, and VAT where it applies. Your books stay up to date, so partners can see the practice&rsquo;s position at any time.</p>
+        <a class="arrow-link" href="/services/bookkeeping/">Bookkeeping services</a>
+      </div>
+      <div class="glass-card">
+        <span class="glass-card__num">03</span>
+        <h3>Planning &amp; contracts</h3>
+        <p>Superannuation figures for each partner, tax planning before the year end, advice on partnership changes and retirements, incorporation and company secretarial work where relevant, and support when your contract or PCN arrangements change.</p>
+      </div>
+    </div>
+
+    <p class="mt-36"><a class="arrow-link" href="#contracts">GMS, PMS and APMS</a></p>
+  </div>
+</section>
+
+<!-- Funding stats --------------------------------------------------- -->
+<section class="section" aria-labelledby="funding-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">GP practice funding at a glance</p>
+        <h2 class="h2" id="funding-title">How GP practice funding works</h2>
+        <p>Most practice income comes through the GP contract, mainly the global sum, with further income from the Quality and Outcomes Framework (QOF), enhanced services and Primary Care Network payments. We make sure each income stream is recorded correctly, so partner profit shares and superannuation are right.</p>
+        <p class="mt-20"><a class="arrow-link" href="/sector/primary-care-networks/">How PCN income affects practice accounts</a></p>
+      </div>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat">
+        <span class="stat__value">~70%</span>
+        <span class="stat__label">of practices hold a GMS contract</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value">~25%</span>
+        <span class="stat__label">held a PMS contract in July 2024</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value">~50%</span>
+        <span class="stat__label">of practice income is the global sum</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value">~10%</span>
+        <span class="stat__label">comes from the Quality and Outcomes Framework</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GP contracts ---------------------------------------------------- -->
+<section class="section section--mist" id="contracts" aria-labelledby="contracts-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Three ways to hold a GP contract</p>
+        <h2 class="h2" id="contracts-title">GMS, PMS and APMS contracts explained</h2>
+      </div>
+    </div>
+
+    <div class="terms">
+      <div class="terms__term">
+        <span class="terms__abbr">GMS</span>
+        <div>
+          <h3>General Medical Services</h3>
+          <p>General Medical Services is the nationally negotiated core contractual framework for eligible GP contractors.</p>
+        </div>
+      </div>
+      <div class="terms__term">
+        <span class="terms__abbr">PMS</span>
+        <div>
+          <h3>Personal Medical Services</h3>
+          <p>Personal Medical Services arrangements provide an alternative contractual framework, allowing locally agreed service and funding arrangements.</p>
+        </div>
+      </div>
+      <div class="terms__term">
+        <span class="terms__abbr">APMS</span>
+        <div>
+          <h3>Alternative Provider Medical Services</h3>
+          <p>Alternative Provider Medical Services arrangements permit a wider range of provider organisations to deliver primary medical services, subject to the relevant contractual and procurement requirements. Contract duration varies.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="copy mt-20">Your contract type affects how income is paid and reported. We prepare accounts for practices on all three.</p>
+  </div>
+</section>
+
+<!-- GP partner CTA -------------------------------------------------- -->
+<section class="section" aria-labelledby="partner-cta-title">
+  <div class="wrap">
+    <div class="cta-bar">
+      <div>
+        <h2 id="partner-cta-title">Are you a GP partner?</h2>
+        <p>Your personal tax on your share of profits, your Type 1 pension certificate and your annual allowance are covered on our GP partners page.</p>
+      </div>
+      <a class="btn btn--primary" href="/sector/gp-partners/">Accountants for GP partners</a>
+    </div>
+  </div>
+</section>
+
+<!-- Recent articles -------------------------------------------------- -->
+<section class="section section--mist" aria-labelledby="articles-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Latest news for medical and GP doctors</p>
+        <h2 class="h2" id="articles-title">Guides for GP practices and GP doctors</h2>
+      </div>
+      <a class="arrow-link" href="/insights/">View all articles</a>
+    </div>
+
+    <div class="article-rows">
+      <a class="article-row" href="/insights/">
+        <h3>Type 1 pension certificate</h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="article-row" href="/insights/">
+        <h3>Autumn Budget 2026: what it means for GPs and NHS doctors</h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="article-row" href="/insights/">
+        <h3>Companies House identity verification</h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Answers from our specialist medical accountants</p>
+      <h2 class="h2" id="faq-title">GP practice accounting questions</h2>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>What do GP accountants do for a practice?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>They prepare the practice&rsquo;s year-end and partnership accounts, the partnership tax return, superannuation figures for each partner, and often the payroll and bookkeeping. A specialist also advises on contract income, partner changes and tax planning.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Why does a GP practice need a specialist accountant?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Practice accounts feed directly into each partner&rsquo;s tax return and NHS pension certificate. Errors in how NHS income, PCN payments or superannuation are treated can affect every partner, so knowing the NHS rules matters.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How is PCN income shown in practice accounts?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>It depends on how your PCN is set up and whether your practice holds the funds for the network. We agree the treatment with you and record it consistently each year.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do you provide bookkeeping and payroll for GP practices?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We keep the books up to date in Xero or QuickBooks and run monthly payroll, including pension auto-enrolment and RTI submissions.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can you take over our practice accounts mid-year?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We contact your current accountant, collect the records and take over at any point in the year.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do you work with GP surgeries outside London?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We are based in Wanstead, East London, and act for practices across the UK.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section section--mist" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Talk to a GP practice accountant" %}
+    {% set form_intro = "Tell us about your practice &ndash; number of partners, list size and contract type &ndash; and we will come back with a fixed-fee quote." %}
+    {% set services = [
+      ("gp-practice-accounts", "GP practice accounts"),
+      ("gp-partner-tax", "GP partner tax"),
+      ("salaried-gp-tax-return", "Salaried GP tax return"),
+      ("locum-gp-accounts", "Locum GP accounts"),
+      ("nhs-pensions", "NHS pensions"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <p class="copy contact-card__map"><a href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">8 Station Parade, Wanstead &mdash; open in Google Maps &rarr;</a></p>
+      <p class="copy mt-20"><a href="/medical-accountants/">&larr; Back to medical accountants</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

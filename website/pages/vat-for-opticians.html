@@ -1,0 +1,367 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/healthcare-accountants/">Healthcare Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">VAT for Opticians</span>
+      </nav>
+      <p class="page-hero__eyebrow">VAT for opticians</p>
+      <h1 class="page-hero__title" id="page-title">VAT for Opticians and Optical Practices</h1>
+      <p class="page-hero__lede">VAT in an optical practice is unusual: eye tests and dispensing are exempt, while frames and lenses are standard-rated. Getting the split wrong means paying too much VAT or facing an HMRC assessment. We apportion your sales correctly, prepare your VAT returns and review past periods for overpaid VAT.</p>
+      <p class="page-hero__lede">Our optical VAT work is led by a former HMRC inspector.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- On this page ---------------------------------------------------- -->
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap section-nav__inner">
+    <span class="section-nav__label">On this page</span>
+    <a href="#how">How optical VAT works</a>
+    <a href="#cover">What we cover</a>
+    <a href="#why">Why SIAL</a>
+    <a href="#faqs">FAQs</a>
+    <a class="section-nav__cta" href="/sector/accountants-for-opticians/">Optical Practices &rarr;</a>
+  </div>
+</nav>
+
+<!-- Introduction ---------------------------------------------------- -->
+<section class="section" aria-labelledby="intro-title">
+  <div class="wrap two-col two-col--vat">
+    <div>
+      <p class="eyebrow">Optical VAT specialists</p>
+      <h2 class="h2" id="intro-title">Get your optical VAT right and stop <span class="accent">overpaying</span></h2>
+      <div class="copy">
+        <p>Many optical practices pay more VAT than they need to because sales of glasses are not apportioned correctly between the exempt dispensing service and the standard-rated goods. A review of your method, and of earlier periods, can recover overpaid VAT and reduce the risk of an HMRC enquiry.</p>
+      </div>
+      <div class="page-hero__actions">
+        <a class="btn btn--ink" href="#enquiry">Enquire now</a>
+        <a class="btn btn--light" href="{{ site.booking.url }}" data-booking-open>Discuss your query</a>
+      </div>
+    </div>
+
+    <aside>
+      <figure class="quote-card">
+        <span class="quote-card__mark" aria-hidden="true">&ldquo;</span>
+        <blockquote>Opticians and VAT are a breed apart, so having someone who really understands the regulations and our own particular challenges is very helpful.</blockquote>
+        <figcaption>S. Janjua, Derby</figcaption>
+      </figure>
+
+      <div class="person-card">
+        <span class="person-card__avatar" aria-hidden="true">AK</span>
+        <span>
+          <span class="person-card__name">Andy Kontakkis</span>
+          <span class="person-card__role">VAT Consultant &middot; Ex-HMRC Inspector</span>
+        </span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- How optical VAT works -------------------------------------------- -->
+<section class="section section--mist" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">How optical VAT works</p>
+        <h2 class="h2" id="how-title">One pair of glasses, two VAT treatments</h2>
+      </div>
+    </div>
+
+    <div class="vat-split">
+      <div class="vat-card vat-card--navy">
+        <span class="vat-card__pill">Exempt</span>
+        <h3>Clinical services</h3>
+        <ul class="tick-list">
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+            <span>Eye examinations and other clinical services by a registered optometrist or dispensing optician are exempt from VAT.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="vat-card vat-card--navy">
+        <span class="vat-card__pill">Standard-rated</span>
+        <h3>Goods</h3>
+        <ul class="tick-list">
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+            <span>Frames, lenses, contact lenses and solutions, and non-prescription sunglasses are standard-rated at 20%.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="vat-bar">
+      <span>Frames &amp; lenses &middot; standard-rated</span>
+      <span>Dispensing &middot; exempt</span>
+    </div>
+
+    <div class="legal-tablewrap">
+      <table class="legal-table">
+        <thead>
+          <tr><th scope="col">Supply</th><th scope="col">VAT treatment</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Eye examinations</td>
+            <td>Generally VAT-exempt where the relevant healthcare exemption conditions are satisfied.</td>
+          </tr>
+          <tr>
+            <td>Qualifying dispensing services</td>
+            <td>May be VAT-exempt where provided by appropriately registered professionals under the relevant conditions.</td>
+          </tr>
+          <tr>
+            <td>Prescription frames and lenses</td>
+            <td>Generally standard-rated goods.</td>
+          </tr>
+          <tr>
+            <td>Contact lenses</td>
+            <td>Generally standard-rated goods, with qualifying professional services considered separately where applicable.</td>
+          </tr>
+          <tr>
+            <td>Contact lens care plans</td>
+            <td>VAT treatment depends on the goods and services included and the contractual arrangements.</td>
+          </tr>
+          <tr>
+            <td>Non-prescription sunglasses</td>
+            <td>Generally standard-rated retail goods.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="option-grid">
+      <article class="option-card">
+        <p class="option-card__label">Option 1</p>
+        <h3>Separate Dispensing Charges (SDC)</h3>
+        <p>Under a Separate Dispensing Charge arrangement, the consideration for qualifying professional dispensing services is identified separately from the charge for optical goods. The charges must reflect genuine supplies, appropriate pricing arrangements and the relevant VAT exemption conditions. Suitable customer documentation and accounting records should support the treatment.</p>
+      </article>
+      <article class="option-card">
+        <p class="option-card__label">Option 2</p>
+        <h3>Full Cost Apportionment (FCA)</h3>
+        <p>Full Cost Apportionment is a method used to calculate an appropriate allocation of consideration between taxable optical goods and VAT-exempt professional services, taking account of the relevant costs of providing those supplies. We review your practice&rsquo;s financial information, cost allocations and supporting records to calculate and maintain an appropriate apportionment methodology.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- What we cover ---------------------------------------------------- -->
+<section class="section section--navy" id="cover" aria-labelledby="cover-title">
+  <div class="wrap split split--top split--wide">
+    <div>
+      <p class="eyebrow">What we cover</p>
+      <h2 class="h2" id="cover-title">What our optical VAT service covers</h2>
+      <p class="mt-36"><a class="btn btn--primary" href="#enquiry">Enquire now</a></p>
+    </div>
+
+    <ul class="check-grid">
+      <li><span class="ck"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><span>VAT registration and choosing an apportionment method</span></li>
+      <li><span class="ck"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><span>Quarterly VAT returns</span></li>
+      <li><span class="ck"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><span>Partial exemption calculations for VAT on your costs</span></li>
+      <li><span class="ck"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><span>Reviews of past VAT returns and claims for overpaid VAT</span></li>
+      <li><span class="ck"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><span>We provide specialist support with HMRC VAT enquiries, including reviewing the issues raised, preparing supporting calculations and assisting with correspondence and responses.</span></li>
+      <li><span class="ck"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><span>Making Tax Digital for VAT software and filing</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Why choose us ---------------------------------------------------- -->
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="split split--top">
+      <h2 class="h2" id="why-title">Why opticians choose SIAL for VAT</h2>
+      <p class="copy">We know the healthcare sector and we&rsquo;re here to help you succeed. Every practice is different, so we get to know yours first, then build the most cost-efficient package for you and help you move smoothly from your current adviser.</p>
+    </div>
+
+    <div class="rule-cols">
+      <div>
+        <h3>Business Relationships</h3>
+        <p>We work with your practice manager and team, not just at year end.</p>
+      </div>
+      <div>
+        <h3>Clear Communications</h3>
+        <p>Plain-English explanations of how each sale is treated and why.</p>
+      </div>
+      <div>
+        <h3>Friendly Service</h3>
+        <p>One named adviser who knows your practice.</p>
+      </div>
+      <div>
+        <h3>Specialist accountants</h3>
+        <p>Optical VAT is a regular part of our work. <a href="/sector/accountants-for-opticians/">Accounts for opticians &rarr;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section section--mist" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Answers from our VAT team</p>
+      <h2 class="h2" id="faq-title">VAT for opticians: common questions</h2>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>Is there VAT on eye tests?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>No. Eye examinations carried out by a registered optometrist or medical practitioner are exempt from VAT.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Is there VAT on glasses?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Partly. The frames and lenses are standard-rated at 20%, but the dispensing service is exempt, so the price of a pair of prescription glasses is split between the two for VAT.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What VAT rate applies to optical services?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Clinical services such as eye tests and dispensing are exempt. Goods such as frames, lenses, contact lenses and sunglasses are standard-rated at 20%.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can opticians reclaim VAT on business purchases?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Optical practices making both taxable and exempt supplies must consider the VAT partial exemption rules when recovering VAT on their costs.</p>
+        <p>Input VAT directly attributable to taxable supplies is generally recoverable, subject to the normal rules. Input VAT directly attributable to exempt supplies is generally not recoverable unless the applicable de minimis conditions are satisfied.</p>
+        <p>VAT on costs relating to both taxable and exempt activities is apportioned using the appropriate partial exemption method. An annual adjustment may also be required.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can an optical practice recover VAT relating to exempt services?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>In certain circumstances, the partial exemption de minimis rules allow recovery of exempt input VAT where the relevant limits and conditions are satisfied. We review your partial exemption calculations to establish whether these rules apply.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How should VAT be handled on non-prescription sunglasses?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>They are ordinary retail goods, so they are standard-rated in full with no dispensing element.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What happens if an optical practice gets VAT wrong?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Where VAT has been incorrectly calculated, it may be possible to correct earlier returns or submit a repayment claim, subject to the applicable time limits, correction procedures, supporting evidence and other statutory conditions.</p>
+        <p>We review historic VAT arrangements to identify potential overpayments and previously unrecognised compliance risks.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can a VAT review save my practice money?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Often, yes. Reviewing your apportionment method and past returns can identify overpaid VAT and reduce future liabilities.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Guides ----------------------------------------------------------- -->
+<section class="section" aria-labelledby="articles-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <h2 class="h2" id="articles-title">Guides for opticians</h2>
+      </div>
+      <a class="arrow-link" href="/insights/">View all articles &rarr;</a>
+    </div>
+
+    <div class="art-grid">
+      <a class="art-tile" href="/insights/">
+        <h3>Self Assessment Tax Returns for Opticians</h3>
+        <span>Read more &rarr;</span>
+      </a>
+      <a class="art-tile" href="/insights/">
+        <h3>Autumn Budget 2026: what opticians and optometrists need to know</h3>
+        <span>Read more &rarr;</span>
+      </a>
+      <a class="art-tile" href="/insights/">
+        <h3>Business Coaching for Independent Optical Practices</h3>
+        <span>Read more &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Ask about a VAT review for your practice" %}
+    {% set form_intro = "Send us your last four VAT returns and we will check whether your apportionment is right." %}
+    {% set services = [
+      ("new-enquiry", "New enquiry"),
+      ("vat-and-partial-exemption", "VAT and partial exemption"),
+      ("practice-accounts", "Practice accounts"),
+      ("bookkeeping-and-payroll", "Bookkeeping and payroll"),
+      ("locum-optometrist-tax-return", "Locum optometrist tax return"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <a class="contact-card__mapimg" href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF" aria-label="Open 8 Station Parade, Wanstead in Google Maps">
+        <img src="/assets/img/contact-map.webp" width="806" height="452" alt="Map showing the SIAL Accountants office at 8 Station Parade, Wanstead" loading="lazy" decoding="async">
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/medical-accountants/">Medical Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Locum Doctors</span>
+      </nav>
+      <p class="page-hero__eyebrow">Medical accountants</p>
+      <h1 class="page-hero__title" id="page-title">Accountants for Locum Doctors and Locum GPs</h1>
+      <p class="page-hero__lede">Locum work means several payers, changing sessions and a tax bill that can arrive in one large amount. SIAL&rsquo;s accountants for locum doctors handle your tax return, expenses, NHS pension forms and business structure, whether you are a locum GP, a hospital locum or a salaried doctor with extra locum sessions.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Services --------------------------------------------------------- -->
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Tax and accounting</p>
+        <h2 class="h2" id="services-title">Tax and accounting services for locum doctors</h2>
+      </div>
+    </div>
+
+    <figure class="pullquote">
+      <svg width="44" height="32" viewBox="0 0 44 32" fill="none" aria-hidden="true"><path d="M18 2C8 6 2 14 2 24v6h16V14h-8c0-4 3-7 8-9zm24 0c-10 4-16 12-16 22v6h16V14h-8c0-4 3-7 8-9z" fill="rgba(56,194,203,0.45)"/></svg>
+      <blockquote>
+        <p>Fluctuating income and varying contracts need a steady hand.</p>
+      </blockquote>
+    </figure>
+
+    <div class="mini-cards mini-cards--lg mt-36">
+      <div class="mini-card">
+        <h3>Your tax return</h3>
+        <p>We prepare your Self Assessment return from all your locum income and explain your payments on account. In your early years as a locum, the January bill can be larger than expected because a balancing payment and the first advance payment fall due together; we tell you the figure months ahead.</p>
+      </div>
+      <div class="mini-card">
+        <h3>IR35 compliance</h3>
+        <p>If you work through a limited company, the off-payroll rules decide whether your NHS engagements are taxed like employment. For public sector work, the NHS body decides your status, and we review the decision with you.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Expense tracking</h3>
+        <p>GMC and BMA fees, indemnity, royal college fees, courses, equipment and mileage for journeys that qualify for tax relief, recorded through the year so nothing is missed at year end.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Multiple income sources</h3>
+        <p>Practices, trusts, agencies, out-of-hours providers and any salaried role, brought together so you are taxed once, correctly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Structure -------------------------------------------------------- -->
+<section class="section section--mist" id="structure" aria-labelledby="structure-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Business structure</p>
+        <h2 class="h2" id="structure-title">Self-employed, umbrella or limited company?</h2>
+      </div>
+    </div>
+
+    <div class="statement-card">
+      <h3>Choosing the right structure</h3>
+      <div>
+        <p>Locum doctors may work as employees, self-employed individuals, through umbrella companies or through limited companies, depending on their contractual and working arrangements.</p>
+        <p>The correct structure depends on employment status, the nature of the engagement, relevant off-payroll working rules, NHS pension eligibility and the overall tax implications. We help you understand the available options based on your individual circumstances.</p>
+        <p>A limited company can suit doctors with significant private work, but NHS pension access for that work is generally lost and IR35 must be considered. Hospital locums working through agencies are often paid through an umbrella company or PAYE. We compare the options using your figures before you decide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Records and pension ---------------------------------------------- -->
+<section class="section" id="records" aria-labelledby="records-title">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Records</p>
+      <h2 class="h2" id="records-title">Records every locum doctor should keep</h2>
+      <p class="copy mt-20">Keep invoices and payment records for every session, receipts for professional fees and equipment, a mileage log for travel between sites, and copies of your pension forms. Good records make your tax return quicker and protect you if HMRC asks questions.</p>
+    </div>
+
+    <div id="pension">
+      <div class="statement-card">
+        <h3>NHS pension</h3>
+        <div>
+          <p>Self-employed GP locums undertaking eligible pensionable NHS work generally use Locum Forms A and B to record their pensionable earnings and contributions. It is important that the forms and payments are submitted within the applicable deadlines.</p>
+          <p>Where you also undertake salaried, partnership or other practitioner work, additional pension reporting requirements may apply.</p>
+          <p>We prepare these forms and check they match your income.</p>
+          <p><a href="/services/nhs-pension-services/">NHS pension services &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="statement-card statement-card--spaced">
+      <h3>Making Tax Digital</h3>
+      <div>
+        <p>Making Tax Digital for Income Tax is being introduced in stages for eligible sole traders and landlords.</p>
+        <p>The first phase applies from April 2026 to individuals whose combined qualifying gross self-employment and property income exceeded &pound;50,000 in 2024/25. The next phase applies from April 2027 where qualifying income exceeded &pound;30,000 in 2025/26, subject to the applicable rules and exemptions. A further phase applies from April 2028 where qualifying income exceeded &pound;20,000 in 2026/27.</p>
+        <p>We help locum doctors understand whether Making Tax Digital applies to them, maintain digital records and meet their reporting obligations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section section--mist" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Locum doctors</p>
+      <h2 class="h2" id="faq-title">Locum doctor tax questions</h2>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>What expenses can I claim as a locum doctor?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Professional subscriptions such as GMC and BMA fees, medical indemnity, royal college fees, work-related courses, equipment, a share of phone costs, plus travel costs where the journey qualifies for tax relief. Ordinary commuting to a regular workplace can&rsquo;t be claimed.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can I claim travel expenses for locum work?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Whether you can claim tax relief on travel depends on your employment status, working arrangements and the nature of the journey. Ordinary commuting is generally not allowable for employees, while self-employed locums must consider whether travel has been undertaken wholly and exclusively for their business.</p>
+        <p>We review your working arrangements to establish which journeys and motoring expenses qualify for tax relief.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How are locum doctors taxed?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Self-employed locums pay Income Tax and National Insurance on their profits through Self Assessment, usually with payments on account in January and July. Locums paid through PAYE or an umbrella company have tax deducted at source.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Is a locum doctor self-employed?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Most locum GPs who invoice practices directly are self-employed. Hospital locums engaged through agencies or trust staff banks are often taxed through PAYE. Your status depends on how each engagement works.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Should a locum GP set up a limited company?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Not usually for NHS work, because it can mean losing NHS pension contributions on that work. It can suit higher private earnings. We compare both using your real figures.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do locum doctors need to pay into the NHS pension?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>It isn&rsquo;t compulsory, but self-employed locum GPs can pay in through Forms A and B, and for many it is valuable. We help you decide and handle the forms.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do locum doctors need to register for VAT?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>It depends on the nature of the services provided and the contractual arrangements. Qualifying medical care supplied by an appropriately registered healthcare professional may be VAT-exempt, whereas supplies of staff and certain non-clinical services may be taxable.</p>
+        <p>We review your arrangements and taxable turnover to establish whether VAT registration is required.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do you work with hospital locums as well as locum GPs?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We act for locum GPs, hospital locums and salaried doctors who do extra locum sessions.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- VAT updates ------------------------------------------------------ -->
+<section class="section" aria-labelledby="vat-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Locum guides</p>
+        <h2 class="h2" id="vat-title">VAT and locum doctors: what changed</h2>
+        <p>HMRC&rsquo;s 2026 changes to VAT on locum doctors&rsquo; services affects how some locum arrangements are treated, especially where agencies are involved. Read what it means for you in our guide.</p>
+      </div>
+    </div>
+
+    <div class="row-links row-links--single">
+      <a class="row-link" href="/hmrc-locum-doctors-vat-2026/">
+        <b>HMRC VAT changes for locum doctors (2026)</b>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/taxation-for-locum-doctors/">
+        <b>Taxation for locum doctors (full guide)</b>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section section--mist" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to an accountant for locum doctors" %}
+    {% set form_intro = "Tell us where you work and how you're paid, and we will give you a fixed-fee quote." %}
+    {% set services = [
+      ("locum-self-assessment", "Locum Self Assessment"),
+      ("self-employed-or-limited-company", "Self-employed or limited company"),
+      ("ir35-review", "IR35 review"),
+      ("expenses-and-mileage", "Expenses and mileage"),
+      ("nhs-pension", "NHS pension"),
+      ("making-tax-digital", "Making Tax Digital"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <p class="copy contact-card__map"><a href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">8 Station Parade, Wanstead &mdash; open in Google Maps &rarr;</a></p>
+      <p class="copy mt-20"><a href="/medical-accountants/">&larr; Back to medical accountants</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

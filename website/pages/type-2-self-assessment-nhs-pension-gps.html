@@ -1,0 +1,406 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/medical-accountants/">Medical Accountants</a>
+        <span aria-hidden="true">/</span>
+        <a href="/services/nhs-pension-services/">Superannuation &amp; Pensions</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Type 2 Self Assessment</span>
+      </nav>
+      <p class="page-hero__eyebrow">Superannuation &amp; pensions</p>
+      <h1 class="page-hero__title" id="page-title">Type 2 Self Assessment for GPs</h1>
+      <p class="page-hero__lede">If you are a salaried GP or undertake multiple eligible NHS practitioner roles, your pension contributions may need to be reconciled annually through the Type 2 pension self-assessment process. Our specialist team reviews your pensionable earnings and contribution records, helping you complete your Type 2 form and identify potential contribution discrepancies.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- On this page ---------------------------------------------------- -->
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap section-nav__inner">
+    <span class="section-nav__label">On this page</span>
+    <a href="#who">Who needs one</a>
+    <a href="#figures">The figures</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#help">How we help</a>
+    <a href="#faqs">FAQs</a>
+    <a class="section-nav__cta" href="/services/nhs-pension-services/">Superannuation &amp; Pensions &rarr;</a>
+  </div>
+</nav>
+
+<!-- Introduction ---------------------------------------------------- -->
+<section class="section" aria-labelledby="intro-title">
+  <div class="wrap two-col two-col--aside two-col--intro">
+    <div>
+      <p class="eyebrow">Type 2 form</p>
+      <h2 class="h2" id="intro-title">The yearly check on your tiered contributions</h2>
+      <div class="copy">
+        <p>The Type 2 medical practitioner self assessment of tiered contributions brings together your pensionable pay from every GP post in the year. PCSE uses it to confirm you paid the right tier rate and to sort out any difference.</p>
+        <p>We total your pensionable pay, check it against the contributions actually taken, and prepare the form for you to review and approve.</p>
+      </div>
+    </div>
+
+    <div class="mini-cards mini-cards--stack mini-cards--lg">
+      <div class="mini-card">
+        <h3>Every pensionable GP post</h3>
+        <p>Salaried, solo and other pensionable GP work goes on one form.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Your tier rate</h3>
+        <p>Your total pensionable pay decides which contribution tier applies.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Refund or shortfall</h3>
+        <p>If too much or too little was paid, PCSE arranges the correction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Who completes it -------------------------------------------------- -->
+<section class="section section--mist" id="who" aria-labelledby="who-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Who completes it</p>
+        <h2 class="h2" id="who-title">Does the Type 2 apply to you?</h2>
+      </div>
+      <p class="section-head__note">It depends on how you work, not on your job title. GPs who are not partners and are not working only as locums usually need one.</p>
+    </div>
+
+    <div class="compare-cards">
+      <div class="compare-card">
+        <div class="compare-card__head">
+          <span class="compare-card__icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+          </span>
+          <h3>Usually completes a Type 2</h3>
+        </div>
+        <ul class="compare-list">
+          <li><strong>Salaried GPs</strong> working in a practice, including any solo or locum work alongside.</li>
+          <li><strong>Solo GPs</strong> whose only work is solo work, or solo and locum work together.</li>
+          <li><strong>Long-term fee-based GPs</strong> engaged by a practice, APMS contractor or local health board, generally for six months or more.</li>
+          <li><strong>Out-of-hours GPs</strong> working only for a provider that is not an NHS trust or foundation trust.</li>
+          <li><strong>Practice-based salaried GPs</strong> with a contract for services with an ICB.</li>
+        </ul>
+      </div>
+
+      <div class="compare-card compare-card--no">
+        <div class="compare-card__head">
+          <span class="compare-card__icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </span>
+          <h3>Does not complete a Type 2</h3>
+        </div>
+        <ul class="compare-list">
+          <li><strong>Locum-only GPs</strong>, whose pension goes through the locum forms instead.</li>
+          <li><strong>GP trainees</strong> in training posts.</li>
+          <li><strong>Hospital and academic posts</strong>, which are officer roles.</li>
+          <li><strong>GPs employed by an ICB</strong> on a contract of employment.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="copy mt-20">
+      Read more about <a href="/sector/salaried-gps/">accountants for salaried GPs</a> &middot;
+      <a href="/services/type-1-pension-certificate/">Type 1 annual certificates for partners</a>
+    </p>
+  </div>
+</section>
+
+<!-- The figures ------------------------------------------------------- -->
+<section class="section" id="figures" aria-labelledby="figures-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">What goes on the form</p>
+        <h2 class="h2" id="figures-title">The figures your form needs</h2>
+      </div>
+      <p class="section-head__note">Each kind of work has its own source document. Getting these together early is most of the job.</p>
+    </div>
+
+    <div class="doc-cards">
+      <div class="doc-card">
+        <p class="doc-card__label">Salaried</p>
+        <h3>Pensionable earnings records</h3>
+        <p>We review your final payslip, year-to-date pensionable earnings and employer contribution records for each relevant GP role. Non-pensionable payments and other necessary adjustments are considered when calculating your pensionable earnings.</p>
+      </div>
+      <div class="doc-card">
+        <p class="doc-card__label">Solo</p>
+        <h3>Annual Solo form</h3>
+        <p>Where you undertake eligible freelance practitioner work reported through Solo arrangements, we review the relevant Solo forms and contribution records to establish the pensionable earnings to include.</p>
+      </div>
+      <div class="doc-card">
+        <p class="doc-card__label">Locum</p>
+        <h3>Locum A and B forms</h3>
+        <p>Eligible GP locum pensionable earnings are generally calculated using 90% of qualifying locum fees in accordance with the applicable scheme rules. We review your Locum Forms A and B and relevant contribution records when completing your Type 2 form, where these earnings must be included.</p>
+      </div>
+      <div class="doc-card">
+        <p class="doc-card__label">Maternity</p>
+        <h3>Maternity and authorised leave</h3>
+        <p>NHS pension contributions during maternity and other authorised leave may be based on specific pensionable pay and contribution rules. We review the relevant payslips, contractual arrangements and pension guidance to establish the correct treatment for your circumstances.</p>
+      </div>
+      <div class="doc-card">
+        <p class="doc-card__label">Practices</p>
+        <h3>ODS codes</h3>
+        <p>Found on your Employee Contribution Statement in PCSE Online.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline --------------------------------------------------------- -->
+<section class="section section--mist" id="timeline" aria-labelledby="timeline-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Timeline</p>
+        <h2 class="h2" id="timeline-title">From payslips to reconciliation</h2>
+      </div>
+      <p class="section-head__note">Like the Type 1, the Type 2 is completed a year in arrears, after the pension year has closed.</p>
+    </div>
+
+    <div class="yearline">
+      <div class="yearline__item">
+        <div class="yearline__dot"><b>1</b></div>
+        <h3>Pension year closes</h3>
+        <p>The pension year runs from 1 April to 31 March.</p>
+      </div>
+      <div class="yearline__item">
+        <div class="yearline__dot"><b>2</b></div>
+        <h3>Form completed</h3>
+        <p>Pensionable pay from every GP post is added up and your tier is checked.</p>
+      </div>
+      <div class="yearline__item">
+        <div class="yearline__dot"><b>3</b></div>
+        <h3>Due by 28 February</h3>
+        <p>For example, the 2024/25 form was due by 28 February 2026.</p>
+      </div>
+      <div class="yearline__item yearline__item--final">
+        <div class="yearline__dot"><b>4</b></div>
+        <h3>PCSE reconciles</h3>
+        <p>The pension administrator reconciles the reported earnings and contributions, and any necessary adjustments are processed in line with the applicable arrangements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How we help ------------------------------------------------------- -->
+<section class="section" id="help" aria-labelledby="help-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">How we help</p>
+        <h2 class="h2" id="help-title">How we handle your Type 2 form</h2>
+      </div>
+      <p class="section-head__note">Your accountant can complete the form for you. You review and approve the required declaration before it is submitted.</p>
+    </div>
+
+    <div class="tile-grid tile-grid--soft">
+      <article class="tile-card">
+        <span class="tile-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+        </span>
+        <h3>Gather your paperwork</h3>
+        <p>Payslips, solo and locum forms, and your PCSE Online statement for the year.</p>
+      </article>
+      <article class="tile-card">
+        <span class="tile-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M6 7h12"/><path d="M6 7 3 14h6zM18 7l-3 7h6z"/></svg>
+        </span>
+        <h3>Check your tier</h3>
+        <p>We total your pensionable pay and check it against the contributions taken.</p>
+      </article>
+      <article class="tile-card">
+        <span class="tile-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18 10a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m14 6 4 4"/></svg>
+        </span>
+        <h3>Prepare it for your approval</h3>
+        <p>Once the form has been prepared, we arrange for you to review and approve the required declaration before submission using the pension administrator's current approved process.</p>
+      </article>
+      <article class="tile-card">
+        <span class="tile-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
+        </span>
+        <h3>Submit and track</h3>
+        <p>We submit the form and follow the reconciliation through to any refund or payment.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Missing form ------------------------------------------------------- -->
+<section class="section" aria-labelledby="late-title">
+  <div class="wrap">
+    <div class="cta-bar cta-bar--navy">
+      <div>
+        <h2 id="late-title">What if a Type 2 is not submitted?</h2>
+        <p>Pensionable pay can be provisionally set to zero for the period, which affects your pension record. A late form is still accepted, but it may miss the yearly refresh of your pension statements.</p>
+      </div>
+      <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ ---------------------------------------------------------------- -->
+<section class="section section--mist" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Type 2 self assessment</p>
+      <h2 class="h2" id="faq-title">Frequently Asked Questions</h2>
+      <p>The questions salaried and other non-partner GPs ask us most about the form.</p>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>Can my accountant complete my Type 2 form?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. A third party such as your accountant or practice manager can complete it, but you review and approve the declaration before it is submitted.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do I need a Type 2 form if I only work as a self-employed GP locum?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>GPs undertaking only eligible self-employed locum work generally use Locum Forms A and B rather than a Type 2 form. Where you have other practitioner roles, additional requirements may apply.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>I finished GP training and started a salaried post this year. What do I declare?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>You declare the salaried role only. Your training post is an officer role and is not included on the Type 2.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>I was on maternity leave during the year. Which figure do I use?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Contributions during maternity and other authorised leave can follow specific pensionable pay and contribution rules. We review your payslips, contractual arrangements and the current pension guidance to establish the correct treatment for your circumstances.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can you help with several years of outstanding Type 2 forms?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We can help review outstanding pension years and prepare the required forms, subject to the availability of your earnings and contribution records.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What happens after the form is submitted?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Following submission, the pension administrator reconciles the reported earnings and contributions. Any necessary contribution adjustments are processed in accordance with the applicable arrangements.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Is a Type 2 pension form the same as my personal Self Assessment tax return?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>No. A Type 2 form is used for NHS pension reporting, whereas a personal Self Assessment tax return reports your taxable income and relevant tax liabilities to HMRC.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Related pages ------------------------------------------------------- -->
+<section class="section" aria-labelledby="related-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <h2 class="h2 h2--sm" id="related-title">Related pages</h2>
+      </div>
+    </div>
+
+    <div class="link-cards link-cards--three">
+      <a class="link-card" href="/services/type-1-pension-certificate/">
+        <h3>Type 1 Annual Certificates</h3>
+        <p>The yearly certificate of pensionable profits for GP and non-GP partners.</p>
+        <span class="link-card__more">Read more &rarr;</span>
+      </a>
+      <a class="link-card" href="/sector/salaried-gps/">
+        <h3>Salaried GPs</h3>
+        <p>Self Assessment, expenses and pension support for salaried GPs.</p>
+        <span class="link-card__more">Read more &rarr;</span>
+      </a>
+      <a class="link-card" href="/services/nhs-pension-services/">
+        <h3>Superannuation &amp; Pensions</h3>
+        <p>All of our NHS pension services in one place.</p>
+        <span class="link-card__more">Read more &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ------------------------------------------------------------- -->
+<section class="section section--mist" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to an NHS pension accountant" %}
+    {% set form_intro = "Send us your month 12 payslips and your PCSE Online statement and we will check your tier." %}
+    {% set services = [
+      ("new-enquiry", "New enquiry"),
+      ("type-2-form", "Type 2 self assessment"),
+      ("locum-forms", "Locum A and B forms"),
+      ("refunds-and-shortfalls", "Refunds and shortfalls"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <a class="contact-card__mapimg" href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF" aria-label="Open our Wanstead office in Google Maps">
+        <img src="/assets/img/contact-map.webp" width="806" height="452" alt="Map showing the SIAL Accountants office at 8 Station Parade, Wanstead, London E11 1QF" loading="lazy" decoding="async">
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

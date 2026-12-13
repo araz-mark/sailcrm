@@ -1,0 +1,17 @@
+
+  <script src="/assets/js/main.min.js?v={{ asset_version }}" defer></script>
+  <script src="/assets/js/site.min.js?v={{ asset_version }}" defer></script>
+  <script src="/assets/js/forms.min.js?v={{ asset_version }}" defer></script>
+  <script src="/assets/js/video.min.js?v={{ asset_version }}" defer></script>
+  <script src="/assets/js/booking.min.js?v={{ asset_version }}" defer></script>
+  <script src="/assets/js/track.min.js?v={{ asset_version }}" defer
+          data-site="{{ site.tracking.site_key | default('sial') }}"
+          data-endpoint="{{ site.api.base_url }}{{ site.api.tracking_endpoint }}"
+          data-consent-endpoint="{{ site.api.base_url }}{{ site.api.consent_endpoint }}"
+          data-enabled="{{ 'true' if site.tracking.enabled else 'false' }}"></script>
+  <script src="/assets/js/consent.min.js?v={{ asset_version }}" defer></script>
+{# The confirmation page is the only place that reads the appointment the
+   wizard stored, so its script never ships to a marketing page. #}
+{% if page.data_page == 'onlineMeeting-thank-you' %}
+  <script src="/assets/js/booking-thanks.min.js?v={{ asset_version }}" defer></script>
+{% endif %}

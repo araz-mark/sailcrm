@@ -1,0 +1,255 @@
+{# Booking wizard modal ------------------------------------------------------
+   Opened by every [data-booking-open] element, which is the site's whole
+   "Discuss your query" / "Discuss your query online" family of call to
+   actions. It lives in base.html so the markup ships once per page and no page
+   has to re-implement it.
+
+   Step 1 (sector / profession) renders from the booking service's own
+   booking.json, the same taxonomy the Sectors menu is built from, so the two
+   lists cannot drift. Later steps are sibling [data-booking-panel] sections
+   carrying data-title / data-help; booking.js advances through whatever panels
+   exist.
+
+   Steps 2-4 talk to the booking API: the diary is read from /availability, the
+   answers are autosaved as a draft, and the final button books through
+   /confirm. Without JavaScript the CTAs keep their href (the /book-a-call/
+   page, or the external calendar when the API is unreachable), so the modal is
+   an enhancement, not a new dependency. #}
+{# .profile-modal supplies the reset (no border, no padding, transparent) and
+   the ::backdrop dim; .booking-modal then sets this wizard's own width, height
+   and column layout. #}
+<dialog class="profile-modal booking-modal" id="bookingModal"
+        aria-labelledby="booking-modal-title"
+        {# The external calendar is the documented fallback when the booking API
+           or its reCAPTCHA verifier is unreachable, and the only Calendly link
+           left on the site. #}
+        data-booking-fallback="{{ site.calendly }}"
+        {# Finished bookings land on the site's own confirmation page, whose
+           slug names the conversion so the thank-you view can be reported on
+           separately in GA4 and the ad platforms. #}
+        data-booking-thanks="{{ site.booking.thanks }}"
+        data-booking-source="{{ page.path }}"
+        {# The P1 booking API and the reCAPTCHA site key its confirm step is
+           scored against; the phone number is what the error state offers when
+           the diary cannot be read. #}
+        data-booking-api="{{ site.api.base_url }}"
+        data-booking-site-key="{{ site.forms.recaptcha_site_key }}"
+        data-booking-phone="{{ site.phone.href }}"
+        data-booking-phone-display="{{ site.phone.display }}"
+        {# /book-a-call/ is the booking page, so the wizard opens over it. #}
+        {%- if page.data_page == 'book-a-call' %} data-booking-autoopen{% endif %}>
+  <div class="profile-modal__panel booking-modal__panel">
+    <button class="profile-modal__close" type="button" data-booking-close aria-label="Close the booking form">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+
+    <p class="booking-modal__eyebrow"><span class="booking-modal__dot" aria-hidden="true"></span>Book a call &middot; 30 minutes</p>
+    <h2 class="booking-modal__title" id="booking-modal-title" data-booking-title>{{ booking.steps[0].title }}</h2>
+    <p class="booking-modal__note" data-booking-help>{{ booking.steps[0].help }}</p>
+
+    <div class="booking-modal__body">
+      <section class="booking-step" data-booking-panel="sector"
+               data-title="{{ booking.steps[0].title }}"
+               data-help="{{ booking.steps[0].help }}">
+        {# Two native dropdowns instead of a wall of pills: pick the sector, then
+           the profession inside it. Both are required, so the step cannot be
+           continued until a real pair is chosen. data-booking-default carries
+           this page's profession (booking.json page_defaults) so a sector page
+           opens with the visitor's own answer already filled in. #}
+        <form class="booking-form" id="bookingSectorForm" data-booking-form="sector" novalidate
+              data-booking-default="{{ booking.page_defaults.get(page.slug, '') }}">
+          <div class="booking-fields">
+            <label class="field">Sector *
+              <select name="sector" data-booking-sector required>
+                <option value="">Select a sector</option>
+{% for group in booking.groups %}
+                <option value="{{ group.sector }}">{{ group.label }}</option>
+{% endfor %}
+              </select>
+            </label>
+            <label class="field">Profession *
+              <select name="profession" data-booking-profession required disabled>
+                <option value="">Choose a sector first</option>
+              </select>
+            </label>
+          </div>
+        </form>
+      </section>
+
+      {# Step 2: month grid on the left, the times for the chosen day on the
+         right. Both are built by booking.js because every cell depends on the
+         visitor's clock and time zone, not on the page's render time. The
+         panel carries data-booking-wide (the modal widens for the two columns)
+         and data-booking-inline (the footer Continue is replaced by the Next
+         button that appears inside the chosen slot). #}
+      <section class="booking-step" data-booking-panel="availability"
+               data-booking-wide data-booking-inline
+               data-title="{{ booking.steps[1].title }}"
+               data-help="{{ booking.steps[1].help }}">
+        <div class="booking-datetime">
+          <div class="booking-calendar">
+            <div class="booking-calendar__bar">
+              <button class="booking-calendar__nav" type="button" data-calendar-prev aria-label="Previous month" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <p class="booking-calendar__month" data-calendar-month aria-live="polite"></p>
+              <button class="booking-calendar__nav" type="button" data-calendar-next aria-label="Next month" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+            <div class="booking-calendar__week" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="booking-calendar__grid" data-calendar-grid role="group" aria-label="Choose a date"></div>
+            <p class="booking-calendar__zone">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9z"/></svg>
+              <span data-calendar-zone></span>
+              <span class="booking-calendar__clock" data-calendar-clock></span>
+            </p>
+          </div>
+          <div class="booking-slots">
+            <p class="booking-slots__day" data-slots-day aria-live="polite">Select a date</p>
+            <form class="booking-slots__form" id="bookingSlotForm" data-booking-form="slot" novalidate>
+              <div class="booking-slots__list" data-slots-list></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {# Step 3: the appointment on the left, the form on the right. The summary
+         is filled in by booking.js from the slot that is actually selected, so
+         it can never describe a different time from the one being kept. #}
+      <section class="booking-step" data-booking-panel="details"
+               data-booking-wide data-booking-inline
+               data-title="{{ booking.steps[2].title }}"
+               data-help="{{ booking.steps[2].help }}">
+        <div class="booking-details">
+          <aside class="booking-host">
+            <img class="booking-host__logo" src="/assets/img/logo-sial.png" alt="{{ site.name }}" width="120" height="40" loading="lazy">
+            <img class="booking-host__photo" src="{{ booking.host.photo }}" alt="{{ booking.host.name }}" width="58" height="58" loading="lazy">
+            <p class="booking-host__name">{{ booking.host.name }}</p>
+            <p class="booking-host__role">{{ booking.host.role }}</p>
+            <p class="booking-host__event">{{ booking.host.event }}</p>
+            <ul class="booking-host__facts">
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>{{ booking.availability.duration_minutes }} minutes</span>
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+                <span data-summary-when>Choose a date and time</span>
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9z"/></svg>
+                <span data-summary-zone></span>
+              </li>
+            </ul>
+            <p class="booking-host__note">{{ booking.host.note }}</p>
+          </aside>
+
+          <form class="booking-detail" id="bookingDetailsForm" data-booking-form="details" novalidate>
+            <div class="booking-detail__fields">
+              <label class="field">Name *
+                <input type="text" name="name" autocomplete="name" required>
+              </label>
+              <label class="field">Email *
+                <input type="email" name="email" autocomplete="email" required>
+              </label>
+              {# Optional unless the visitor picks a phone call: booking.js makes
+                 it required on that choice, because we cannot ring a number we
+                 do not have. #}
+              <label class="field">Phone number
+                <input type="tel" name="telephone" autocomplete="tel" inputmode="tel" placeholder="020 8532 9999">
+                <span class="field__hint" data-phone-hint>Only needed if we are calling you</span>
+              </label>
+
+              <fieldset class="booking-choices">
+                <legend class="booking-choices__legend">Location *</legend>
+                <label class="booking-choice">
+                  <input type="radio" name="location" value="phone" required>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                  <span>Phone call</span>
+                </label>
+                <label class="booking-choice">
+                  <input type="radio" name="location" value="zoom">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10.5l6-3v9l-6-3z"/></svg>
+                  <span>Zoom</span>
+                </label>
+                <label class="booking-choice">
+                  <input type="radio" name="location" value="teams">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
+                  <span>Microsoft Teams</span>
+                </label>
+              </fieldset>
+
+              <label class="field">Please share anything that will help prepare for our meeting.
+                <textarea name="notes" rows="3"></textarea>
+              </label>
+            </div>
+            <button class="btn btn--primary booking-detail__next" type="submit">Next</button>
+          </form>
+        </div>
+      </section>
+
+      {# Step 4: the qualification questions. Two lists share this step — the
+         universal questions and the block for the profession picked in step 1 —
+         because one question per screen would turn a 30-minute call into a
+         dozen form steps. booking.js renders both from
+         services/booking/src/domain/booking_form.json, which also carries the
+         conditional show/hide rules, so this panel never needs editing to add a
+         question.
+
+         Nothing here is required: the questions only help the accountant
+         prepare, so an empty list still books the meeting. #}
+      <section class="booking-step" data-booking-panel="questions"
+               data-booking-wide
+               data-title="{{ booking.steps[3].title }}"
+               data-help="{{ booking.steps[3].help }}">
+        <form class="booking-questions" id="bookingQuestionsForm" data-booking-form="questions" novalidate>
+          <div class="booking-questions__list" data-booking-questions-body></div>
+        </form>
+      </section>
+    </div>
+
+    {# Confirm failures are shown here, beside the button that caused them,
+       rather than only in the screen-reader status line. #}
+    <p class="booking-modal__error" data-booking-error role="alert" hidden></p>
+
+    <div class="booking-modal__foot">
+      <button class="btn btn--outline-ink btn--sm booking-modal__back" type="button" data-booking-back hidden>Back</button>
+      <button class="btn btn--primary booking-modal__next" type="submit" form="bookingSectorForm" data-booking-next disabled>Continue</button>
+    </div>
+
+    {# The professions of every sector and the diary this step books against,
+       straight from booking.json. booking.js narrows the dropdowns to the chosen
+       sector and turns the availability rules into dates and times, so the UI
+       and the file the rest of the wizard reads cannot drift apart. #}
+    <script type="application/json" data-booking-catalog>{{ booking.groups|tojson }}</script>
+    <script type="application/json" data-booking-availability>{{ booking.availability|tojson }}</script>
+    {# Step 4's question set: universal list plus one section per medical
+       profession, with the conditional rules the renderer applies. It ships as
+       JSON rather than markup so the same document can later validate an
+       answer server-side instead of the two drifting apart. #}
+    <script type="application/json" data-booking-questions>{{ booking_questions|tojson }}</script>
+    <p class="booking-modal__fine">Free and with no obligation. By booking you agree that we may use these details to arrange this call &mdash; see our <a href="/privacy/">privacy policy</a>.</p>
+    <p class="sr-only" role="status" aria-live="polite" data-booking-status></p>
+  </div>
+
+  {# Leaving step 4 is the one moment the visitor may be giving up because the
+     list looks long, so Back and the close button ask once whether to keep the
+     meeting instead of abandoning the answers. Three answers, three outcomes:
+     Cancel stays on the questions, Book Meeting hands over to the same calendar
+     the footer button does, and Close form leaves the wizard entirely. #}
+  <div class="booking-confirm" id="bookingConfirm" hidden>
+    <div class="booking-confirm__panel" role="alertdialog" aria-modal="true"
+         aria-labelledby="booking-confirm-title" aria-describedby="booking-confirm-text">
+      <p class="booking-confirm__title" id="booking-confirm-title">You can still book without answering these</p>
+      <p class="booking-confirm__text" id="booking-confirm-text">The questions only help us prepare for the call. Leave them blank and we will keep your slot exactly as it is.</p>
+      <div class="booking-confirm__actions">
+        <button class="btn btn--outline-ink btn--sm" type="button" data-confirm-cancel>Cancel</button>
+        <button class="btn btn--primary btn--sm" type="button" data-confirm-book>Book Meeting</button>
+      </div>
+      <button class="booking-confirm__dismiss" type="button" data-confirm-close>Close form</button>
+    </div>
+  </div>
+</dialog>

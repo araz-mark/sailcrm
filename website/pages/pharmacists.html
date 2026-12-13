@@ -1,0 +1,351 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/healthcare-accountants/">Healthcare Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Pharmacy Accountants</span>
+      </nav>
+      <p class="page-hero__eyebrow">Pharmacy accountants</p>
+      <h1 class="page-hero__title" id="page-title">Pharmacy Accountants for Independent Pharmacies</h1>
+      <p class="page-hero__lede">SIAL Accountants are pharmacy accountants for independent pharmacies and small pharmacy groups. We prepare your accounts, value your stock, handle VAT on NHS and retail sales, run payroll and keep your books up to date, so you can see which parts of your pharmacy make money.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Four businesses -------------------------------------------------- -->
+<section class="section" id="four-businesses" aria-labelledby="intro-title">
+  <div class="wrap two-col two-col--intro">
+    <figure class="media-quote">
+      <img src="/assets/img/pharmacy-practice.webp" width="725" height="573" alt="A pharmacist in a white coat reaching for stock on the shelves behind the counter" loading="lazy" decoding="async">
+      <figcaption class="media-quote__card media-quote__card--foot">
+        <p>Our accounts will be scrupulously attended to by real experts.</p>
+        <span>Mrs I M, Pharmacy Group, South London</span>
+      </figcaption>
+    </figure>
+
+    <div>
+      <p class="eyebrow">The pharmacy business model</p>
+      <h2 class="h2" id="intro-title">A pharmacy is four businesses in one building</h2>
+      <div class="copy">
+        <p>NHS dispensing, NHS clinical services, private services and retail sales each have their own income patterns, costs and VAT treatment. Our accountants for pharmacists keep them separate in your books and accounts, so your margins are clear and your VAT is right.</p>
+        <p>We help reconcile NHS payment statements, dispensing income, contractual payments, service-related receipts and outstanding amounts. Accurate reconciliation enables you to identify income discrepancies and gain a clearer understanding of your pharmacy&rsquo;s financial performance. The NHS Business Services Authority (NHSBSA) issues these statements for pharmacies in England, with equivalent arrangements in Scotland, Wales and Northern Ireland.</p>
+      </div>
+      <div class="page-hero__actions">
+        <a class="btn btn--ink" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--light" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our services ---------------------------------------------------- -->
+<section class="section section--mist" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Our services</p>
+        <h2 class="h2" id="services-title">What our pharmacy accountants do for you</h2>
+      </div>
+    </div>
+
+    <div class="link-cards link-cards--three">
+      <div class="link-card">
+        <h3>Accounts &amp; stock</h3>
+        <p>Year-end accounts with an accurate stock valuation, because an overstatement or understatement of closing stock distorts reported profit and the resulting tax liability.</p>
+      </div>
+      <div class="link-card">
+        <h3>Payroll &amp; bookkeeping</h3>
+        <p>Pharmacy bookkeeping in Xero or QuickBooks, reconciliation of NHS payment statements and dispensing income, and monthly payroll for pharmacists, technicians and counter staff.</p>
+        <a class="link-card__more" href="/services/bookkeeping/">Bookkeeping services &rarr;</a>
+      </div>
+      <div class="link-card">
+        <h3>VAT &amp; tax</h3>
+        <p>VAT returns that treat NHS dispensing, services and retail sales correctly, plus tax returns and planning for owners and companies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Income streams --------------------------------------------------- -->
+<section class="section" id="income" aria-labelledby="income-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Income streams</p>
+        <h2 class="h2" id="income-title">Four income streams, four sets of rules</h2>
+      </div>
+    </div>
+
+    <div class="rule-cols">
+      <div>
+        <h3>NHS dispensing</h3>
+        <p>Paid monthly by the NHS Business Services Authority. NHS prescriptions are zero-rated for VAT, which is why most pharmacies are VAT-registered and reclaim VAT on their purchases.</p>
+      </div>
+      <div>
+        <h3>NHS services</h3>
+        <p>Income from services such as Pharmacy First, flu vaccinations and the New Medicine Service, recorded separately so you can see what each service earns.</p>
+      </div>
+      <div>
+        <h3>Private services</h3>
+        <p>Private consultations and clinics, which may have a different VAT treatment depending on the service.</p>
+      </div>
+      <div>
+        <h3>Retail sales</h3>
+        <p>Over-the-counter and shop sales, which are mostly standard-rated for VAT.</p>
+      </div>
+    </div>
+
+    <h3 class="h3 mt-36">How each income stream is treated for VAT</h3>
+    <div class="legal-tablewrap">
+      <table class="legal-table">
+        <thead>
+          <tr><th scope="col">Income stream</th><th scope="col">VAT treatment</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Prescription dispensing</td>
+            <td>Qualifying supplies of prescribed medicines are generally zero-rated where the relevant conditions are satisfied.</td>
+          </tr>
+          <tr>
+            <td>Professional healthcare services</td>
+            <td>May be VAT-exempt where the healthcare exemption conditions are met.</td>
+          </tr>
+          <tr>
+            <td>Retail products</td>
+            <td>Generally taxable at the applicable VAT rate, depending on the product.</td>
+          </tr>
+          <tr>
+            <td>Private clinical services</td>
+            <td>VAT treatment depends on the nature of the service and the applicable conditions.</td>
+          </tr>
+          <tr>
+            <td>Other NHS payments</td>
+            <td>Require consideration of the specific contractual arrangements and nature of the payment.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Owners and locums ------------------------------------------------- -->
+<section class="section section--mist" id="owners" aria-labelledby="owners-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Who we act for</p>
+        <h2 class="h2" id="owners-title">Pharmacy owners and locum pharmacists</h2>
+      </div>
+    </div>
+
+    <div class="link-cards link-cards--two">
+      <div class="link-card">
+        <h3>Independent pharmacies</h3>
+        <p>Accounts, VAT, payroll and tax planning for single-site pharmacies.</p>
+      </div>
+      <div class="link-card">
+        <h3>Small pharmacy groups</h3>
+        <p>Branch-by-branch reporting and consolidated accounts for owners with more than one pharmacy.</p>
+      </div>
+      <div class="link-card">
+        <h3>Locum pharmacists</h3>
+        <p>Tax returns, expenses and limited company advice for locums.</p>
+        <a class="link-card__more" href="/sector/locum-pharmacist/">Locum pharmacist accountants &rarr;</a>
+      </div>
+      <div class="link-card">
+        <h3>Buying or selling a pharmacy?</h3>
+        <p>Accounting and tax support when buying or selling a pharmacy, including reviewing historic financial performance, assessing cash flow requirements and the tax implications of the transaction structure. Where formal valuations, funding or legal due diligence are required, we work alongside specialist advisers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Branch profitability ---------------------------------------------- -->
+<section class="section" id="branch" aria-labelledby="branch-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Branch reporting</p>
+        <h2 class="h2" id="branch-title">Do you know which branch is profitable?</h2>
+      </div>
+    </div>
+
+    <div class="statement-card">
+      <h3>Reporting by branch</h3>
+      <div>
+        <p>If you run more than one pharmacy, a single set of accounts can hide a branch that is losing money. We set up reporting by branch, so you can compare dispensing volumes, margins and staff costs and act early.</p>
+        <p><a href="/contact/">Talk to us about branch reporting &rarr;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Recent articles -------------------------------------------------- -->
+<section class="section section--mist" id="articles" aria-labelledby="articles-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Recent articles</p>
+        <h2 class="h2" id="articles-title">Guides for pharmacists</h2>
+        <p>Read through the latest news, information and updates for pharmacies.</p>
+      </div>
+      <a class="arrow-link" href="/insights/">View all articles</a>
+    </div>
+
+    <div class="link-cards link-cards--two">
+      <a class="link-card" href="/insights/">
+        <h3>Self Assessment tax returns for pharmacists</h3>
+        <span class="link-card__more">Read more &rarr;</span>
+      </a>
+      <a class="link-card" href="/insights/">
+        <h3>Autumn Budget 2026: what pharmacists need to know</h3>
+        <span class="link-card__more">Read more &rarr;</span>
+      </a>
+      <a class="link-card" href="/insights/">
+        <h3>Stock valuation</h3>
+        <span class="link-card__more">Read more &rarr;</span>
+      </a>
+      <a class="link-card" href="/insights/">
+        <h3>Making Tax Digital</h3>
+        <span class="link-card__more">Read more &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Answers from our pharmacy accountants</p>
+      <h2 class="h2" id="faq-title">Pharmacy accounting questions</h2>
+      <p>The questions pharmacy owners ask us most.</p>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>Does a pharmacy have to register for VAT?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>A pharmacy&rsquo;s taxable turnover includes standard-rated and zero-rated supplies, including qualifying zero-rated dispensing income.</p>
+        <p>VAT registration is generally required where taxable turnover exceeds the applicable registration threshold, subject to any available exceptions.</p>
+        <p>Although some healthcare services may be VAT-exempt, qualifying zero-rated supplies remain taxable supplies for VAT purposes. We review your income streams and expenditure to establish the appropriate VAT treatment and recovery position.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Why does stock valuation change the profit so much?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Closing stock affects cost of sales and reported gross profit. An overstatement or understatement of closing stock can therefore distort reported profit and the resulting tax liability.</p>
+        <p>Stock should be valued in accordance with the applicable accounting requirements, taking account of cost, expected recoverable value, obsolete products and expired medicines.</p>
+        <p>The amount of the tax impact depends on the applicable tax rate and other adjustments. It is not normally equal to the stock valuation adjustment.</p>
+        <p>An accurate physical stock count is important, but does not by itself establish the correct financial value. We work with your stock records and valuation information to ensure inventory is appropriately reflected in your accounts. Where independent stocktaking or specialist stock valuation services are required, these should be arranged with a suitable provider.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What does a pharmacy accountant do?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Prepares accounts and tax returns, values stock, handles VAT across NHS and retail income, runs payroll and bookkeeping, and advises on buying, growing or selling a pharmacy.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can you handle more than one branch?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We report each branch separately and prepare group or consolidated accounts where needed.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do you help locum pharmacists?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. Locum pharmacists have <a href="/sector/locum-pharmacist/">their own service page</a>.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How are your fees set?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>By the number of branches, the volume of transactions and the services you need. We agree a fixed fee after a free consultation.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section section--mist" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set practice_label = "Pharmacy name" %}
+    {% set form_title = "Speak to a pharmacy accountant" %}
+    {% set form_intro = "Tell us how many branches you run and what support you need, and we will come back with a fixed-fee quote." %}
+    {% set services = [
+      ("pharmacy-accounts", "Pharmacy accounts"),
+      ("vat-and-stock", "VAT and stock"),
+      ("payroll", "Payroll"),
+      ("locum-pharmacist-tax-return", "Locum pharmacist tax return"),
+      ("buying-or-selling-a-pharmacy", "Buying or selling a pharmacy"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <a class="contact-card__mapimg" href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF" aria-label="Open our Wanstead office in Google Maps">
+        <img src="/assets/img/contact-map.webp" width="806" height="452" alt="Map showing the SIAL Accountants office at 8 Station Parade, Wanstead, London E11 1QF" loading="lazy" decoding="async">
+      </a>
+      <p class="copy contact-card__map"><a href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">8 Station Parade, Wanstead &mdash; open in Google Maps &rarr;</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

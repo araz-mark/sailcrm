@@ -1,0 +1,969 @@
+﻿<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIAL Accountants | Specialist Accountants for Healthcare Professionals</title>
+  <meta name="description" content="Specialist accountants for GPs, consultants, dentists, opticians and pharmacists. Accounts, tax and NHS pension support from one dedicated specialist in Wanstead, London.">
+  <link rel="canonical" href="https://www.sialaccountants.co.uk/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="theme-color" content="#002352">
+  <meta name="author" content="SIAL Accountants">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SIAL Accountants">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="SIAL Accountants | Specialist Accountants for Healthcare Professionals">
+  <meta property="og:description" content="Accounts, tax and NHS pension support from one dedicated specialist who already understands how you are paid.">
+  <meta property="og:url" content="https://www.sialaccountants.co.uk/">
+  <meta property="og:image" content="https://www.sialaccountants.co.uk/assets/img/og-image.png">
+  <meta property="og:image:alt" content="SIAL Accountants — specialist accountants for healthcare professionals">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SIAL Accountants | Specialist Accountants for Healthcare Professionals">
+  <meta name="twitter:description" content="Accounts, tax and NHS pension support from one dedicated specialist who already understands how you are paid.">
+  <meta name="twitter:image" content="https://www.sialaccountants.co.uk/assets/img/og-image.png">
+
+  <!-- Consent Mode + landing bootstrap. Placed before any tag so nothing
+       optional can fire first. Denied by default; the stored decision, if there
+       is one, is applied here and the collector keeps it in sync afterwards. -->
+  <script>
+    (function () {
+      'use strict';
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+      var DECISION_KEY = 'sial_cs_v1';
+      var LANDING_KEY = 'sial_landing';
+      var MAP = {
+        analytics_storage: 'analytics',
+        ad_storage: 'ads_storage',
+        ad_user_data: 'ad_user_data',
+        ad_personalization: 'ad_personalization'
+      };
+      var PARAMS = [
+        'gclid', 'gbraid', 'wbraid', 'gad_source', 'fbclid',
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content'
+      ];
+
+      window.gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+
+      var decision = null;
+      try {
+        var raw = window.localStorage.getItem(DECISION_KEY);
+        var stored = raw ? JSON.parse(raw) : null;
+        if (stored && typeof stored.analytics === 'boolean') decision = stored;
+      } catch (e) {}
+      if (!decision) return;
+
+      var update = {};
+      for (var key in MAP) {
+        if (Object.prototype.hasOwnProperty.call(MAP, key)) {
+          update[key] = decision[MAP[key]] ? 'granted' : 'denied';
+        }
+      }
+      window.gtag('consent', 'update', update);
+
+      /* Only the landing page carries the campaign parameters, and the site is
+         multi-page. Withdrawing consent means this is never written. */
+      if (!decision.analytics) return;
+
+      var landing = null;
+      try {
+        var saved = window.sessionStorage.getItem(LANDING_KEY);
+        landing = saved ? JSON.parse(saved) : null;
+      } catch (e) {
+        landing = null;
+      }
+      if (!landing || typeof landing !== 'object') {
+        landing = {
+          url: String(location.href || '').split('#')[0].slice(0, 2048),
+          ref: document.referrer || '',
+          ts: Date.now()
+        };
+        try {
+          var query = new URLSearchParams(location.search);
+          for (var i = 0; i < PARAMS.length; i++) {
+            var value = query.get(PARAMS[i]);
+            if (value) landing[PARAMS[i]] = String(value).slice(0, 2048);
+          }
+        } catch (e) {}
+        try {
+          window.sessionStorage.setItem(LANDING_KEY, JSON.stringify(landing));
+        } catch (e) {}
+      }
+
+      window.dataLayer.push({ event: 'sial_landing', sial_landing: landing });
+    }());
+  </script>
+
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/og-image.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=e6e8602e37">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AccountingService",
+    "@id": "https://www.sialaccountants.co.uk/#organization",
+    "name": "SIAL Accountants",
+    "url": "https://www.sialaccountants.co.uk/",
+    "image": "https://www.sialaccountants.co.uk/assets/img/og-image.png",
+    "logo": "https://www.sialaccountants.co.uk/assets/img/logo-sial.png",
+    "telephone": "+442085329999",
+    "email": "info@sial-accountants.co.uk",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "8 Station Parade, High Street",
+      "addressLocality": "Wanstead",
+      "addressRegion": "London",
+      "postalCode": "E11 1QF",
+      "addressCountry": "GB"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "United Kingdom"
+    },
+    "knowsAbout": [
+      "Accountancy for GP practices",
+      "NHS pensions and annual allowance",
+      "Dental practice accounts",
+      "VAT for optical practices",
+      "Pharmacy accounts"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://www.sialaccountants.co.uk/#website",
+    "url": "https://www.sialaccountants.co.uk/",
+    "name": "SIAL Accountants",
+    "inLanguage": "en-GB",
+    "publisher": {
+      "@id": "https://www.sialaccountants.co.uk/#organization"
+    }
+  }
+  </script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="announcement">
+    <div class="wrap announcement__inner">
+      <span class="announcement__badge">New</span>
+      <span>Autumn Budget 2026: what it means for GPs, dentists, opticians and pharmacists.</span>
+      <a class="announcement__link" href="/#insights">Read the guides &rarr;</a>
+    </div>
+  </div>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header__inner">
+      <a class="brand" href="/" aria-label="SIAL Accountants home"><img class="brand__img" src="/assets/img/logo-sial.png" alt="SIAL Chartered Certified Accountants" width="150" height="50"></a>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main">
+        <ul class="mega-nav">
+          <li class="mega-nav__item">
+            <a class="mega-nav__link" href="/about/" aria-haspopup="true">About Us<svg class="mega-nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+            <button class="mega-nav__toggle" type="button" aria-expanded="false" aria-controls="mm-about" aria-label="Show About Us menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="mega-panel mega-panel--about" id="mm-about">
+              <div class="mega-panel__inner">
+                <div class="mega-panel__intro">
+                  <p class="mega-panel__label">About SIAL</p>
+                  <p>Chartered Certified Accountants for healthcare professionals, based in Wanstead, London.</p>
+                  <a class="mega-panel__intro-link" href="/about/">About us &rarr;</a>
+                </div>
+                <div class="mega-links mega-links--stack">
+                  <a class="mega-link" href="/about/"><b>About Us</b><span>Who we are and how we work.</span></a>
+                  <a class="mega-link" href="/core-values/"><b>Core Values</b><span>What guides how we work with clients.</span></a>
+                </div>
+                <div class="mega-links mega-links--stack">
+                  <a class="mega-link" href="/team/"><b>Meet The Team</b><span>The people behind your accounts.</span></a>
+                  <a class="mega-link" href="/our-awards/"><b>Our Awards</b><span>AVN Practice Differentiation Award 2024/25.</span></a>
+                </div>
+                <div class="mega-cta">
+                  <p class="mega-cta__title">Not sure where to start?</p>
+                  <p>Book a free 30-minute call and we&rsquo;ll talk through what you need.</p>
+                  <a class="btn btn--primary btn--sm" href="https://calendly.com/usman-sial/30min">Book a free call</a>
+                  <a class="mega-cta__tel" href="tel:+442085329999">or call 0208 532 9999</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="mega-nav__item">
+            <a class="mega-nav__link" href="/services/" aria-haspopup="true">Sectors We Support<svg class="mega-nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+            <button class="mega-nav__toggle" type="button" aria-expanded="false" aria-controls="mm-sectors" aria-label="Show Sectors We Support menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="mega-panel mega-panel--sectors" id="mm-sectors">
+              <div class="mega-panel__inner">
+                <div class="mega-panel__intro">
+                  <p class="mega-panel__label">Sectors we support</p>
+                  <p>Specialist accounting for doctors, opticians, dentists, pharmacists and growing businesses.</p>
+                  <a class="mega-panel__intro-link" href="/medical-accountants/">Medical accountants &rarr;</a>
+                  <a class="mega-panel__intro-link mega-panel__intro-link--block" href="/healthcare-services/">Healthcare services &rarr;</a>
+                </div>
+                <div class="mega-column">
+                  <div class="mega-group">
+                    <p class="mega-group__title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38c2cb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="1.5"/></svg>Medical</p>
+                    <a class="mega-link" href="/services/gp-partners/"><b>GP Partners</b><span>Partnership tax and Self Assessment.</span></a>
+                    <a class="mega-link" href="/services/gp-practices/"><b>GP Practices</b><span>Practice accounts and partnership tax.</span></a>
+                    <a class="mega-link" href="/services/salaried-gps/"><b>Salaried GPs</b><span>Self Assessment and Type 2 pension forms.</span></a>
+                    <a class="mega-link" href="/services/accountants-for-locum-doctors/"><b>Locum GPs</b><span>Self Assessment and locum expenses.</span></a>
+                    <a class="mega-link" href="/services/accountant-for-hospital-consultants/"><b>NHS Consultants</b><span>NHS and private income, tax and pensions.</span></a>
+                    <a class="mega-link" href="/services/private-consultants/"><b>Private Consultants</b><span>Private practice income and tax.</span></a>
+                    <a class="mega-link" href="/services/accountants-for-trainee-doctors/"><b>Medical Registrars</b><span>Tax returns and tax code reviews.</span></a>
+                  </div>
+                </div>
+                <div class="mega-column">
+                  <div class="mega-group">
+                    <p class="mega-group__title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38c2cb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="14" r="4"/><circle cx="17.5" cy="14" r="4"/><path d="M10.5 14a1.5 1.5 0 0 1 3 0"/></svg>Opticians</p>
+                    <a class="mega-link" href="/services/accountants-for-opticians/"><b>Opticians Practice</b><span>Accounts, payroll and VAT for optical practices.</span></a>
+                    <a class="mega-link" href="/services/vat-for-opticians/"><b>VAT for Opticians</b><span>Taxable goods and exempt dispensing, split correctly.</span></a>
+                    <a class="mega-link" href="/services/locum-optom/"><b>Locum Optom</b><span>Self Assessment and expenses for locum optometrists.</span></a>
+                  </div>
+                  <div class="mega-group">
+                    <p class="mega-group__title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38c2cb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5c-2.6 0-4.5 2-4.5 4.8 0 2.2 1 3.7 1.6 5.6.8 2.6.9 6.6 2.9 6.6 1.9 0 1.7-4.5 4.5-4.5s2.6 4.5 4.5 4.5c2 0 2.1-4 2.9-6.6.6-1.9 1.6-3.4 1.6-5.6 0-2.8-1.9-4.8-4.5-4.8-1.8 0-2.8 1-4.5 1s-2.7-1-4.5-1z"/></svg>Dental</p>
+                    <a class="mega-link" href="/services/accountants-for-dental-practices/"><b>Dental Practices</b><span>Practice accounts, payroll and benchmarking.</span></a>
+                    <a class="mega-link" href="/services/accountants-for-dental-associates/"><b>Dental Associates</b><span>Tax returns and expenses for associates.</span></a>
+                  </div>
+                </div>
+                <div class="mega-column">
+                  <div class="mega-group">
+                    <p class="mega-group__title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38c2cb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="m9.5 9 4.5 6.5"/></svg>Pharmacists</p>
+                    <a class="mega-link" href="/services/pharmacists/"><b>Pharmacy</b><span>Accounts, VAT and payroll for pharmacies.</span></a>
+                    <a class="mega-link" href="/services/locum-pharmacist/"><b>Locum Pharmacists</b><span>Tax returns and expenses for locums.</span></a>
+                  </div>
+                  <div class="mega-group">
+                    <p class="mega-group__title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38c2cb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 12h18"/></svg>SME</p>
+                    <a class="mega-link" href="/services/small-and-growing-business/"><b>Small &amp; Growing Business</b><span>Accounts, payroll and bookkeeping.</span></a>
+                    <a class="mega-link" href="/services/property-business/"><b>Property Business</b><span>Rental income and property tax.</span></a>
+                    <a class="mega-link" href="/self-assessment-tax-returns-for-doctors/"><b>Tax Returns</b><span>Personal tax returns, filed on time.</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="mega-nav__item">
+            <a class="mega-nav__link" href="/insights/" aria-haspopup="true">Resources<svg class="mega-nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+            <button class="mega-nav__toggle" type="button" aria-expanded="false" aria-controls="mm-resources" aria-label="Show Resources menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="mega-panel mega-panel--resources" id="mm-resources">
+              <div class="mega-panel__inner">
+                <div class="mega-panel__intro">
+                  <p class="mega-panel__label">Resources</p>
+                  <p>Guides, updates and tools for healthcare professionals.</p>
+                  <a class="mega-panel__intro-link" href="/insights/">All guides &rarr;</a>
+                </div>
+                <a class="mega-feature" href="/blog/hmrc-locum-doctors-vat-2026/">
+                  <span class="mega-feature__icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#002352" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/><path d="m15 16 2 2 3-4"/></svg></span>
+                  <span>
+                    <span class="mega-panel__label mega-feature__label">Latest guide</span>
+                    <b>HMRC: locum doctors VAT changes 2026</b>
+                    <span class="mega-feature__more">Read the guide &rarr;</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="mega-nav__item"><a class="mega-nav__link" href="/contact/">Contact</a></li>
+        </ul>
+        <div class="nav-extras">
+          <a class="nav-extras__link" href="http://clients.karbonhq.com/us2/YL5XzQpC9Fg/login">Client portal</a>
+          <a class="btn btn--ink" href="https://calendly.com/usman-sial/30min">Book a free call</a>
+        </div>
+      </nav>
+      <div class="header__actions">
+        <a class="header__portal" href="http://clients.karbonhq.com/us2/YL5XzQpC9Fg/login">Client portal</a>
+        <a class="btn btn--ink btn--sm" href="https://calendly.com/usman-sial/30min">Book a free call</a>
+        <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><span class="nav-toggle__bars"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<!-- Hero ------------------------------------------------------------- -->
+<section class="hero" aria-labelledby="hero-title">
+  <svg class="hero__decor" width="760" height="900" viewBox="0 0 760 900" fill="none" aria-hidden="true">
+    <circle cx="470" cy="330" r="320" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+    <circle cx="470" cy="330" r="240" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+    <circle cx="470" cy="330" r="160" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+    <path d="M40 760c120-70 200-190 250-330s130-240 250-300" stroke="rgba(56,194,203,0.12)" stroke-width="2"/>
+  </svg>
+
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <span class="hero__badge"><span class="hero__badge-dot"></span>Healthcare finance, made clearer</span>
+      <h1 class="hero__title" id="hero-title">Specialist accountants for <span class="accent">healthcare</span> professionals</h1>
+      <p class="hero__lead">Accounts, tax and NHS pension support from one dedicated specialist who already understands how you are paid.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#start">Book a free consultation</a>
+        <a class="btn btn--outline" href="#start">Get a quote</a>
+      </div>
+      <div class="hero__personas">
+        <p class="hero__personas-label">I am a&hellip;</p>
+        <div class="persona-list">
+          <a class="persona" href="/medical-accountants/">GP</a>
+          <a class="persona" href="/services/accountants-for-dental-practices/">Dentist</a>
+          <a class="persona" href="/services/accountants-for-opticians/">Optician</a>
+          <a class="persona" href="/services/pharmacists/">Pharmacist</a>
+          <a class="persona" href="/services/accountant-for-hospital-consultants/">Consultant</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art__frame"></div>
+
+      <div class="hero-art__card">
+        <div class="hero-art__head">
+          <span class="hero-art__logo">
+            <img src="/assets/img/logo-sial-light.png" alt="" width="60" height="26">
+          </span>
+          <span>
+            <span class="hero-art__title">Your year at a glance</span>
+            <span class="hero-art__meta">Managed by your SIAL specialist</span>
+          </span>
+        </div>
+        <ul class="status-list">
+          <li>
+            <span class="status-list__tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+            <span class="status-list__label">Annual accounts</span>
+            <span class="status-pill">Prepared</span>
+          </li>
+          <li>
+            <span class="status-list__tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+            <span class="status-list__label">Self Assessment</span>
+            <span class="status-pill">Filed</span>
+          </li>
+          <li>
+            <span class="status-list__tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+            <span class="status-list__label">NHS pension certificate</span>
+            <span class="status-pill">Submitted</span>
+          </li>
+          <li>
+            <span class="status-list__tick status-list__tick--pending"></span>
+            <span class="status-list__label">VAT return</span>
+            <span class="status-pill status-pill--pending">In review</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="deadline-card">
+        <span class="deadline-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38c2cb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+        </span>
+        <span>
+          <span class="deadline-card__label">Next deadline</span>
+          <span class="deadline-card__date">31 January 2027</span>
+          <span class="deadline-card__meta">Online Self Assessment</span>
+        </span>
+      </div>
+
+      <div class="rating-card">
+        <span class="rating-card__score">5.0</span>
+        <span>
+          <span class="rating-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="rating-card__caption">Google reviews</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Proof strip ------------------------------------------------------ -->
+<section class="proof" aria-label="Credentials">
+  <div class="wrap proof__inner">
+    <p class="proof__text">Trusted by GP practices and by dental, optical and pharmacy owners.</p>
+    <div class="proof__items">
+      <span class="proof__item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b7a85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7"/></svg>
+        AVN Award winner 2024
+      </span>
+      <span class="proof__divider" aria-hidden="true"></span>
+      <span class="proof__item"><span class="proof__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>5.0 on Google</span>
+      <span class="proof__divider" aria-hidden="true"></span>
+      <span class="proof__item"><span class="proof__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>5.0 on MedicsMoney</span>
+    </div>
+  </div>
+</section>
+
+<!-- Who we help ------------------------------------------------------ -->
+<section class="section" id="who" aria-labelledby="who-title">
+  <div class="wrap">
+    <div class="who__head">
+      <p class="eyebrow">Who we help</p>
+      <h2 class="h2" id="who-title">Specialist Accounting Services for <span class="accent">Medical &amp; Healthcare Professionals</span></h2>
+      <p class="lead">Specialist accounting expertise for every stage of your professional journey.</p>
+    </div>
+
+    <div class="audience-grid">
+      <article class="audience-card">
+        <div class="audience-card__art">
+          <svg viewBox="0 0 576 176" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <circle cx="452" cy="26" r="118" fill="#0a2b50"/>
+            <path d="M111 28v48a44 44 0 0 0 88 0V28" stroke="#38c2cb" stroke-width="7" stroke-linecap="round"/>
+            <path d="M155 120v12a16 16 0 0 0 16 16h66" stroke="#38c2cb" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="111" cy="28" r="7" fill="#fff"/>
+            <circle cx="199" cy="28" r="7" fill="#fff"/>
+            <circle cx="252" cy="148" r="13" fill="#fff"/>
+            <circle cx="252" cy="148" r="4.5" fill="#002352"/>
+            <rect x="318" y="36" width="156" height="108" rx="14" fill="#fff"/>
+            <rect x="340" y="58" width="58" height="13" rx="6.5" fill="#002352"/>
+            <path d="M437 51v24M425 63h24" stroke="#38c2cb" stroke-width="6" stroke-linecap="round"/>
+            <rect x="340" y="82" width="110" height="9" rx="4.5" fill="#dfe6ec"/>
+            <rect x="340" y="98" width="92" height="10" rx="5" fill="#dfe6ec"/>
+            <rect x="340" y="120" width="44" height="13" rx="6.5" fill="#38c2cb"/>
+          </svg>
+        </div>
+        <div class="audience-card__body">
+          <p class="eyebrow">Medical Accountants</p>
+          <h3>Specialist Medical Accountants Who Understand Your Profession</h3>
+          <p>From GP Partners and Locum GPs to NHS and Private Consultants, we provide tailored accounting, tax and pension support for medical professionals.</p>
+          <nav class="sub-links" aria-label="Medical professions">
+            <a class="sub-link" href="/services/gp-partners/">GP Partners<span aria-hidden="true">&rarr;</span></a>
+            <a class="sub-link" href="/services/gp-practices/">GP Practices<span aria-hidden="true">&rarr;</span></a>
+            <a class="sub-link" href="/services/salaried-gps/">Salaried GPs<span aria-hidden="true">&rarr;</span></a>
+            <a class="sub-link" href="/services/accountants-for-locum-doctors/">Locum GPs<span aria-hidden="true">&rarr;</span></a>
+            <a class="sub-link" href="/services/accountant-for-hospital-consultants/">NHS Consultants<span aria-hidden="true">&rarr;</span></a>
+            <a class="sub-link" href="/services/private-consultants/">Private Consultants<span aria-hidden="true">&rarr;</span></a>
+            <a class="sub-link" href="/services/accountants-for-trainee-doctors/">Medical Registrars<span aria-hidden="true">&rarr;</span></a>
+          </nav>
+          <a class="btn btn--ink" href="/medical-accountants/">Explore Medical Services</a>
+        </div>
+      </article>
+
+      <article class="audience-card">
+        <div class="audience-card__art audience-card__art--light">
+          <svg viewBox="0 0 576 176" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <circle cx="100" cy="168" r="124" fill="#d8f0f4"/>
+            <rect x="91" y="37" width="113" height="113" rx="26" fill="#fff"/>
+            <g transform="translate(109 55) scale(3.2)">
+              <path d="M12 3c-1.8 0-2.4.8-4.2.8C5.6 3.8 4.4 5 4.4 6.9c0 1.9.7 3.1 1.3 4.6.8 2 .8 4.9 1.9 7.6.4 1 .9 1.6 1.5 1.6.9 0 1.1-2.2 1.5-3.8.3-1.2.6-1.9 1.4-1.9s1.1.7 1.4 1.9c.4 1.6.6 3.8 1.5 3.8.6 0 1.1-.6 1.5-1.6 1.1-2.7 1.1-5.6 1.9-7.6.6-1.5 1.3-2.7 1.3-4.6 0-1.9-1.2-3.1-3.4-3.1C14.4 3.8 13.8 3 12 3Z" stroke="#002352" stroke-width="1.7" stroke-linejoin="round"/>
+            </g>
+            <rect x="231" y="37" width="113" height="113" rx="26" fill="#002352"/>
+            <g transform="rotate(-45 287.5 93.5)">
+              <path d="M256.5 78.5h31v30h-31a15 15 0 0 1 0-30Z" fill="#fff"/>
+              <path d="M287.5 78.5h16a15 15 0 0 1 0 30h-16Z" fill="#38c2cb"/>
+            </g>
+            <rect x="372" y="37" width="113" height="113" rx="26" fill="#fff"/>
+            <g transform="translate(381 47) scale(3.9)" stroke="#002352" stroke-width="1.4" fill="none" stroke-linecap="round">
+              <circle cx="7" cy="12.4" r="4.6"/>
+              <circle cx="17" cy="12.4" r="4.6"/>
+              <path d="M11.6 12.4h.8"/>
+              <path d="M2.4 9.8 2.7 7" stroke="#38c2cb"/>
+              <path d="M21.6 9.8 21.3 7" stroke="#38c2cb"/>
+            </g>
+          </svg>
+        </div>
+        <div class="audience-card__body">
+          <p class="eyebrow">Healthcare Accountants</p>
+          <h3>Specialist Healthcare Accountants for Your Practice and Business</h3>
+          <p>Supporting dental practices, pharmacists, opticians and other healthcare businesses with specialist accounting, tax and financial management.</p>
+          <nav class="sub-links" aria-label="Healthcare businesses">
+            <a class="sub-link" href="/services/accountants-for-dental-practices/">Dental Practice Owners<span aria-hidden="true">&rarr;</span></a>
+            <a class="sub-link" href="/services/accountants-for-dental-associates/">Dental Associates<span aria-hidden="true">&rarr;</span></a>
+            <a class="sub-link" href="/services/pharmacists/">Pharmacies<span aria-hidden="true">&rarr;</span></a>
+            <a class="sub-link" href="/services/pharmacists/">Locum Pharmacists<span aria-hidden="true">&rarr;</span></a>
+            <a class="sub-link" href="/services/accountants-for-opticians/">Opticians<span aria-hidden="true">&rarr;</span></a>
+            <a class="sub-link" href="#who">Primary Care Networks<span aria-hidden="true">&rarr;</span></a>
+            <a class="sub-link" href="#who">Other Healthcare Businesses<span aria-hidden="true">&rarr;</span></a>
+          </nav>
+          <a class="btn btn--ink" href="#services">Explore Healthcare Services</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="mt-36"><a class="arrow-link" href="/services/">See all sectors we support <span aria-hidden="true">&rarr;</span></a></p>
+  </div>
+</section>
+
+<!-- Services --------------------------------------------------------- -->
+<section class="section section--mist" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Services</p>
+        <h2 class="h2" id="services-title">Everything your finances need, in one place</h2>
+      </div>
+      <a class="arrow-link" href="#start">All services <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="bento">
+      <a class="tile tile--feature" href="#services">
+        <span class="pill pill--dark">Most asked about</span>
+        <h3>NHS pensions &amp; McCloud remedy</h3>
+        <p>Superannuation, Type 1 and Type 2 certificates and remedy calculations, checked by people who do this every week.</p>
+        <span class="tile__more">Explore pensions &rarr;</span>
+        <span class="tile__art">
+          <svg width="232" height="239" viewBox="0 0 232 239" fill="none" aria-hidden="true">
+            <path d="M116 4 4 43v98c0 59 46 94 112 94s112-35 112-94V43Z" fill="#07365f" stroke="#38c2cb" stroke-width="6" stroke-linejoin="round"/>
+            <path d="m62 122 35 41 80-86" stroke="#38c2cb" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile" href="#services">
+        <span class="tile__icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#002352" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3H7.5A1.5 1.5 0 0 0 6 4.5v15A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V7Z"/><path d="M13.5 3v4H18"/><path d="M9.5 12.5h5"/><path d="M9.5 16h3"/></svg>
+        </span>
+        <h3>Accounts &amp; bookkeeping</h3>
+        <p>Year-end accounts and tidy books in Xero or QuickBooks.</p>
+      </a>
+
+      <a class="tile" href="#services">
+        <span class="tile__icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#002352" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2.6v4M17 2.6v4"/><path d="m8.4 13.6 2.6 2.6 4.6-5.2"/></svg>
+        </span>
+        <h3>Tax returns &amp; Self Assessment</h3>
+        <p>Filed on time, with every allowable claim checked.</p>
+      </a>
+
+      <a class="tile tile--wide" href="/services/vat-for-opticians/">
+        <span class="tile__text">
+          <span class="pill">Opticians</span>
+          <h3>VAT for optical practices</h3>
+          <p>Separating taxable goods from qualifying exempt dispensing, with records that stand up.</p>
+        </span>
+        <span class="tile__art">
+          <svg width="190" height="171" viewBox="0 0 200 180" fill="none" aria-hidden="true">
+            <path fill="#38c2cc" d="M8 15.3 86.3 8 99 138l-7.3 8-7.4-5.5-7.3 10.5-7.3-5.5-7.4 10.5-7.3-5.5-7.4 10.5-7.3-5.5-7.4 10.5L25.7 163Z"/>
+            <rect x="24.7" y="46.3" width="65" height="13" rx="6.5" fill="#2ba4ae" transform="rotate(-6 57.2 52.8)"/>
+            <rect x="28" y="76.3" width="45" height="12" rx="6" fill="#2ba4ae" transform="rotate(-6 50.5 82.3)"/>
+            <path fill="#053776" d="M113 9.7 191.3 15.3 172.3 170l-10.3-6-10 8-10-6-10 8-10-6-10 8-10-6-9.7 4Z"/>
+            <rect x="128" y="45" width="55" height="12" rx="6" fill="#6f8bb4" transform="rotate(6 155.5 51)"/>
+            <rect x="128" y="68" width="40" height="12" rx="6" fill="#6f8bb4" transform="rotate(6 148 74)"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile" href="#services">
+        <span class="tile__icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#002352" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 10.2 12 2.6l9.5 7.6"/><path d="M5.4 8.6V21h13.2V8.6"/><path d="M10 21v-5h4v5"/></svg>
+        </span>
+        <h3>Business &amp; property</h3>
+        <p>For your growing business or rental income.</p>
+      </a>
+
+      <a class="tile" href="#services">
+        <span class="tile__icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#002352" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.4" cy="6.4" r="2.6"/><circle cx="16.6" cy="6.4" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M10 6.4h4"/><path d="m9.1 8.7 1.8 7M14.9 8.7l-1.8 7"/></svg>
+        </span>
+        <h3>Primary Care Networks</h3>
+        <p>Finance support for PCNs and federations.</p>
+      </a>
+
+      <a class="tile tile--teal" href="#start">
+        <span class="tile__text">
+          <h3>Switching takes one email</h3>
+          <p>We give you the message to send. We handle the rest.</p>
+        </span>
+        <span class="tile__arrow" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38c2cb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h16.5"/><path d="m13.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured testimonial + reasons ------------------------------------ -->
+<section class="section" aria-labelledby="why-title">
+  <div class="wrap testimonial-grid">
+    <figure class="quote-block">
+      <span class="quote-block__mark" aria-hidden="true">
+        <svg width="44" height="32" viewBox="0 0 44 32" fill="none"><path d="M18 2C8 6 2 14 2 24v6h16V14h-8c0-4 3-7 8-9zm24 0c-10 4-16 12-16 22v6h16V14h-8c0-4 3-7 8-9z" fill="#bfebf2"/></svg>
+      </span>
+      <blockquote>I&rsquo;ve had the privilege of being a long-standing client of SIAL over the last <span class="accent">15 years</span>.</blockquote>
+      <figcaption>
+        <span class="quote-block__avatar">MH</span>
+        <span>
+          <span class="quote-block__name">Dr M. Haye</span>
+          <span class="quote-block__role">GP, Milton Keynes</span>
+        </span>
+      </figcaption>
+    </figure>
+
+    <div>
+      <p class="eyebrow">Why SIAL</p>
+      <h2 class="h2" id="why-title">An accountant who already speaks your language</h2>
+      <ul class="reasons">
+        <li>
+          <span class="reasons__num">01</span>
+          <span><strong>One dedicated specialist</strong><br><span class="muted">A named contact who knows your practice.</span></span>
+        </li>
+        <li>
+          <span class="reasons__num">02</span>
+          <span><strong>Less NHS and HMRC stress</strong><br><span class="muted">Deadlines and certificates handled for you.</span></span>
+        </li>
+        <li>
+          <span class="reasons__num">03</span>
+          <span><strong>Tax planning for your profession</strong><br><span class="muted">Advice built around how you actually earn.</span></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Get started ------------------------------------------------------ -->
+<section class="section section--navy" id="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <div class="start__head">
+      <p class="eyebrow eyebrow--on-dark">Get started</p>
+      <h2 class="h2" id="start-title">Three ways to start working with SIAL</h2>
+      <p>Choose whichever suits you best.</p>
+    </div>
+
+    <div class="start__grid">
+      <div class="start-card">
+        <span class="start-card__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38c2cb" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+        </span>
+        <h3>Book a free call</h3>
+        <p>Pick a time that suits you in our online calendar and speak to a specialist.</p>
+        <a class="btn btn--primary" href="https://calendly.com/usman-sial/30min">Book a call</a>
+      </div>
+
+      <div class="start-card">
+        <span class="start-card__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38c2cb" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l5 5v13H6z"/><path d="M15 3v5h5M9 13h6M9 17h4"/></svg>
+        </span>
+        <h3>Get a quote</h3>
+        <p>Answer a few questions about you and your practice, and we&rsquo;ll prepare your quote.</p>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+
+      <div class="start-card">
+        <span class="start-card__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38c2cb" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+        </span>
+        <h3>Send us a message</h3>
+        <p>Prefer to write? Use our contact form and our team will get back to you.</p>
+        <a class="btn btn--outline" href="/contact/">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Google reviews --------------------------------------------------- -->
+<section class="section" aria-labelledby="reviews-title">
+  <div class="wrap reviews__grid">
+    <div class="reviews__summary">
+      <p class="eyebrow">Google reviews</p>
+      <h2 class="h2" id="reviews-title">What clients say on Google</h2>
+      <div class="reviews__score">
+        <span class="reviews__number">5.0</span>
+        <span>
+          <span class="reviews__stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="muted">Based on 9 Google reviews</span>
+        </span>
+      </div>
+      <a class="btn btn--primary" href="https://www.google.com/search?q=SIAL+Accountants+Wanstead">Read all reviews on Google</a>
+      <a class="arrow-link reviews__leave" href="https://www.google.com/search?q=SIAL+Accountants+Wanstead">Leave us a review &rarr;</a>
+    </div>
+
+    <div class="reviews__cards">
+      <figure class="review-card">
+        <div class="review-card__head">
+          <span class="review-card__avatar">KC</span>
+          <span>
+            <span class="review-card__name">Karen Cl</span>
+            <span class="review-card__source">Google review</span>
+          </span>
+        </div>
+        <span class="review-card__stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <blockquote>&ldquo;&hellip;excellent, friendly and helpful service throughout.&rdquo;</blockquote>
+      </figure>
+
+      <figure class="review-card">
+        <div class="review-card__head">
+          <span class="review-card__avatar">RP</span>
+          <span>
+            <span class="review-card__name">Ripan Patel</span>
+            <span class="review-card__source">Google review</span>
+          </span>
+        </div>
+        <span class="review-card__stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <blockquote>&ldquo;&hellip;always resolve any issues straight away.&rdquo;</blockquote>
+      </figure>
+
+      <figure class="review-card">
+        <div class="review-card__head">
+          <span class="review-card__avatar">MA</span>
+          <span>
+            <span class="review-card__name">Muriel Altunaga</span>
+            <span class="review-card__source">Google review</span>
+          </span>
+        </div>
+        <span class="review-card__stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <blockquote>&ldquo;Great service. Very professional and straight forward attention.&rdquo;</blockquote>
+      </figure>
+
+      <figure class="review-card">
+        <div class="review-card__head">
+          <span class="review-card__avatar">MH</span>
+          <span>
+            <span class="review-card__name">Marc Harrison</span>
+            <span class="review-card__source">Google review</span>
+          </span>
+        </div>
+        <span class="review-card__stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <blockquote>&ldquo;Very friendly and informative.&rdquo;</blockquote>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Insights --------------------------------------------------------- -->
+<section class="section section--mist" id="insights" aria-labelledby="insights-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Insights</p>
+        <h2 class="h2" id="insights-title">Guides for healthcare finances</h2>
+      </div>
+      <a class="arrow-link" href="#insights">All insights <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="insights__grid">
+      <article class="feature-article">
+        <div class="feature-article__art">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <rect x="40" y="52" width="320" height="196" rx="18" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+            <path d="M78 196v-46M126 196v-84M174 196v-40M222 196v-72M270 196v-108M318 196v-56" stroke="rgba(56,194,203,0.75)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M64 92h120" stroke="rgba(255,255,255,0.22)" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="318" cy="70" r="16" fill="rgba(56,194,203,0.16)"/>
+          </svg>
+        </div>
+        <div class="feature-article__body">
+          <span class="pill">GPs &amp; NHS doctors</span>
+          <h3><a href="#insights">Autumn Budget 2026: what it means for GPs and NHS doctors</a></h3>
+        </div>
+      </article>
+
+      <ul class="article-list">
+        <li>
+          <a href="#insights">
+            <span class="article-list__title"><span class="pill">Dental</span>Autumn Budget 2026: dentists</span>
+            <span class="article-list__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="#insights">
+            <span class="article-list__title"><span class="pill">Pharmacy</span>Autumn Budget 2026: pharmacists</span>
+            <span class="article-list__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="#insights">
+            <span class="article-list__title"><span class="pill">Optical</span>Autumn Budget 2026: opticians and optometrists</span>
+            <span class="article-list__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="#insights">
+            <span class="article-list__title"><span class="pill">GPs</span>Type 2 Self-Assessment for salaried and assistant GPs</span>
+            <span class="article-list__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="faqs__grid">
+      <div class="faqs__aside">
+        <p class="eyebrow">FAQs</p>
+        <h2 class="h2" id="faq-title">Questions we hear most</h2>
+        <p>Something else? Call <a href="tel:+442085329999">0208 532 9999</a>.</p>
+      </div>
+
+      <div>
+        <details class="faq" open>
+          <summary>
+            <h3>How much does your service cost?</h3>
+            <span class="faq__marker" aria-hidden="true"></span>
+          </summary>
+          <p>Fees are agreed after a free discovery call and depend on how complex your practice is and what you need.</p>
+        </details>
+        <details class="faq">
+          <summary>
+            <h3>Do you work with GPs, dentists and locums?</h3>
+            <span class="faq__marker" aria-hidden="true"></span>
+          </summary>
+          <p>Yes. We look after GP partners, salaried and locum GPs, consultants, dentists, opticians, pharmacists and the practices they run.</p>
+        </details>
+        <details class="faq">
+          <summary>
+            <h3>What if I want to switch accountants?</h3>
+            <span class="faq__marker" aria-hidden="true"></span>
+          </summary>
+          <p>We write to your current accountant, collect your records and handle the handover. You send one email &mdash; we do the rest.</p>
+        </details>
+        <details class="faq">
+          <summary>
+            <h3>Can you help with NHS pensions and GMC fee claims?</h3>
+            <span class="faq__marker" aria-hidden="true"></span>
+          </summary>
+          <p>We prepare Type 1 and Type 2 pension certificates, check annual allowance positions, and include allowable professional fees in your return.</p>
+        </details>
+        <details class="faq">
+          <summary>
+            <h3>Which software do you use?</h3>
+            <span class="faq__marker" aria-hidden="true"></span>
+          </summary>
+          <p>We work in Xero and QuickBooks, and can keep using your existing set-up if you prefer.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer__inner">
+      <div class="footer-cta">
+        <p>Healthcare finance, <span>made clearer.</span></p>
+        <a class="btn btn--primary" href="https://calendly.com/usman-sial/30min">Book a free call</a>
+      </div>
+      <div class="footer__grid">
+        <div class="footer__about">
+          <div class="footer__brand"><img src="/assets/img/logo-sial-light.png" alt="SIAL Chartered Certified Accountants" width="162" height="54"></div>
+          <p>Chartered Certified Accountants for healthcare professionals. 8 Station Parade, High Street, Wanstead, London E11 1QF.</p>
+        </div>
+        <nav aria-label="Who we help">
+          <p class="footer__heading">Who we help</p>
+          <div class="footer__links">
+            <a href="/services/">Sectors we support</a>
+            <a href="/services/gp-practices/">GPs &amp; practices</a>
+            <a href="/services/accountants-for-dental-practices/">Dentists</a>
+            <a href="/services/accountants-for-opticians/">Opticians</a>
+            <a href="/services/pharmacists/">Pharmacists</a>
+            <a href="/services/accountant-for-hospital-consultants/">Consultants</a>
+          </div>
+        </nav>
+        <nav aria-label="Services">
+          <p class="footer__heading">Services</p>
+          <div class="footer__links">
+            <a href="/bookkeeping/">Accounts &amp; bookkeeping</a>
+            <a href="/self-assessment-tax-returns-for-doctors/">Tax returns</a>
+            <a href="/services/nhs-pension-services/">NHS pensions</a>
+            <a href="/services/mccloud-remedy/">McCloud remedy</a>
+            <a href="/services/vat-for-opticians/">VAT for opticians</a>
+          </div>
+        </nav>
+        <nav aria-label="Company">
+          <p class="footer__heading">Company</p>
+          <div class="footer__links">
+            <a href="/about/">About us</a>
+            <a href="/team/">Meet the team</a>
+            <a href="/core-values/">Core values</a>
+            <a href="/our-awards/">Awards</a>
+            <a href="/insights/">Insights</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer__meta">
+        <div>
+          <p class="footer__heading">Accreditations &amp; memberships</p>
+          <div class="badges">
+            <span class="badge-tile">
+              <img src="/assets/img/avn-award.png" alt="AVN Practice Differentiation Award 2024/25" width="76" height="76">
+              <span class="badge-tile__text">AVN Award<br>winner 2024/25</span>
+            </span>
+            <div class="badge-tile badge-tile--rating">
+              <span class="sr-only">Medics Money rating</span>
+              <div class="mmreviews" id="mmreviews" aria-live="polite"></div>
+            </div>
+            <a class="badge-tile badge-tile--aisma" href="https://www.aisma.org.uk/" aria-label="SIAL Accountants is an AISMA member">
+              <span class="aisma-mark">AISMA</span>
+              <span class="aisma-note">Member firm</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p class="footer__heading">Follow us</p>
+          <div class="socials">
+            <a class="social" href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+            <a class="social" href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h2.5l.5-4h-3V7.5a.5.5 0 0 1 .5-.5H15z"/></svg></a>
+            <a class="social" href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+            <a class="social" href="#" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; <span data-year>2026</span> SIAL Accountants</span>
+        <span class="footer__legal-links">
+          <a href="/privacy/">Privacy</a>
+          <a href="/cookies/">Cookies</a>
+          <a href="#">Terms</a>
+          <button type="button" class="footer__consent" data-consent-open>Cookie settings</button>
+        </span>
+      </div>
+    </div>
+  </footer>
+  <!-- Cookie consent. Rendered hidden and revealed by assets/js/consent.js when
+       no decision is stored yet; the footer link re-opens it. Every button ends
+       in window.SialTrack.consent(), the single writer that updates GTM Consent
+       Mode and POSTs /api/v1/public/consent. -->
+  <section class="consent" id="consent" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+    <div class="consent__inner wrap">
+      <div class="consent__copy">
+        <p class="consent__label">Your privacy</p>
+        <h2 class="consent__title" id="consent-title">Cookies on this site</h2>
+        <p class="consent__text" id="consent-text">We use essential storage to run this site and keep your choice. With your permission we also use analytics and advertising cookies to understand which pages help and to measure our campaigns. You can change or withdraw your choice at any time using &ldquo;Cookie settings&rdquo; in the footer. Read our <a href="/cookies/">cookie policy</a>.</p>
+      </div>
+
+      <div class="consent__actions">
+        <button type="button" class="btn btn--primary consent__btn" data-consent-choice="all">Accept all</button>
+        <button type="button" class="btn consent__btn consent__btn--ghost" data-consent-choice="essential">Reject non-essential</button>
+        <button type="button" class="consent__more" data-consent-choice="settings" aria-expanded="false" aria-controls="consent-preferences">Preferences</button>
+      </div>
+
+      <div class="consent__prefs" id="consent-preferences" hidden>
+        <label class="consent__pref">
+          <span class="consent__pref-copy">
+            <span class="consent__pref-title">Analytics</span>
+            <span class="consent__pref-text">Page views and journey data stored on our own servers, so we can see which pages are used.</span>
+          </span>
+          <input type="checkbox" class="consent__checkbox" data-consent-toggle="analytics">
+        </label>
+
+        <label class="consent__pref">
+          <span class="consent__pref-copy">
+            <span class="consent__pref-title">Marketing</span>
+            <span class="consent__pref-text">Google Ads and Meta measurement, including click identifiers, so we can tell which campaigns produce enquiries.</span>
+          </span>
+          <input type="checkbox" class="consent__checkbox" data-consent-toggle="marketing">
+        </label>
+
+        <div class="consent__prefs-actions">
+          <button type="button" class="btn btn--primary consent__btn" data-consent-choice="save">Save preferences</button>
+          <button type="button" class="consent__more" data-consent-choice="essential">Reject non-essential</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/assets/js/main.js?v=e6e8602e37" defer></script>
+  <script src="/assets/js/site.js?v=e6e8602e37" defer></script>
+  <script src="/assets/js/forms.js?v=e6e8602e37" defer></script>
+  <script src="/assets/js/track.js?v=e6e8602e37" defer
+          data-site="sial"
+          data-endpoint="http://localhost:8000/api/v1/public/tracking/collect"
+          data-consent-endpoint="http://localhost:8000/api/v1/public/consent"
+          data-enabled="true"></script>
+  <script src="/assets/js/consent.js?v=e6e8602e37" defer></script>
+</body>
+</html>
+

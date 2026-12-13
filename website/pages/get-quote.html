@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{# Fee estimate builder. Every price on this page comes from
+   website/data/pricing.json at render time - the template holds no amounts and
+   quote.js holds none either, so a fee change is one file plus a rebuild, and
+   the visible price and the arithmetic can never disagree. The script is loaded
+   through the page-scoped block at the foot of this file, so the other pages pay
+   nothing for it. #}
+
+{% block head %}
+  <link rel="stylesheet" href="/assets/css/quote.min.css?v={{ asset_version }}">
+{% endblock %}
+
+{% block content %}
+{% set default_package = pricing.packages | selectattr('id', 'equalto', pricing.default_package) | first %}
+<section class="quote-intro">
+  <div class="wrap">
+    <nav class="breadcrumb quote-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Get a quote</span>
+    </nav>
+
+    <p class="quote-intro__eyebrow">Fee builder</p>
+    <h1 class="quote-intro__title">Build your fee <span class="quote-intro__mark">estimate</span></h1>
+    <p class="quote-intro__lede">Answer a few questions and a fixed annual fee builds as you go. Nothing is sent anywhere until you ask us to confirm it. {{ pricing.vat_note }}</p>
+  </div>
+</section>
+
+<section class="quote-builder" data-quote
+         data-vat="{{ pricing.vat_rate }}"
+         data-version="{{ pricing.version }}">
+  <div class="wrap quote-builder__grid">
+
+    <div class="quote-builder__main">
+
+      <div class="quote-step">
+        <p class="quote-step__head"><span class="quote-step__num">01</span> Where do you work?</p>
+        <div class="quote-fields">
+          <label class="quote-field">
+            <span class="quote-field__label">Sector</span>
+            <select class="quote-select" id="quoteSector" data-quote-sector>
+{% for group in booking.groups %}
+              <option value="{{ group.id }}"{% if group.id == pricing.default_group %} selected{% endif %}>{{ group.label }}</option>
+{% endfor %}
+            </select>
+          </label>
+          <label class="quote-field">
+            <span class="quote-field__label">Profession</span>
+            <select class="quote-select" id="quoteProfession" data-quote-profession>
+{% for group in booking.groups %}
+{% for profession in group.professions %}
+              <option value="{{ profession.id }}" data-group="{{ group.id }}"{% if group.id != pricing.default_group %} hidden{% endif %}{% if profession.id == pricing.default_profession %} selected{% endif %}>{{ profession.label }}</option>
+{% endfor %}
+{% endfor %}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      {# Steps 02 and 03 share one row. Each package names the add-ons it already
+         covers (`includes` in pricing.json); those rows render ticked and locked
+         so the page never charges twice for the same work. #}
+      <div class="quote-row">
+
+        <div class="quote-step">
+          <p class="quote-step__head"><span class="quote-step__num">02</span> Choose a package</p>
+          <div class="quote-packages">
+{% for package in pricing.packages %}
+            <label class="quote-package"{% if package.id == pricing.default_package %} data-selected="true"{% endif %}>
+              <input type="radio" name="quotePackage" value="{{ package.id }}"
+                     data-quote-package data-price="{{ package.price }}" data-name="{{ package.name }}"
+                     data-includes="{{ package.includes | join(',') }}"
+                     {% if package.id == pricing.default_package %}checked{% endif %}>
+              <span class="quote-package__row">
+                <span class="quote-package__name">{{ package.name }}</span>
+                <span class="quote-package__price">&pound;{{ package.price }}<span class="quote-package__unit"> /yr</span></span>
+              </span>
+              <span class="quote-package__desc">{{ package.summary }}</span>
+            </label>
+{% endfor %}
+          </div>
+        </div>
+
+        <div class="quote-step">
+          <p class="quote-step__head"><span class="quote-step__num">03</span> Additional services</p>
+          <p class="quote-step__hint">Anything your package already includes is ticked. Add whatever else you need.</p>
+          <ul class="quote-addons">
+{% for addon in pricing.addons %}
+{% set is_included = addon.id in default_package.includes %}
+            <li class="quote-addon" data-quote-row data-groups="{{ addon.groups | join(',') }}"
+                {% if pricing.default_group not in addon.groups %} hidden{% endif %}
+                {% if is_included %} data-included="true"{% endif %}>
+              <label class="quote-addon__label">
+                <input type="checkbox" value="{{ addon.id }}"
+                       data-quote-addon data-price="{{ addon.price }}" data-name="{{ addon.name }}"
+                       {% if is_included %} checked disabled{% endif %}>
+                <span class="quote-addon__name">{{ addon.name }}</span>
+                <span class="quote-addon__price" data-addon-price{% if is_included %} hidden{% endif %}>&pound;{{ addon.price }}<span class="quote-addon__unit"> /yr</span></span>
+                <span class="quote-addon__included" data-addon-included{% if not is_included %} hidden{% endif %}>Included</span>
+              </label>
+            </li>
+{% endfor %}
+          </ul>
+        </div>
+
+      </div>
+
+      <noscript>
+        <p class="quote-noscript">The estimate recalculates as you choose, which needs JavaScript. The figures in the panel show
+          the {{ default_package.name }} package. Call <a href="{{ site.phone.href }}">{{ site.phone.display }}</a>
+          and we will work the rest out with you.</p>
+      </noscript>
+    </div>
+
+    <aside class="quote-builder__aside" aria-label="Your estimate">
+      <div class="quote-summary">
+        <p class="quote-summary__title">Your estimate</p>
+
+        <ul class="quote-summary__lines" data-quote-lines>
+          <li>
+            <span data-quote-package-name>{{ default_package.name }} package</span>
+            <span data-quote-package-price>&pound;{{ default_package.price }}</span>
+          </li>
+        </ul>
+
+        <p class="quote-summary__total">
+          <span>Annual total</span>
+          <span><b data-quote-total aria-live="polite">&pound;{{ default_package.price }}</b><span class="quote-summary__unit"> /yr</span></span>
+        </p>
+        <p class="quote-summary__vat" data-quote-vat>&pound;{{ "%.2f" | format(default_package.price * (100 + pricing.vat_rate) / 100) }} per year including VAT</p>
+
+        <p class="quote-summary__note">{{ pricing.estimate_note }}</p>
+
+        <button class="btn btn--ink quote-summary__cta" type="button" data-booking-open>Have us confirm this fee</button>
+        <p class="quote-summary__links">
+          <button class="quote-summary__reset" type="button" data-quote-reset>Start again</button>
+          <a href="{{ site.phone.href }}">Call {{ site.phone.display }}</a>
+        </p>
+      </div>
+    </aside>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/assets/js/quote.min.js?v={{ asset_version }}" defer></script>
+{% endblock %}

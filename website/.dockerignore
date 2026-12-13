@@ -1,0 +1,6 @@
+# Used only if this directory is ever built on its own. The website image in
+# docker-compose.yml builds from the repository root instead (it needs
+# backend/libs/sitebuild), where the root .dockerignore applies.
+dist/
+_legacy/
+_design/

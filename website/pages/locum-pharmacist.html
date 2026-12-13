@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/healthcare-accountants/">Healthcare Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Locum Pharmacists</span>
+      </nav>
+      <p class="page-hero__eyebrow">Pharmacy accountants</p>
+      <h1 class="page-hero__title" id="page-title">Accountants for Locum Pharmacists</h1>
+      <p class="page-hero__lede">Working across several pharmacies brings varied income, plenty of travel and a tax bill that arrives twice a year. Our locum pharmacist accountants prepare your tax return, claim every allowable expense, plan your payments on account and advise whether a limited company suits you.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Introduction ---------------------------------------------------- -->
+<section class="section" id="intro" aria-labelledby="intro-title">
+  <div class="wrap two-col two-col--aside">
+    <div>
+      <p class="eyebrow">Locum pharmacists</p>
+      <h2 class="h2" id="intro-title">Tax and accounting for locum pharmacists</h2>
+    </div>
+
+    <div>
+      <div class="copy">
+        <p class="lead">Most locum pharmacists are self-employed and invoice pharmacies or agencies directly. That means keeping records of every shift, setting aside money for tax and filing a Self Assessment return each year. We take care of the paperwork and tell you in advance what you will owe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our services ---------------------------------------------------- -->
+<section class="section section--mist" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight section-head--top">
+      <div class="section-head__text">
+        <p class="eyebrow">Our services</p>
+        <h2 class="h2" id="services-title">How we help locum <span class="accent">pharmacists</span></h2>
+      </div>
+    </div>
+
+    <div class="service-grid service-grid--three">
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg>
+        </span>
+        <h3>Self Assessment Tax Returns</h3>
+        <p>Your tax return prepared from your invoices and payments. From April 2026, self-employed people with qualifying income over &pound;50,000 must also keep digital records and send quarterly updates to HMRC under Making Tax Digital, and the threshold falls to &pound;30,000 from April 2027. We set up the software and file the updates for you.</p>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 10h16"/><path d="M9 6V4M15 6V4"/></svg>
+        </span>
+        <h3>Allowable Expenses</h3>
+        <p>GPhC registration, indemnity insurance, professional memberships, courses, and mileage between pharmacies, claimed correctly and recorded through the year.</p>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        </span>
+        <h3>Planning for Tax Payments</h3>
+        <p>Payments on account are due on 31 January and 31 July. Your first years as a locum often bring a larger January bill, because a balancing payment and the first advance payment fall due together. We tell you what to set aside.</p>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg>
+        </span>
+        <h3>Managing Irregular Income</h3>
+        <p>Locum income changes from month to month. Keep a copy of every invoice and payment, a mileage log and receipts for fees, insurance and courses; we turn them into clear records that protect you if HMRC asks questions.</p>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5L12 21l8-4.5"/></svg>
+        </span>
+        <h3>Choosing Your Structure</h3>
+        <p>Self-employment is simpler and suits most locum pharmacists. A limited company can reduce tax at higher incomes, but brings company accounts, payroll and IR35 checks on each engagement. The right answer depends on your employment status, profits, personal income requirements, tax extraction costs and ongoing administration, so we compare both with your real figures before recommending an approach.</p>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-2.9 7.6-7 9-4.1-1.4-7-4.6-7-9V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>
+        </span>
+        <h3>VAT Checks</h3>
+        <p>Most locum pharmacy services are exempt from VAT, so registration is usually not needed. The position depends on the services supplied and the contractual arrangements: supplying staff can be treated differently from supplying healthcare. We review your engagements and taxable turnover to establish your VAT obligations, including where you also earn from taxable work such as training or consultancy.</p>
+      </article>
+    </div>
+
+    <div class="mt-36">
+      <div class="cta-bar cta-bar--navy">
+        <div>
+          <h3>Planning to open your own pharmacy?</h3>
+          <p>When you are ready to buy or open a pharmacy, we help with the business plan, structure and finance.</p>
+        </div>
+        <a class="btn btn--primary" href="/sector/pharmacists/">Pharmacy accountants</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial ------------------------------------------------------ -->
+<section class="section section--navy">
+  <div class="wrap">
+    <figure class="bigquote bigquote--on-dark">
+      <span class="bigquote__mark" aria-hidden="true">&ldquo;</span>
+      <blockquote>I&rsquo;ve been really impressed with Sial&rsquo;s knowledge of the pharma industry, and it has made my life so much easier, having someone around who I don&rsquo;t need to explain everything to!</blockquote>
+      <figcaption>Geoffrey J, Pharmacy Locum, Peterborough</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Guides ----------------------------------------------------------- -->
+<section class="section" aria-labelledby="articles-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Recent articles</p>
+        <h2 class="h2" id="articles-title">Guides for locum pharmacists</h2>
+      </div>
+      <a class="arrow-link" href="/insights/">View all articles</a>
+    </div>
+
+    <div class="art-cards">
+      <article class="art-card">
+        <div class="art-card__body">
+          <h3>Self Assessment tax returns for pharmacists</h3>
+          <a class="arrow-link" href="/insights/">Read more <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="art-card">
+        <div class="art-card__body">
+          <h3>Autumn Budget 2026: what pharmacists need to know</h3>
+          <a class="arrow-link" href="/insights/">Read more <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section section--mist" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Answers from our pharmacy specialist accountants</p>
+      <h2 class="h2" id="faq-title">Locum pharmacist tax questions</h2>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>Are locum pharmacists self-employed?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Most are, when they invoice pharmacies or agencies for individual shifts and control how they work. Some agency arrangements are paid through PAYE or an umbrella company instead. Employment status depends on the contractual terms and the actual working relationship, not just how payments are invoiced, so your status is decided engagement by engagement.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What can a locum pharmacist claim?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>GPhC fees, indemnity insurance, professional memberships, work-related courses, equipment, a share of phone costs and travel between pharmacies. Ordinary commuting to a regular workplace can&rsquo;t be claimed.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How is a locum pharmacist taxed?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Self-employed locums pay Income Tax and National Insurance on their profits through Self Assessment, usually with payments on account on 31 January and 31 July.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Should a locum pharmacist set up a limited company?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>It can save tax at higher incomes but adds cost and IR35 checks. The overall position depends on your profits, personal income requirements, tax extraction costs and ongoing administration, so we compare both options with your real figures first.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can I claim mileage between pharmacies?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Usually yes, for travel to temporary workplaces. The rules depend on your employment status and working arrangements: employees follow the employment travel expense rules, while self-employed pharmacists must show the journey was undertaken wholly and exclusively for business purposes. Keep a mileage log and we apply HMRC&rsquo;s mileage rates or your actual costs.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do I need to register for VAT as a locum pharmacist?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Usually not, because most locum pharmacy services are exempt from VAT where the relevant conditions are satisfied. Supplying staff can give rise to a different VAT treatment, even where the individual undertaking the work is a registered healthcare professional. We review your engagements and taxable turnover to determine your VAT obligations, including where you also earn from taxable work such as training or consultancy.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to an accountant for locum pharmacists" %}
+    {% set form_intro = "Tell us roughly how many shifts you work and who pays you, and we will give you a fixed-fee quote." %}
+    {% set services = [
+      ("self-assessment-tax-return", "Self Assessment tax return"),
+      ("allowable-expenses", "Allowable expenses"),
+      ("choosing-a-business-structure", "Choosing a business structure"),
+      ("planning-for-tax-payments", "Planning for tax payments"),
+      ("vat", "VAT"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <a class="contact-card__mapimg" href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF" aria-label="Open our Wanstead office in Google Maps">
+        <img src="/assets/img/contact-map.webp" width="806" height="452" alt="Map showing the SIAL Accountants office at 8 Station Parade, Wanstead, London E11 1QF" loading="lazy" decoding="async">
+      </a>
+      <p class="copy contact-card__map"><a href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">8 Station Parade, Wanstead &mdash; open in Google Maps &rarr;</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

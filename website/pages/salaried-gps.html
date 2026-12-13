@@ -1,0 +1,393 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/medical-accountants/">Medical Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Salaried GPs</span>
+      </nav>
+      <p class="page-hero__eyebrow">Medical accountants</p>
+      <h1 class="page-hero__title" id="page-title">Accountants for Salaried GPs: Self Assessment and Type 2 Forms</h1>
+      <p class="page-hero__lede">Being a salaried GP does not necessarily mean your tax and pension affairs are straightforward. Multiple employments, additional locum sessions, changing tax codes, professional expenses and NHS pension requirements can make managing your finances more complicated.</p>
+      <p class="page-hero__lede">Our specialist accountants help salaried GPs understand their tax position, claim eligible expenses and keep their NHS pension reporting up to date.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Why an accountant ------------------------------------------------ -->
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Salaried GPs</p>
+        <h2 class="h2" id="why-title">Why salaried GPs still need an accountant</h2>
+      </div>
+    </div>
+
+    <figure class="pullquote">
+      <svg width="44" height="32" viewBox="0 0 44 32" fill="none" aria-hidden="true"><path d="M18 2C8 6 2 14 2 24v6h16V14h-8c0-4 3-7 8-9zm24 0c-10 4-16 12-16 22v6h16V14h-8c0-4 3-7 8-9z" fill="rgba(56,194,203,0.45)"/></svg>
+      <blockquote>
+        <p>Your salary is taxed through the practice. Your pension paperwork is yours.</p>
+      </blockquote>
+    </figure>
+
+    <div class="mini-cards mini-cards--lg mt-36">
+      <div class="mini-card">
+        <h3>Several income sources</h3>
+        <p>Many salaried GPs also do locum sessions, out-of-hours work, teaching, appraisals or private work. Each source is taxed differently, and PAYE alone won&rsquo;t cover them.</p>
+      </div>
+      <div class="mini-card">
+        <h3>NHS pension contributions</h3>
+        <p>Your contributions are taken through payroll, but your pensionable pay must also be reported on your Type 2 form each year.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Allowable expenses</h3>
+        <p>GMC, BMA and RCGP fees, indemnity you pay yourself and some work travel can reduce your tax. Many salaried GPs never claim them.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Self Assessment</h3>
+        <p>You need a tax return if you have untaxed income such as locum or private work, or a pension annual allowance charge. We file it and work out what you owe or are owed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How we help ------------------------------------------------------ -->
+<section class="section section--mist" id="help" aria-labelledby="help-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">How we help</p>
+        <h2 class="h2" id="help-title">Support built around a salaried GP&rsquo;s year</h2>
+      </div>
+    </div>
+
+    <div class="art-cards">
+      <article class="art-card">
+        <div class="art-card__art">
+          <svg viewBox="0 0 380 180" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M232 0h148v92z" fill="rgba(255,255,255,0.045)"/>
+            <g transform="rotate(-4 175 90)">
+              <rect x="126" y="32" width="98" height="116" rx="8" fill="#fff"/>
+              <rect x="138" y="46" width="34" height="6" rx="3" fill="#38c2cb"/>
+              <rect x="138" y="62" width="70" height="6" rx="3" fill="#dbe3ea"/>
+              <rect x="138" y="76" width="54" height="6" rx="3" fill="#dbe3ea"/>
+              <rect x="138" y="90" width="64" height="6" rx="3" fill="#dbe3ea"/>
+              <rect x="138" y="108" width="30" height="6" rx="3" fill="#38c2cb"/>
+              <rect x="138" y="122" width="58" height="6" rx="3" fill="#dbe3ea"/>
+            </g>
+            <circle cx="238" cy="62" r="23" fill="#38c2cb"/>
+            <text x="238" y="69" text-anchor="middle" font-family="Poppins,Inter,sans-serif" font-size="17" font-weight="600" fill="#002352">%</text>
+          </svg>
+        </div>
+        <div class="art-card__body">
+          <h3>Tax planning and compliance</h3>
+          <p class="copy">Your tax return filed before 31 January, with payments on account checked so you are not overpaying.</p>
+        </div>
+      </article>
+
+      <article class="art-card">
+        <div class="art-card__art">
+          <svg viewBox="0 0 380 180" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M214 0h166v180z" fill="rgba(255,255,255,0.04)"/>
+            <g transform="rotate(3 160 90)">
+              <rect x="104" y="30" width="100" height="118" rx="8" fill="#fff"/>
+              <g stroke="#dbe3ea" stroke-width="6" stroke-linecap="round">
+                <path d="M118 52h44"/>
+                <path d="M132 72h44"/>
+                <path d="M118 92h44"/>
+                <path d="M132 112h40"/>
+              </g>
+              <path d="M118 68l7 7 12-13" stroke="#38c2cb" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M132 108l6 6 10-11" stroke="#38c2cb" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <path d="M238 74l27 8v30c0 17-12 28-27 34-15-6-27-17-27-34V82z" fill="#38c2cb"/>
+            <path d="M226 108l9 9 17-19" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="art-card__body">
+          <h3>NHS pension and retirement planning</h3>
+          <p class="copy">Annual allowance checks if your pension grows quickly, and advice before you change sessions or roles.</p>
+        </div>
+      </article>
+
+      <article class="art-card">
+        <div class="art-card__art">
+          <svg viewBox="0 0 380 180" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M196 0h184v180z" fill="rgba(255,255,255,0.04)"/>
+            <g transform="rotate(-3 140 90)">
+              <rect x="92" y="34" width="96" height="112" rx="8" fill="#fff"/>
+              <rect x="104" y="48" width="34" height="6" rx="3" fill="#38c2cb"/>
+              <rect x="104" y="64" width="68" height="6" rx="3" fill="#dbe3ea"/>
+              <rect x="104" y="78" width="50" height="6" rx="3" fill="#dbe3ea"/>
+              <rect x="104" y="92" width="62" height="6" rx="3" fill="#dbe3ea"/>
+              <rect x="104" y="110" width="28" height="6" rx="3" fill="#38c2cb"/>
+            </g>
+            <path d="M198 112l24-16 22-14 26-18" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 8"/>
+            <circle cx="198" cy="112" r="4" fill="#38c2cb"/>
+            <circle cx="222" cy="96" r="4" fill="#38c2cb"/>
+            <circle cx="244" cy="82" r="4" fill="#38c2cb"/>
+            <circle cx="282" cy="58" r="13" fill="#fff"/>
+            <circle cx="282" cy="58" r="6" fill="#38c2cb"/>
+            <path d="M282 74v106" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 8"/>
+          </svg>
+        </div>
+        <div class="art-card__body">
+          <h3>Expense claims and deductions</h3>
+          <p class="copy">Professional subscriptions, courses and work travel claimed correctly, including past years where possible.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="mini-cards mini-cards--wide mini-cards--lg">
+      <div class="mini-card">
+        <h3>Personalised advice</h3>
+        <p>Our experienced medical accounting team understands the pressures of working across multiple GP roles and provides specialist support tailored to your circumstances.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Transparent pricing</h3>
+        <p>A fixed fee agreed upfront after a free call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Your payslip ----------------------------------------------------- -->
+<section class="section" id="payslip" aria-labelledby="payslip-title">
+  <div class="wrap two-col">
+    <div>
+      <div class="payslip-card">
+        <div class="payslip-card__head">
+          <p class="payslip-card__title">Your payslip</p>
+          <span class="payslip-card__meta" aria-hidden="true">
+            <span class="payslip-card__bar payslip-card__bar--a"></span>
+            <span class="payslip-card__bar payslip-card__bar--c"></span>
+          </span>
+        </div>
+        <div class="payslip-card__row"><span class="payslip-card__bar payslip-card__bar--a"></span><span class="payslip-card__bar payslip-card__bar--b"></span><span class="payslip-card__bar payslip-card__bar--c"></span></div>
+        <p class="payslip-card__status">
+          <span class="payslip-card__check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+          </span>
+          Tax code reviewed
+        </p>
+        <div class="payslip-card__row"><span class="payslip-card__bar payslip-card__bar--a"></span><span class="payslip-card__bar payslip-card__bar--b"></span><span class="payslip-card__bar payslip-card__bar--c"></span></div>
+        <div class="payslip-card__row"><span class="payslip-card__bar payslip-card__bar--a"></span><span class="payslip-card__bar payslip-card__bar--b"></span><span class="payslip-card__bar payslip-card__bar--c"></span></div>
+      </div>
+    </div>
+
+    <div>
+      <p class="eyebrow">Your payslip</p>
+      <h2 class="h2" id="payslip-title">How our accountants help salaried GPs</h2>
+      <div class="num-list mt-36">
+        <div class="num-list__item">
+          <span class="num-list__num">01</span>
+          <div>
+            <h3>PAYE income tax</h3>
+            <p>We review your PAYE tax codes, employment income and relevant deductions to identify potential discrepancies and establish whether you have overpaid or underpaid tax.</p>
+          </div>
+        </div>
+        <div class="num-list__item">
+          <span class="num-list__num">02</span>
+          <div>
+            <h3>Pension contributions</h3>
+            <p>We make sure your pensionable pay and contributions are recorded correctly across all your roles.</p>
+          </div>
+        </div>
+        <div class="num-list__item">
+          <span class="num-list__num">03</span>
+          <div>
+            <h3>Employment benefits</h3>
+            <p>We check benefits such as medical insurance or car arrangements, and how they affect your tax code.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Type 2 form ------------------------------------------------------ -->
+<section class="section section--mist" id="pension" aria-labelledby="pension-title">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">NHS pension</p>
+      <h2 class="h2" id="pension-title">Your yearly Type 2 form, explained</h2>
+    </div>
+
+    <div>
+      <p class="copy">Eligible salaried and assistant GPs in England are generally required to complete an annual Type 2 medical practitioner pension self-assessment form. The form helps reconcile pensionable earnings and contributions across relevant practitioner roles.</p>
+      <p class="copy mt-20">We review your payslips, pensionable earnings, contributions and other relevant income records to prepare your Type 2 form. Different administrative arrangements apply in other UK nations.</p>
+      <p class="mt-20"><a class="arrow-link" href="/services/type-2-self-assessment-nhs-pension-gps/">Read our Type 2 self-assessment guide <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Partnership CTA -------------------------------------------------- -->
+<section class="section" aria-labelledby="partner-cta-title">
+  <div class="wrap">
+    <div class="cta-bar cta-bar--navy">
+      <div>
+        <h2 id="partner-cta-title">Moving into partnership?</h2>
+        <p>If you become a GP partner during the tax year, your tax and pension reporting requirements may change. Depending on your roles during the year, you may need to complete both Type 1 and Type 2 pension documentation. We assess your individual circumstances to identify the relevant requirements.</p>
+      </div>
+      <a class="btn btn--primary" href="/sector/gp-partners/">Accountants for GP partners
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section section--mist" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Salaried GPs</p>
+      <h2 class="h2" id="faq-title">Salaried GP tax questions</h2>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>Do I need to submit a tax return if I&rsquo;m a salaried GP?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Not necessarily. If your income is fully taxed through PAYE and you have no other Self Assessment reporting requirements, you may not need to submit a personal tax return. However, additional self-employment income, rental income, certain pension tax charges and other circumstances may create a reporting requirement. We can review your position and establish whether a tax return is required.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How does the NHS pension scheme affect my taxes?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Your contributions get tax relief through payroll. If your pension grows by more than your annual allowance in a year, a tax charge can arise, which is reported on your tax return.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What expenses can a salaried GP claim?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Professional subscriptions on HMRC&rsquo;s approved list (such as GMC, BMA and RCGP fees), indemnity you pay yourself and some work travel between sites. Ordinary commuting can&rsquo;t be claimed.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What is a Type 2 form?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>An annual NHS pension form for salaried and other non-partner GPs, showing pensionable pay from each practice so contributions can be checked.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>I work at two practices. Is my tax code right?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Often not. With more than one employer, your personal allowance can be split wrongly. We check and ask HMRC to correct it.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can you also handle my locum sessions?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We include locum income, expenses and Forms A and B in the same service. <a href="/sector/accountants-for-locum-doctors/">Accountants for locum doctors</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Guides ----------------------------------------------------------- -->
+<section class="section" aria-labelledby="read-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Read more on</p>
+        <h2 class="h2" id="read-title">Guides for salaried GPs</h2>
+      </div>
+    </div>
+
+    <div class="row-links row-links--single">
+      <a class="row-link" href="/services/type-2-self-assessment-nhs-pension-gps/">
+        <b>Type 2 self-assessment for NHS pension</b>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/self-assessment-tax-returns-for-doctors/">
+        <b>Self Assessment tax returns for doctors</b>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/insights/">
+        <b>Autumn Budget 2026 for GPs</b>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section section--mist" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to an accountant for salaried GPs" %}
+    {% set form_intro = "Send us your payslips and last tax return, and we will tell you what can be improved." %}
+    {% set services = [
+      ("self-assessment-tax-return", "Self Assessment tax return"),
+      ("type-2-pension-form", "Type 2 pension form"),
+      ("payslip-and-tax-code-review", "Payslip and tax code review"),
+      ("expenses-and-deductions", "Expenses and deductions"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <a class="contact-card__mapimg" href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">
+        <img src="/assets/img/contact-map.webp" width="806" height="452" alt="Map showing SIAL Accountants at 8 Station Parade, Wanstead, London E11 1QF" loading="lazy" decoding="async">
+      </a>
+      <p class="copy mt-20"><a href="/medical-accountants/">&larr; Back to medical accountants</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

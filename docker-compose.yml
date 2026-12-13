@@ -1,0 +1,119 @@
+# Local development stack for the SIAL Accountants project.
+#
+#   docker compose build          # build backend + frontend + website images
+#   docker compose up             # api :8000 · web :5173 · website :8080 · redis
+#   docker compose up --build     # rebuild and run
+#   docker compose logs -f api    # follow backend logs
+#
+# Backend: FastAPI api-gateway (uvicorn --reload, source bind-mounted from ./backend).
+# Frontend: Vite dev server (source bind-mounted from ./frontend, node_modules
+#           kept in a named volume so the host Windows binaries never leak in).
+# Website: static marketing site served by nginx (source bind-mounted from
+#          ./website). Its forms POST cross-origin to the api service, so the
+#          origin http://localhost:8080 must stay in SECURITY_CORS_ORIGINS.
+#
+# The backend reads .env.<APP_ENVIRONMENT> from the REPOSITORY ROOT, so the
+# container gets backend/env.development mounted as /app/.env.development
+# (project root inside the image is /app — see backend/libs/common/config.py).
+
+name: sial-website
+
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: sial-website/backend:dev
+    container_name: sial-api
+    # Dev server with hot reload; the image CMD is the Railway/production one.
+    command: uvicorn backend.api_gateway.src.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app/backend
+    env_file:
+      - ./backend/env.development
+    environment:
+      APP_ENVIRONMENT: development
+      APP_DEBUG: "true"
+      PORT: "8000"
+      PYTHONPATH: /app
+      PYTHONUNBUFFERED: "1"
+      # Force polling so edits on the Windows bind mount are picked up reliably.
+      WATCHFILES_FORCE_POLLING: "true"
+      # Container Redis service; the config loader preserves infra REDIS_* vars
+      # when the dev env file is loaded with override=True.
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_DB: "0"
+      # RedisConfig.redis_url prefers REDIS_URL over host/port, so this must be
+      # pinned to the container service or a URL left in env.development wins
+      # and pub/sub, cache and rate limiting all fail together.
+      REDIS_URL: redis://redis:6379/0
+      # Plain TCP inside the compose network; TLS is for the Upstash endpoint.
+      REDIS_SSL: "false"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app/backend
+      - ./backend/env.development:/app/.env.development:ro
+      - ./backend/logs:/app/backend/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: sial-website/frontend:dev
+    container_name: sial-web
+    environment:
+      CHOKIDAR_USEPOLLING: "1"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      # Reuse the node_modules installed in the image instead of the host folder.
+      - fe_node_modules:/app/node_modules
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # Public marketing site. Rendered by backend/libs/sitebuild at image build
+  # time and served by nginx from exactly the tree that gets uploaded to cPanel,
+  # so localhost:8080 == public_html. No bind mount: after editing pages/ or
+  # data/, run `docker compose build website` (or use the fast loop,
+  # `python backend/scripts/build_site.py --serve`).
+  website:
+    build:
+      context: .
+      dockerfile: website/Dockerfile
+      args:
+        # Forms on :8080 POST to the local api, not the public host.
+        SITE_API_BASE_URL: http://localhost:8000/api/v1
+    image: sial-website/website:dev
+    container_name: sial-website-static
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    healthcheck:
+      # 127.0.0.1, not localhost: inside the container localhost resolves to
+      # ::1 first and nginx only listens on IPv4, so the probe fails.
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: sial-redis
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  fe_node_modules:

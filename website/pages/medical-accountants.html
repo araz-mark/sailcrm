@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/sectors/">Sectors</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Medical Accountants</span>
+      </nav>
+      <p class="page-hero__eyebrow">Medical accountants</p>
+      <h1 class="page-hero__title" id="page-title">Specialist Medical Accountants for Doctors and GP Practices</h1>
+      <p class="page-hero__lede">From your first years as a doctor to becoming a consultant, GP partner or practice owner, your financial responsibilities evolve throughout your medical career.</p>
+      <p class="page-hero__lede">Our specialist medical accountants understand the complexities of NHS income, private practice, partnership finances and NHS pensions. We provide accounting, tax planning and business advisory services tailored to your circumstances, helping you manage your finances with confidence at every stage of your career.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      <div class="hero-panel">
+        <p class="hero-panel__label">Find your profession</p>
+        <div class="chip-row">
+          <a class="chip chip--on-dark" href="/sector/gp-partners/">GP Partners</a>
+          <a class="chip chip--on-dark" href="/sector/gp-practices/">GP Practices</a>
+          <a class="chip chip--on-dark" href="/sector/salaried-gps/">Salaried GPs</a>
+          <a class="chip chip--on-dark" href="/sector/accountants-for-locum-doctors/">Locum GPs</a>
+          <a class="chip chip--on-dark" href="/sector/accountant-for-hospital-consultants/">NHS Consultants</a>
+          <a class="chip chip--on-dark" href="/sector/private-consultants/">Private Consultants</a>
+          <a class="chip chip--on-dark" href="/sector/accountants-for-trainee-doctors/">Medical Registrars</a>
+          <a class="chip chip--on-dark" href="/sector/primary-care-networks/">Primary Care Networks</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Choose your profession ------------------------------------------ -->
+<section class="section" id="professions" aria-labelledby="professions-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Medical accountants</p>
+        <h2 class="h2" id="professions-title">Medical accounting services for every type of <span class="accent">doctor</span></h2>
+        <p>Choose your role to see exactly how we help.</p>
+      </div>
+    </div>
+
+    <p class="eyebrow">GPs</p>
+    <div class="link-cards">
+      <a class="link-card" href="/sector/gp-partners/">
+        <h3>GP Partners</h3>
+        <p>Partnership tax and Type 1 certificates. Your personal tax on partnership profits, your annual pension certificate and advice when you join or leave a partnership.</p>
+        <span class="link-card__more">View GP Partners &rarr;</span>
+      </a>
+      <a class="link-card" href="/sector/gp-practices/">
+        <h3>GP Practices</h3>
+        <p>Practice accounts, payroll and bookkeeping. Year-end and partnership accounts, benchmarking, payroll and bookkeeping for GP surgeries.</p>
+        <span class="link-card__more">View GP Practices &rarr;</span>
+      </a>
+      <a class="link-card" href="/sector/salaried-gps/">
+        <h3>Salaried GPs</h3>
+        <p>Self Assessment and Type 2 forms. Tax returns, Type 2 pension forms, expense claims and tax code checks for salaried and sessional GPs.</p>
+        <span class="link-card__more">View Salaried GPs &rarr;</span>
+      </a>
+      <a class="link-card" href="/sector/accountants-for-locum-doctors/">
+        <h3>Locum GPs</h3>
+        <p>Locum tax, expenses and Forms A and B. Tax returns and expenses for locum doctors, NHS pension contributions on locum work, and limited company and IR35 advice.</p>
+        <span class="link-card__more">View Locum GPs &rarr;</span>
+      </a>
+    </div>
+
+    <p class="eyebrow mt-48">Consultants and registrars</p>
+    <div class="link-cards link-cards--three">
+      <a class="link-card" href="/sector/accountant-for-hospital-consultants/">
+        <h3>NHS Consultants</h3>
+        <p>NHS pension and annual allowance. Tax on NHS and private income, annual allowance checks and Scheme Pays for hospital consultants.</p>
+        <span class="link-card__more">View NHS Consultants &rarr;</span>
+      </a>
+      <a class="link-card" href="/sector/private-consultants/">
+        <h3>Private Consultants</h3>
+        <p>Private practice income and incorporation. Accounts for private practice income and advice on whether a limited company suits you.</p>
+        <span class="link-card__more">View Private Consultants &rarr;</span>
+      </a>
+      <a class="link-card" href="/sector/accountants-for-trainee-doctors/">
+        <h3>Medical Registrars</h3>
+        <p>Tax returns and tax code checks. Tax code checks, refunds for professional fees and exam costs, and your first tax returns.</p>
+        <span class="link-card__more">View Medical Registrars &rarr;</span>
+      </a>
+    </div>
+
+    <p class="eyebrow mt-48">Networks</p>
+    <div class="link-cards link-cards--two">
+      <a class="link-card" href="/sector/primary-care-networks/">
+        <h3>Primary Care Networks</h3>
+        <p>PCN finance and reporting. Accounts, budgets and reporting for PCNs and the practices within them.</p>
+        <span class="link-card__more">View Primary Care Networks &rarr;</span>
+      </a>
+      <a class="link-card link-card--cta" href="{{ site.booking.url }}" data-booking-open>
+        <h3>Not sure which applies to you?</h3>
+        <p>Many doctors have more than one role, for example salaried work plus locum sessions or private practice. Discuss your query online and we will look at all your income together.</p>
+        <span class="link-card__more">Discuss your query online &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- What we cover --------------------------------------------------- -->
+<section class="section section--mist" aria-labelledby="cover-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">What we cover</p>
+        <h2 class="h2" id="cover-title">How our medical accountants support you</h2>
+      </div>
+    </div>
+
+    <div class="mini-cards mini-cards--four">
+      <div class="mini-card">
+        <h3>Accounts</h3>
+        <p>Year-end accounts for practices, partnerships and limited companies, prepared on time and explained in plain English.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Tax</h3>
+        <p>Self Assessment, partnership and company tax returns, with a review of professional subscriptions, medical indemnity, travel and training to establish which qualify for tax relief.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Payroll</h3>
+        <p>Monthly payroll, pension auto-enrolment and RTI submissions for GP practices and medical businesses.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Planning ahead</h3>
+        <p>Tax and pension planning before the year ends, so you know what you will owe in January and July.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Tracking progress</h3>
+        <p>Management accounts and benchmarking, so practices can compare their income and costs with other practices.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Your set-up</h3>
+        <p>Advice on whether to work as an employee, self-employed or through a limited company, including IR35 for locum and private work.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Acquisitions and exit</h3>
+        <p>Support when you buy into or leave a practice, change partnership shares or plan retirement.</p>
+      </div>
+      <a class="mini-card" href="/contact/">
+        <h3>Get a Quote</h3>
+        <p>Fixed fees agreed upfront after a free consultation.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Pensions, networks and tax returns ------------------------------- -->
+<section class="section" aria-labelledby="also-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Pensions, networks and tax returns</p>
+        <h2 class="h2" id="also-title">NHS pensions, Primary Care Networks and tax returns for doctors</h2>
+      </div>
+    </div>
+
+    <div class="copy-stack">
+      <p>Your NHS pension reporting requirements depend on the nature of your pensionable work. GP partners generally complete <a href="/services/type-1-pension-certificate/">Type 1 pension certificates</a>, while eligible salaried and assistant GPs complete <a href="/services/type-2-self-assessment-nhs-pension-gps/">Type 2 pension self-assessment forms</a>. Self-employed GP locums generally pension eligible locum work through Forms A and B. Doctors with multiple roles may have additional reporting requirements.</p>
+      <p>In England, this pension paperwork is administered through PCSE (Primary Care Support England). The other UK nations have different administrative arrangements.</p>
+      <p>The McCloud remedy affects eligible NHS Pension Scheme members with relevant pensionable service during the remedy period, from 1 April 2015 to 31 March 2022, who satisfy the applicable earlier service and continuity requirements. Eligible members may need to review their historic annual allowance calculations and pension tax position.</p>
+      <p>Our specialist team can help you understand the tax implications of the remedy and review the relevant pension information.</p>
+    </div>
+
+    <div class="row-links mt-36" id="also">
+      <a class="row-link" href="/sector/primary-care-networks/">
+        <span><b>Primary Care Networks</b><span>Accounts and reporting for PCNs.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/services/nhs-pension-services/">
+        <span><b>Superannuation &amp; Pensions</b><span>Type 1 and Type 2 NHS pension certificates.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/services/mccloud-remedy/">
+        <span><b>McCloud Remedy</b><span>Support with the NHS pension remedy.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/services/tax-returns/">
+        <span><b>Self Assessment tax returns for doctors</b><span>Personal tax returns, filed on time.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/healthcare-accountants/">
+        <span><b>Healthcare accountants</b><span>For dentists, pharmacists and opticians.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/team/">
+        <span><b>Meet the team</b><span>The people who look after your affairs.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ ------------------------------------------------------------- -->
+<section class="section section--mist" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Medical accountants</p>
+      <h2 class="h2" id="faq-title">Questions doctors ask about medical accountants</h2>
+      <p>Quick answers about working with SIAL as a medical professional.</p>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>What does a medical accountant do?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>A medical accountant prepares accounts and tax returns for doctors and medical practices, and handles the NHS-specific work around them: pension certificates, annual allowance checks, partnership accounts and locum pension forms.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do doctors need a specialist accountant?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Not always, but most doctors benefit. NHS pay, pension rules and mixed income from salaried, locum and private work are where general accountants most often make mistakes, and those mistakes can mean overpaid tax or an unexpected pension charge.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Who do you work with?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>GP partners and practices, salaried and locum GPs, NHS and private consultants, medical registrars and trainee doctors, and Primary Care Networks.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do you help with NHS pensions?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We prepare Type 1 and Type 2 certificates, check your annual allowance position, help with Scheme Pays elections and review McCloud remedy statements.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What expenses can doctors claim?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>We review your professional subscriptions, medical indemnity costs, travel, training and other expenses to establish which qualify for tax relief. The rules differ depending on whether you are employed, self-employed or operating through a limited company.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Should I set up a limited company?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>It can suit doctors with significant private income, but it affects NHS pension access for some work and brings extra costs. We compare the options using your real figures before you decide.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do I have to be based in London?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>No. Our office is in Wanstead, East London, and we act for doctors across the UK by phone and video.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How do I get started?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Discuss your query online or ask for a quote. We agree a fixed fee, contact your current accountant for your records and take it from there.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry --------------------------------------------------------- -->
+<section class="section" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set show_practice = false %}
+    {% set form_title = "Speak to a medical accountant" %}
+    {% set form_intro = "Tell us about your role and we will reply within one working day." %}
+    {% set sectors = [
+      ("medical-gp", "Medical / GP"),
+      ("medical-consultant", "Medical / Consultant"),
+      ("medical-registrar", "Medical / Registrar"),
+      ("opticians", "Opticians"),
+      ("dental", "Dental"),
+      ("pharmacists", "Pharmacists"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <p class="copy mt-20"><a href="/team/">Meet the team &rarr;</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

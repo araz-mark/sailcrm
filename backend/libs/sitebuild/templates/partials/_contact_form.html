@@ -1,0 +1,73 @@
+{# The contact form. Rendered twice: the hand-written panel on /contact/ and the
+   question card in the hero of every sector and service page
+   (_consult_form.html), because both ask the same questions and post to the
+   same intake endpoint - site.json api.base_url + api.lead_endpoint, the CRM's
+   public leads route. A question asked from a sector page therefore lands as a
+   lead beside one sent from the contact page, told apart by data-form-key.
+
+   Set on the line before the include:
+     contact_form_key        - data-form-key, "contact_enquiry" (default) on
+                               /contact/, "free_consultation" in the hero card
+                               so the CRM still shows which card was answered
+     contact_form_labelledby - id of the heading that names the form
+     contact_form_submit     - submit button label, "Submit" by default
+
+   Handler: website/assets/js/forms.js - it posts JSON to data-lead-endpoint
+   and mints the reCAPTCHA v3 token from data-recaptcha-site-key. The action
+   attribute repeats the same URL for a browser without JavaScript. #}
+<form action="{{ site.api.base_url }}{{ site.api.lead_endpoint }}" method="post"
+      data-lead-form
+      data-form-key="{{ contact_form_key|default('contact_enquiry') }}"
+      data-recaptcha-site-key="{{ site.forms.recaptcha_site_key }}"
+      data-source-page="{{ page.path }}"
+      data-lead-endpoint="{{ site.api.base_url }}{{ site.api.lead_endpoint }}"
+      aria-labelledby="{{ contact_form_labelledby|default('enquiry-title') }}">
+  <div class="field-row">
+    <label class="field">First name *
+      <input type="text" name="first" autocomplete="given-name" required>
+    </label>
+    <label class="field">Last name *
+      <input type="text" name="last" autocomplete="family-name" required>
+    </label>
+  </div>
+  <div class="field-row">
+    <label class="field">Phone number
+      <input type="tel" name="phone" autocomplete="tel">
+    </label>
+    <label class="field">Email *
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+  </div>
+
+  {# Values are the option slugs the lead table stores, not the labels a
+     visitor reads - the API validates the same slugs the CRM sector
+     catalogue offers. #}
+  <label class="field">I am a&hellip; *
+    <select name="sector" required>
+      <option value="">Please choose&hellip;</option>
+      <option value="medical-gp">GP or GP practice</option>
+      <option value="medical-consultant">Hospital doctor or consultant</option>
+      <option value="medical-locum">Locum doctor</option>
+      <option value="dental">Dentist or dental practice</option>
+      <option value="pharmacists">Pharmacist or pharmacy</option>
+      <option value="opticians">Optician or optometrist</option>
+      <option value="small-business">Small business</option>
+      <option value="property-business">Landlord or property business</option>
+      <option value="other">Other</option>
+    </select>
+  </label>
+
+  <label class="field">Comment or message *
+    <textarea name="message" rows="3" required></textarea>
+  </label>
+
+  <input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <div class="enquiry-panel__foot">
+    <button class="btn btn--ink" type="submit">{{ contact_form_submit|default('Submit') }}
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+    </button>
+    <span class="enquiry-panel__or">Or call <a href="{{ site.phone.href }}">{{ site.phone.display }}</a></span>
+  </div>
+  <p class="form-note" data-form-status role="status"></p>
+</form>

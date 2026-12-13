@@ -1,0 +1,535 @@
+/* Fee builder - /get-quote/ only.
+   ---------------------------------------------------------------------------
+   Loaded through base.html's `head` block, after styles.min.css, so nothing
+   here leaks onto the other pages and these rules win against the shared layer
+   on equal specificity (same source-order rule the appended blocks in
+   styles.css rely on).
+
+   House style for this page: one size step per level, no display-weight
+   headings and no colour blocks larger than a pill. Headings are 16px, body
+   copy 13.5-15.5px, prices 15-17px, so the page reads as a form rather than a
+   poster. Colours are the site tokens only. */
+
+/* ------------------------------------------------------------------ intro -- */
+.quote-intro {
+  padding: 34px 0 22px;
+  background: var(--surface);
+}
+
+.quote-breadcrumb {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.quote-breadcrumb a {
+  color: var(--muted);
+}
+
+.quote-breadcrumb a:hover {
+  color: var(--ink);
+}
+
+.quote-intro__eyebrow {
+  margin-top: 20px;
+  color: var(--teal-dark);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.quote-intro__title {
+  max-width: 640px;
+  margin-top: 10px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+.quote-intro__mark {
+  display: inline-block;
+  padding: 1px 10px 3px;
+  border-radius: 10px;
+  background: var(--teal-soft);
+  color: var(--ink);
+}
+
+.quote-intro__lede {
+  max-width: 580px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------------- builder -- */
+.quote-builder {
+  padding: 2px 0 72px;
+  background: var(--surface);
+}
+
+.quote-builder__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 336px;
+  gap: 48px;
+  align-items: start;
+}
+
+.quote-step {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.quote-step:first-child {
+  padding-top: 8px;
+  border-top: 0;
+}
+
+.quote-step__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.quote-step__num {
+  color: var(--teal-dark);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.quote-step__hint {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* Steps 02 and 03 sit in one row, so the package picker and the add-ons read as
+   a single band. The row owns the divider; the pair stacks again before the
+   package cards and the service names start to crowd. */
+.quote-row {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 44px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.quote-row .quote-step {
+  padding: 0;
+  border-top: 0;
+}
+
+/* Step 01: sector and profession */
+.quote-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 620px;
+  margin-top: 14px;
+}
+
+.quote-field__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.quote-select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  padding: 11px 40px 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) calc(50% + 1px),
+    calc(100% - 15px) calc(50% + 1px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.quote-select:hover {
+  border-color: #ccd4dd;
+}
+
+.quote-select:focus-visible {
+  border-color: var(--teal-dark);
+  outline: 2px solid var(--teal-dark);
+  outline-offset: 2px;
+}
+
+/* Step 02: packages */
+.quote-packages {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.quote-package {
+  position: relative;
+  display: block;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+
+.quote-package:hover {
+  border-color: #ccd4dd;
+}
+
+.quote-package[data-selected="true"] {
+  border-color: var(--teal);
+  background: var(--mist-2);
+}
+
+.quote-package:focus-within {
+  outline: 2px solid var(--teal-dark);
+  outline-offset: 2px;
+}
+
+.quote-package input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.quote-package__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.quote-package__name {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.quote-package[data-selected="true"] .quote-package__name::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--teal-dark);
+  vertical-align: 1px;
+}
+
+.quote-package__price {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.quote-package__desc {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.quote-summary__unit {
+  text-transform: none;
+}
+
+.quote-package__unit,
+.quote-addon__unit,
+.quote-summary__unit {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Step 03: additional services */
+.quote-addons {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quote-addon {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.quote-addon[hidden] {
+  display: none;
+}
+
+.quote-addon__label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 2px;
+  cursor: pointer;
+}
+
+.quote-addon__label input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--teal-dark);
+  cursor: pointer;
+}
+
+.quote-addon__name {
+  flex: 1;
+  color: var(--body);
+  font-size: 14.5px;
+}
+
+.quote-addon__price {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* What the chosen package already covers: shown where the amount would be, and
+   the row itself goes quiet so included work never looks like an extra. */
+.quote-addon__included {
+  color: var(--teal-dark);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.quote-addon[data-included="true"] .quote-addon__label,
+.quote-addon[data-included="true"] input {
+  cursor: default;
+}
+
+.quote-addon[data-included="true"] .quote-addon__name {
+  color: var(--muted);
+}
+
+.quote-noscript {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--mist);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* ---------------------------------------------------------------- summary -- */
+.quote-builder__aside {
+  position: relative;
+}
+
+.quote-summary {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lift);
+}
+
+.quote-summary__title {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.quote-summary__lines {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quote-summary__lines li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--body);
+  font-size: 14px;
+}
+
+.quote-summary__lines li:last-child {
+  border-bottom: 0;
+}
+
+.quote-summary__lines li span:last-child {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.quote-summary__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.quote-summary__total b {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-summary__vat {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.quote-summary__note {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--mist);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.quote-summary__cta {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 16px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+.quote-summary__links {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.quote-summary__links a {
+  color: var(--teal-dark);
+}
+
+.quote-summary__reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--teal-dark);
+  font-family: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------- responsive -- */
+@media (max-width: 1140px) {
+  .quote-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .quote-row .quote-step + .quote-step {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 980px) {
+  .quote-builder__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .quote-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .quote-intro {
+    padding: 24px 0 18px;
+  }
+
+  .quote-intro__title {
+    font-size: 26px;
+  }
+
+  .quote-intro__lede {
+    font-size: 15px;
+  }
+
+  .quote-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .quote-package__row {
+    gap: 10px;
+  }
+
+  .quote-package__price {
+    font-size: 16px;
+  }
+
+  .quote-summary {
+    padding: 18px;
+  }
+
+  .quote-summary__total b {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "timezone": "Europe/London",
+  "availability": {
+    "duration_minutes": 30,
+    "timezone": "Europe/London",
+    "lead_time_hours": 4,
+    "horizon_days": 60,
+    "week": {
+      "mon": ["09:00-17:30"],
+      "tue": ["09:00-17:30"],
+      "wed": ["09:00-17:30"],
+      "thu": ["09:00-17:30"],
+      "fri": ["09:00-16:00"],
+      "sat": [],
+      "sun": []
+    },
+    "blackouts": ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-28", "2027-01-01"]
+  },
+  "host": {
+    "name": "Usman Sial",
+    "role": "Founder & Director",
+    "event": "30 Minute Discovery Call",
+    "photo": "/assets/img/usman-sial.webp",
+    "note": "Thanks for booking a 30 minute discovery call. We are looking forward to speaking with you."
+  },
+  "steps": [
+    {
+      "id": "sector",
+      "label": "Sector",
+      "title": "Which best describes you?",
+      "help": "Pick the closest match so we bring the right accountant to the call."
+    },
+    {
+      "id": "availability",
+      "label": "Time",
+      "title": "Select a date and time",
+      "help": "Pick a day, then a 30-minute slot. Times are shown in UK time."
+    },
+    {
+      "id": "details",
+      "label": "Details",
+      "title": "Enter your details",
+      "help": "So we know who we are speaking to and how to reach you."
+    },
+    {
+      "id": "questions",
+      "label": "Questions",
+      "title": "A few questions about your work",
+      "help": "So the right accountant joins the call prepared."
+    }
+  ],
+  "groups": [
+    {
+      "id": "medical",
+      "label": "Medical",
+      "sector": "medical-gp",
+      "professions": [
+        { "id": "gp-partner", "label": "GP Partners" },
+        { "id": "gp-practice", "label": "GP Practices" },
+        { "id": "salaried-gp", "label": "Salaried GPs" },
+        { "id": "locum-gp", "label": "Locum GPs" },
+        { "id": "nhs-consultant", "label": "NHS Consultants" },
+        { "id": "private-consultant", "label": "Private Consultants" },
+        { "id": "hospital-doctor", "label": "Hospital Doctors (SAS)" },
+        { "id": "hospital-locum", "label": "Hospital Locum Doctors" },
+        { "id": "trainee-doctor", "label": "Medical Registrars" },
+        { "id": "pcn", "label": "Primary Care Networks" },
+        { "id": "other-medical", "label": "Other Medical Professional" }
+      ]
+    },
+    {
+      "id": "dental",
+      "label": "Dental",
+      "sector": "dental",
+      "professions": [
+        { "id": "dental-practice", "label": "Dental Practices" },
+        { "id": "dental-associate", "label": "Dental Associates" },
+        { "id": "salaried-dentist", "label": "Salaried Dentists" },
+        { "id": "locum-dentist", "label": "Locum Dentists" },
+        { "id": "dental-hygienist", "label": "Dental Hygienists" },
+        { "id": "dental-group", "label": "Dental Groups" }
+      ]
+    },
+    {
+      "id": "opticians",
+      "label": "Opticians",
+      "sector": "opticians",
+      "professions": [
+        { "id": "opticians-practice", "label": "Opticians Practice" },
+        { "id": "locum-optometrist", "label": "Locum Optometrists" }
+      ]
+    },
+    {
+      "id": "pharmacists",
+      "label": "Pharmacists",
+      "sector": "pharmacists",
+      "professions": [
+        { "id": "pharmacy", "label": "Pharmacy" },
+        { "id": "locum-pharmacist", "label": "Locum Pharmacists" }
+      ]
+    },
+    {
+      "id": "sme",
+      "label": "SME",
+      "sector": "sme",
+      "professions": [
+        { "id": "small-business", "label": "Small and Growing Business" },
+        { "id": "property-business", "label": "Property Business" }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another sector",
+      "sector": "other",
+      "professions": [
+        { "id": "other", "label": "Not listed" }
+      ]
+    }
+  ],
+  "page_defaults": {
+    "gp-partners": "gp-partner",
+    "gp-practices": "gp-practice",
+    "salaried-gps": "salaried-gp",
+    "accountants-for-locum-doctors": "locum-gp",
+    "accountant-for-hospital-consultants": "nhs-consultant",
+    "private-consultants": "private-consultant",
+    "accountants-for-trainee-doctors": "trainee-doctor",
+    "primary-care-networks": "pcn",
+    "dental-practices": "dental-practice",
+    "dental-associates": "dental-associate",
+    "salaried-dentists": "salaried-dentist",
+    "locum-dentists": "locum-dentist",
+    "dental-hygienists": "dental-hygienist",
+    "dental-groups": "dental-group",
+    "accountants-for-opticians": "opticians-practice",
+    "locum-optom": "locum-optometrist",
+    "pharmacists": "pharmacy",
+    "locum-pharmacist": "locum-pharmacist",
+    "small-and-growing-business": "small-business",
+    "property-business": "property-business"
+  }
+}

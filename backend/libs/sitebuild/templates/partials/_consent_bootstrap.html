@@ -1,0 +1,117 @@
+  <!-- Consent Mode + landing bootstrap. Placed before any tag so nothing
+       optional can fire first. Denied by default; the stored decision, if there
+       is one, is applied here and the collector keeps it in sync afterwards. -->
+  <script>
+    (function () {
+      'use strict';
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+      var DECISION_KEY = 'sial_cs_v1';
+      var LANDING_KEY = 'sial_landing';
+      var CONSENT_MONTHS = 6;
+      var MAP = {
+        analytics_storage: 'analytics',
+        personalization_storage: 'personalization',
+        ad_storage: 'ads_storage',
+        ad_user_data: 'ad_user_data',
+        ad_personalization: 'ad_personalization'
+      };
+      var PARAMS = [
+        'gclid', 'gbraid', 'wbraid', 'gad_source', 'fbclid',
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content'
+      ];
+
+      window.gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        personalization_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+
+      /* A decision is valid for six calendar months from the day it was made.
+         This runs before any tag, so a lapsed record must be treated as no
+         permission at all rather than as the acceptance it once was: the banner
+         then asks for a review and consent.js rewrites the record. */
+      function monthsLater(iso, months) {
+        var base = new Date(iso);
+        var day = base.getUTCDate();
+        base.setUTCDate(1);
+        base.setUTCMonth(base.getUTCMonth() + months);
+        var end = new Date(
+          Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + 1, 0)
+        ).getUTCDate();
+        base.setUTCDate(Math.min(day, end));
+        return base.toISOString();
+      }
+
+      var decision = null;
+      try {
+        var raw = window.localStorage.getItem(DECISION_KEY);
+        var stored = raw ? JSON.parse(raw) : null;
+        if (stored && typeof stored.analytics === 'boolean') {
+          var decidedAt = stored.decided_at || stored.ts || null;
+          var expiresAt = stored.expires_at ||
+            (decidedAt ? monthsLater(decidedAt, CONSENT_MONTHS) : null);
+          var expired = stored.status === 'expired' ||
+            (expiresAt ? Date.parse(expiresAt) <= Date.now() : false);
+          if (expired) {
+            decision = {
+              analytics: false,
+              personalization: false,
+              ads_storage: false,
+              ad_user_data: false,
+              ad_personalization: false
+            };
+          } else {
+            decision = stored;
+          }
+        }
+      } catch (e) {}
+      if (!decision) return;
+
+      var update = {};
+      for (var key in MAP) {
+        if (Object.prototype.hasOwnProperty.call(MAP, key)) {
+          update[key] = decision[MAP[key]] ? 'granted' : 'denied';
+        }
+      }
+      window.gtag('consent', 'update', update);
+
+      /* Only the landing page carries the campaign parameters, and the site is
+         multi-page. Withdrawing consent means this is never written. */
+      if (!decision.analytics) return;
+
+      var landing = null;
+      try {
+        var saved = window.sessionStorage.getItem(LANDING_KEY);
+        landing = saved ? JSON.parse(saved) : null;
+      } catch (e) {
+        landing = null;
+      }
+      if (!landing || typeof landing !== 'object') {
+        landing = {
+          url: String(location.href || '').split('#')[0].slice(0, 2048),
+          ref: document.referrer || '',
+          ts: Date.now()
+        };
+        try {
+          var query = new URLSearchParams(location.search);
+          for (var i = 0; i < PARAMS.length; i++) {
+            var value = query.get(PARAMS[i]);
+            if (value) landing[PARAMS[i]] = String(value).slice(0, 2048);
+          }
+        } catch (e) {}
+        try {
+          window.sessionStorage.setItem(LANDING_KEY, JSON.stringify(landing));
+        } catch (e) {}
+      }
+
+      window.dataLayer.push({ event: 'sial_landing', sial_landing: landing });
+    }());
+  </script>

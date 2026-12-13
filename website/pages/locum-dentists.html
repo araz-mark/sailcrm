@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/dental-accountants/">Dental Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Locum Dentists</span>
+      </nav>
+      <p class="page-hero__eyebrow">Locum dentists</p>
+      <h1 class="page-hero__title" id="page-title">Accountants for Locum Dentists</h1>
+      <p class="page-hero__lede">As a locum dentist you work across several practices, invoice for your sessions and pay your own tax. We bring every practice&rsquo;s income into one set of records, claim your expenses, tell you what to set aside and file your Self Assessment on time.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Introduction ---------------------------------------------------- -->
+<section class="section" aria-labelledby="intro-title">
+  <div class="wrap two-col two-col--intro">
+    <figure class="media-quote">
+      <img src="/assets/img/dental-surgery.webp" width="1200" height="992" alt="An empty dental surgery with the treatment chair, light and instruments ready for the next patient" loading="lazy" decoding="async">
+    </figure>
+
+    <div>
+      <p class="eyebrow">Accountants for locum dentists</p>
+      <h2 class="h2" id="intro-title">Locum work gives you freedom. <span class="accent">We make sure your finances keep up.</span></h2>
+      <div class="copy">
+        <p>Locum income changes from month to month, and payments arrive from different practices at different times. Without good records it is easy to underpay through the year and face a large January bill. We keep it simple and predictable.</p>
+      </div>
+      <div class="page-hero__actions">
+        <a class="btn btn--ink" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--light" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Variable income -------------------------------------------------- -->
+<section class="section section--mist" id="variable" aria-labelledby="variable-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text section-head__text--wide">
+        <p class="eyebrow">Variable income</p>
+        <h2 class="h2" id="variable-title">Steady finances on a <span class="accent">variable income</span></h2>
+      </div>
+    </div>
+
+    <div class="rule-cols rule-cols--three">
+      <div>
+        <h3>Every practice, one set of records</h3>
+        <p>Income and expenses from each practice brought together and checked against your statements.</p>
+      </div>
+      <div>
+        <h3>Tax forecasts through the year</h3>
+        <p>A running estimate of your tax, so you know what to put aside each month.</p>
+      </div>
+      <div>
+        <h3>Ready for payments on account</h3>
+        <p>Your January and July payments planned in advance, including the larger bill in your first years as a locum.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Employment status ------------------------------------------------ -->
+<section class="section" id="status" aria-labelledby="status-title">
+  <div class="wrap two-col two-col--aside">
+    <div>
+      <p class="eyebrow">Employment status</p>
+      <h2 class="h2" id="status-title">Is each locum arrangement <span class="accent">really self-employment?</span></h2>
+    </div>
+
+    <div>
+      <div class="copy">
+        <p>Most locum dentists are self-employed, but your status depends on each arrangement: who controls how you work, whether you can send a substitute and whether you work for other practices. Some agency or hospital roles are paid through PAYE. We review your arrangements, including agency engagements and work through a limited company, so each one is taxed correctly.</p>
+      </div>
+      <p class="mt-20"><a class="arrow-link" href="/sector/dental-associates/">Dental associates <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Guides ----------------------------------------------------------- -->
+<section class="section section--mist" id="articles" aria-labelledby="articles-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Read more on</p>
+        <h2 class="h2" id="articles-title">Guides for locum dentists</h2>
+      </div>
+      <a class="arrow-link" href="/insights/">View all articles &rarr;</a>
+    </div>
+
+    <div class="art-grid">
+      <a class="art-tile" href="/insights/">
+        <h3>Self Assessment tax returns for dentists</h3>
+        <span>Read more &rarr;</span>
+      </a>
+      <a class="art-tile" href="/insights/">
+        <h3>Autumn Budget 2026: what dentists need to know</h3>
+        <span>Read more &rarr;</span>
+      </a>
+      <a class="art-tile" href="/insights/">
+        <h3>Taxation services for dentists</h3>
+        <span>Read more &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Locum dentists</p>
+      <h2 class="h2" id="faq-title">Locum dentist tax questions</h2>
+      <p>The questions locum dentists ask us most.</p>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>Are locum dentists always self-employed?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>No. Most are, but status is decided arrangement by arrangement. Some agency, hospital or corporate roles are employment and paid through PAYE.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What expenses can a self-employed locum dentist claim?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>GDC retention fee, indemnity cover, professional memberships, CPD courses, equipment such as loupes, and travel between practices. Ordinary commuting to a regular workplace can&rsquo;t be claimed.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How long do I need to keep my records?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Self-employed individuals generally need to retain business records for at least five years after the 31 January submission deadline for the relevant tax year. Keep invoices, practice statements, bank records and receipts. Different requirements can apply in other circumstances.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What are payments on account?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Advance payments towards your next year&rsquo;s Self Assessment liability. They are generally required where the relevant tax liability is &pound;1,000 or more, unless 80% or more of your tax was collected outside Self Assessment. Payments are normally due on 31 January and 31 July and are based on the relevant previous year&rsquo;s liability.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section section--mist" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to an accountant for locum dentists" %}
+    {% set form_intro = "Tell us how many practices you work for and we will quote a fixed fee." %}
+    {% set services = [
+("new-enquiry", "New enquiry"),
+("locum-self-assessment", "Locum Self Assessment"),
+("expenses-and-mileage", "Expenses and mileage"),
+("employment-status-review", "Employment status review"),
+("bookkeeping", "Bookkeeping"),
+("other", "Other")
+] %}
+{% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <a class="contact-card__mapimg" href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF" aria-label="Open 8 Station Parade, Wanstead in Google Maps">
+        <img src="/assets/img/contact-map.webp" width="806" height="452" alt="Map showing the SIAL Accountants office at 8 Station Parade, Wanstead" loading="lazy" decoding="async">
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

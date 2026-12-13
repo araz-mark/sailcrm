@@ -1,0 +1,101 @@
+{% from "partials/_icons.html" import icon %}
+  <footer class="site-footer">
+    <div class="wrap footer__inner">
+      <div class="footer-cta footer-cta--news">
+        <div class="footer-contact">
+          <p class="footer-contact__title">{{ nav.footer.contact.title }}</p>
+          <div class="footer-contact__grid">
+            <div class="footer-contact__item">
+              <p class="footer-contact__label">Phone</p>
+              <a class="footer-contact__value" href="{{ site.phone.href }}">{{ site.phone.display }}</a>
+            </div>
+            <div class="footer-contact__item">
+              <p class="footer-contact__label">Email</p>
+              <a class="footer-contact__value" href="mailto:{{ site.email }}">{{ site.email }}</a>
+            </div>
+            <div class="footer-contact__item">
+              <p class="footer-contact__label">Address</p>
+              <address class="footer-contact__address">{{ site.address.street }}<br>{{ site.address.locality }}<br>{{ site.address.region }} {{ site.address.postal_code }}</address>
+            </div>
+            <div class="footer-contact__item">
+              <p class="footer-contact__label">Follow us</p>
+              <div class="socials">
+{% for social in nav.footer.socials %}
+                <a class="social" href="{{ social.href }}" aria-label="{{ social.label }}"{% if social.href.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ icon(social.icon) }}</a>
+{% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {# Newsletter signup. The interests are the sector slugs the enquiry form
+           stores, so one vocabulary covers leads and mailouts. Selection is
+           optional: the address alone is a valid signup. #}
+        <div class="footer-news">
+          <form class="newsletter" id="newsletterForm" novalidate
+                data-newsletter
+                data-newsletter-endpoint="{{ site.api.base_url }}{{ site.api.newsletter_endpoint }}"
+                data-source-page="{{ page.path }}">
+            <p class="newsletter__heading">{{ nav.footer.newsletter.heading }}</p>
+            <label class="sr-only" for="nlEmail">Email address</label>
+            <input class="newsletter__input" id="nlEmail" name="email" type="email" placeholder="Email address" autocomplete="email" required>
+            <div class="newsletter__group" role="group" aria-labelledby="nlSectors">
+              <p class="newsletter__legend" id="nlSectors">{{ nav.footer.newsletter.legend }}</p>
+              <div class="newsletter__opts">
+{% for sector in nav.footer.newsletter.sectors %}
+                <label class="newsletter__opt">
+                  <input type="checkbox" name="sectors" value="{{ sector.value }}">
+                  <span>{{ sector.label }}</span>
+                </label>
+{% endfor %}
+              </div>
+            </div>
+            <input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="newsletter__actions">
+              <p class="newsletter__note" id="nlNote" role="status" aria-live="polite" data-newsletter-status></p>
+              <button class="btn btn--primary newsletter__btn" type="submit">{{ nav.footer.newsletter.submit }}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="footer__grid">
+        <div class="footer__about">
+          <div class="footer__brand"><img src="/assets/img/logo-sial-light.png" alt="{{ site.legal_name }}" width="162" height="54"></div>
+          <p>{{ nav.footer.blurb }}</p>
+        </div>
+{% for column in nav.footer.columns %}
+        <nav aria-label="{{ column.aria }}">
+          <p class="footer__heading">{{ column.title }}</p>
+          <div class="footer__links">
+{% for link in column.links %}
+            <a href="{{ link.href }}">{{ link.label }}</a>
+{% endfor %}
+          </div>
+        </nav>
+{% endfor %}
+      </div>
+      <div class="footer__meta">
+        <div>
+          <p class="footer__heading">Accreditations &amp; memberships</p>
+          <div class="badges">
+            <span class="badge-tile">
+              <img src="{{ nav.footer.accreditations.award.image }}" alt="{{ nav.footer.accreditations.award.alt }}" width="76" height="76">
+              <span class="badge-tile__text">{{ nav.footer.accreditations.award.text }}</span>
+            </span>
+            <div class="badge-tile badge-tile--rating">
+              <span class="sr-only">Medics Money rating</span>
+              <div class="mmreviews" id="mmreviews" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; <span data-year>{{ build_year }}</span> {{ site.name }}</span>
+        <span class="footer__legal-links">
+{% for link in nav.footer.legal %}
+          <a href="{{ link.href }}">{{ link.label }}</a>
+{% endfor %}
+          <button type="button" class="footer__consent" data-consent-open>Cookie settings</button>
+        </span>
+      </div>
+    </div>
+  </footer>

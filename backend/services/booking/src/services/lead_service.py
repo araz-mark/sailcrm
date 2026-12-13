@@ -1,0 +1,325 @@
+"""Who is this? Resolving a booking to the lead we already hold.
+
+A visitor who booked a call after filling in the contact form is one person, not
+two, so the confirm step reuses the lead it can find before it creates anything
+(BookCallStrategy.md §6.2). The rule is deliberately narrow:
+
+* **Lookup** matches the normalised phone or the lower-cased email of a previous
+  submission, newest first, ignoring spam-labelled ones. Either key is enough:
+  people mistype one of the two, and a duplicate lead is worse than a missed
+  merge because staff have to reconcile it by hand.
+* **Reuse** never steps on staff work. Only an empty ``role``, an empty
+  ``business_name``, the tag list, the priority (and only while the lead is
+  still in its opening stage) and the stage are touched: a booking *is* a
+  booked meeting, so the lead moves to the stage staff named for it — except
+  out of a settled stage (won/lost/cold), because a client who already signed
+  is not re-opened by booking another call. ``owner``, ``source`` and
+  ``followers`` belong to whoever is working the lead.
+* **Create** writes the submission first, then its lead, in the same
+  transaction — the same order intake uses, because ``leads.submission_id`` is
+  NOT NULL and unique. The submission carries the draft as ``payload`` and the
+  page context (source page, page URL, referrer) the wizard captured, so the
+  booking has the same evidence trail and the same tracking an enquiry has.
+  The lead is filed under the online-meeting source, and the captured page's
+  origin becomes ``leads.website``.
+
+``form_key`` is ``booking_request``: a value the browser cannot post (see
+``FORM_KEYS``), so a submission written here is always a confirmed appointment
+and never a form someone crafted.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from typing import Any, Dict, List, Mapping, Optional, Sequence
+from urllib.parse import urlsplit
+
+from psycopg.types.json import Jsonb
+
+from backend.libs.common.logging import get_logger
+from backend.libs.contracts.models.form_submission import FORM_KEYS
+from backend.libs.contracts.models.lead import LeadPriority, LeadStage
+from backend.services.booking.src.domain import qualification as qualification_rules
+from backend.services.booking.src.domain.refs import Profession
+from backend.services.forms.src.services.attribution_service import resolve_lead_source_slug
+
+logger = get_logger(__name__)
+
+BOOKING_FORM_KEY = "booking_request"
+
+# The stage a confirmed appointment files its lead under. Staff own the
+# pipeline, so this is a preference: ``StageService.resolve_stage`` answers with
+# whatever stage can still take a lead when the row was renamed or deleted.
+MEETING_BOOKED_STAGE = "meeting_booked"
+
+# Every booking carries this tag, whichever questionnaire rules fired, so staff
+# can filter "booked a call" without knowing which signals applied.
+MEETING_BOOKED_TAG = f"{qualification_rules.TAG_PREFIX}meeting_booked"
+
+# The source a website booking is filed under (seeded by ``0011``). Enquiries
+# only ever point at a slug the catalogue owns; a booking behaves the same, so
+# a retired source leaves the lead unclassified instead of broken.
+ONLINE_MEETING_SOURCE = "website_online_meeting"
+
+# Stages a booking must not pull a lead out of: a signed client is not back to
+# "meeting booked" because they booked another call.
+_SETTLED_STAGES = [LeadStage.WON.value, LeadStage.LOST.value, LeadStage.COLD_LEAD.value]
+
+# Where a booking is presented as having come from. The wizard lives on every
+# page, so the path the visitor was on is stored on the draft and copied here;
+# this is the fallback when the client did not send one.
+DEFAULT_SOURCE_PAGE = "/book-a-call/"
+
+# Mirrors the cap the intake service applies to hand-typed tags.
+MAX_TAGS = 20
+
+# Questionnaire answers that name the practice. First non-empty wins, because
+# the medical sections ask for the practice and the company sections ask for the
+# company: they are the same field to a CRM.
+_BUSINESS_NAME_QUESTIONS = ("practice_name", "business_name", "company_name")
+
+if BOOKING_FORM_KEY not in FORM_KEYS:  # pragma: no cover - import-time invariant
+    raise RuntimeError("form_submissions.FORM_KEYS must allow the booking form key")
+
+
+def business_name_from(answers: Mapping[str, Any]) -> Optional[str]:
+    """The practice/company name an answer supplies, clipped for the column."""
+    for question_id in _BUSINESS_NAME_QUESTIONS:
+        value = (answers or {}).get(question_id)
+        if isinstance(value, str) and value.strip():
+            return value.strip()[:200]
+    return None
+
+
+def _merge_tags(existing: Sequence[str], addition: Sequence[str]) -> List[str]:
+    merged: List[str] = []
+    for tag in list(existing or []) + list(addition or []):
+        candidate = (tag or "").strip()
+        if candidate and candidate not in merged:
+            merged.append(candidate)
+    return merged[:MAX_TAGS]
+
+
+def _tracking(draft: Mapping[str, Any]) -> Dict[str, Optional[str]]:
+    """The page context the wizard captured, bounded to what the columns hold.
+
+    A draft saved by the previous wizard carries no ``page_url``; the source
+    page stands in so the Tracking panel is never half-empty for an old tab.
+    """
+    source_page = (draft.get("source_page") or DEFAULT_SOURCE_PAGE)[:255]
+    page_url = (draft.get("page_url") or source_page)[:2000]
+    referrer = (draft.get("referrer") or "").strip()[:2000] or None
+    return {"source_page": source_page, "page_url": page_url, "referrer": referrer}
+
+
+def site_of(url: Optional[str]) -> Optional[str]:
+    """``https://www.example.co.uk/page?x=1`` -> ``https://www.example.co.uk``."""
+    parsed = urlsplit(url or "")
+    if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
+        return None
+    return f"{parsed.scheme.lower()}://{parsed.netloc}"[:255]
+
+
+def _snapshot(
+    draft: Mapping[str, Any],
+    profession: Profession,
+    answers: Mapping[str, Any],
+) -> Dict[str, Any]:
+    """The evidence stored on ``form_submissions.payload``.
+
+    Verbatim answers, the chosen slot and the wizard's context: enough to
+    reconstruct what was booked without joining anything.
+    """
+    slot = draft.get("slot_start")
+    return {
+        "draft_id": str(draft.get("id")),
+        "profession": profession.id,
+        "profession_label": profession.label,
+        "sector": profession.sector,
+        "method": draft.get("meeting_method"),
+        "slot_start": slot.astimezone(timezone.utc).isoformat() if isinstance(slot, datetime) else slot,
+        "invitee_timezone": draft.get("invitee_timezone"),
+        "answers": dict(answers or {}),
+        "quote_reference": draft.get("quote_reference"),
+        "source_page": draft.get("source_page"),
+        "page_url": draft.get("page_url"),
+        "referrer": draft.get("referrer"),
+    }
+
+
+async def resolve_or_create(
+    cur: Any,
+    *,
+    draft: Mapping[str, Any],
+    profession: Profession,
+    answers: Mapping[str, Any],
+    qualification: Mapping[str, Any],
+    stage: str,
+    idempotency_key: str,
+    client_ip_hash: Optional[str] = None,
+    user_agent: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Return the lead for this booking, creating the enquiry if it is new.
+
+    ``cur`` is the caller's cursor, so the lookup, the updates and the inserts
+    share the confirm transaction. ``stage`` is resolved by the caller because
+    ``StageService`` reads on its own connection and must not be called while
+    this transaction holds a row lock.
+    """
+    email = (draft.get("email") or "").strip().lower()
+    telephone = (draft.get("telephone") or "").strip()
+    tags = _merge_tags([MEETING_BOOKED_TAG], qualification_rules.lead_tags(qualification))
+    priority = str(qualification.get("priority") or LeadPriority.MEDIUM.value)
+    business_name = business_name_from(answers)
+    tracking = _tracking(draft)
+    source_page = tracking["source_page"]
+
+    if email or telephone:
+        predicates = []
+        params: List[Any] = []
+        if email:
+            predicates.append("lower(fs.email) = %s")
+            params.append(email)
+        if telephone:
+            predicates.append("fs.telephone = %s")
+            params.append(telephone)
+        params.append(LeadStage.SPAM.value)
+
+        await cur.execute(
+            f"""
+            SELECT fs.id AS submission_id, l.id AS lead_id, l.stage, l.priority,
+                   l.role, l.business_name, l.tags
+            FROM form_submissions fs
+            JOIN leads l ON l.submission_id = fs.id
+            WHERE ({" OR ".join(predicates)}) AND l.stage <> %s
+            ORDER BY fs.created_at DESC
+            LIMIT 1
+            """,
+            params,
+        )
+        existing = await cur.fetchone()
+
+        if existing is not None:
+            new_tags = _merge_tags(existing["tags"], [MEETING_BOOKED_TAG, *tags])
+            # Only a lead nobody has worked yet may be re-prioritised: once staff
+            # have moved it, their judgement outranks our rule table.
+            upgrade = existing["stage"] == LeadStage.NEW.value and qualification_rules.outranks(
+                str(existing["priority"]), priority
+            )
+            await cur.execute(
+                """
+                UPDATE leads SET
+                    role = COALESCE(role, %s),
+                    business_name = COALESCE(business_name, %s),
+                    tags = %s,
+                    stage = CASE WHEN stage = ANY(%s::text[]) THEN stage ELSE %s END,
+                    priority = CASE WHEN %s THEN %s::lead_priority ELSE priority END,
+                    updated_at = now()
+                WHERE id = %s
+                """,
+                (
+                    profession.role,
+                    business_name,
+                    new_tags,
+                    _SETTLED_STAGES,
+                    stage,
+                    upgrade,
+                    priority,
+                    existing["lead_id"],
+                ),
+            )
+            logger.info(
+                "booking.lead_reused: lead=%s submission=%s stage=%s tags=%s upgraded=%s",
+                existing["lead_id"],
+                existing["submission_id"],
+                existing["stage"],
+                new_tags,
+                upgrade,
+            )
+            return {
+                "lead_id": str(existing["lead_id"]),
+                "submission_id": str(existing["submission_id"]),
+                "created": False,
+            }
+
+    snapshot = _snapshot(draft, profession, answers)
+    # The source is a catalogue row like any other: the booking names the one it
+    # wants, and is left unclassified when staff retired it.
+    source = await resolve_lead_source_slug(cur, ONLINE_MEETING_SOURCE)
+    await cur.execute(
+        """
+        INSERT INTO form_submissions
+            (form_key, source_page, page_url, referrer, first_name, last_name, email,
+             telephone, telephone_raw, sector, message, services, extra, payload,
+             honeypot_filled, client_ip_hash, user_agent, idempotency_key)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NULL, '{}', '{}', %s,
+                false, %s, %s, %s)
+        RETURNING id
+        """,
+        (
+            BOOKING_FORM_KEY,
+            source_page,
+            tracking["page_url"],
+            tracking["referrer"],
+            draft.get("first_name") or "",
+            draft.get("last_name") or "",
+            draft.get("email") or "",
+            draft.get("telephone"),
+            draft.get("telephone_raw"),
+            profession.sector,
+            Jsonb(snapshot),
+            client_ip_hash,
+            (user_agent or "")[:400] or None,
+            idempotency_key,
+        ),
+    )
+    submission = await cur.fetchone()
+
+    await cur.execute(
+        """
+        INSERT INTO leads
+            (submission_id, stage, form_key, source_page, role, priority, tags,
+             source, website)
+        VALUES (%s, %s, %s, %s, %s, %s::lead_priority, %s, %s, %s)
+        RETURNING id
+        """,
+        (
+            submission["id"],
+            stage,
+            BOOKING_FORM_KEY,
+            source_page,
+            profession.role,
+            priority,
+            tags,
+            source,
+            site_of(tracking["page_url"]),
+        ),
+    )
+    lead = await cur.fetchone()
+
+    logger.info(
+        "booking.lead_created: lead=%s submission=%s profession=%s sector=%s priority=%s source=%s",
+        lead["id"],
+        submission["id"],
+        profession.id,
+        profession.sector,
+        priority,
+        source,
+    )
+    return {
+        "lead_id": str(lead["id"]),
+        "submission_id": str(submission["id"]),
+        "created": True,
+    }
+
+
+__all__ = [
+    "BOOKING_FORM_KEY",
+    "DEFAULT_SOURCE_PAGE",
+    "MEETING_BOOKED_STAGE",
+    "MEETING_BOOKED_TAG",
+    "ONLINE_MEETING_SOURCE",
+    "business_name_from",
+    "resolve_or_create",
+    "site_of",
+]

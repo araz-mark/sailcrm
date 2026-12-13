@@ -1,0 +1,14 @@
+# OPTIONAL split — not used in the default Railway layout (api-gateway only).
+# WhatsApp routes run in-process on the backend service unless you add this extra service.
+# In Railway UI: Root Directory = backend, Config file = services/whatsapp/railway.toml
+# (or set Dockerfile path to services/whatsapp/Dockerfile on a backend-root service)
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "services/whatsapp/Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3

@@ -1,0 +1,19 @@
+# Railway service: backend (api-gateway)
+# In Railway UI:
+#   Root Directory = /backend
+#   Config file    = /backend/railway.toml
+# Website domains (auth, users, cms, forms, pricing, site analytics, consent,
+# marketing, chatbot context) mount in-process on this single service.
+# Legacy Hajj & Umrah / solar-CRM services were archived to backend/_archive/
+# and are no longer imported or deployed.
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+watchPatterns = ["/backend/**"]
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 180
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5

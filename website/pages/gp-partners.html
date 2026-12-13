@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/medical-accountants/">Medical Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">GP Partners</span>
+      </nav>
+      <p class="page-hero__eyebrow">Medical accountants</p>
+      <h1 class="page-hero__title" id="page-title">Accountants for GP Partners: Tax and NHS Pension Support</h1>
+      <p class="page-hero__lede">As a GP partner, your financial responsibilities extend beyond your personal tax return. Understanding your share of practice profits, managing drawings, keeping track of NHS pension contributions and planning for future tax liabilities can be challenging.</p>
+      <p class="page-hero__lede">Our specialist accountants for GP Partners will help you understand your partnership finances, meet your tax and pension obligations and make informed decisions throughout your time as a GP partner.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+      <p class="page-hero__sub">As a GP partner, you are a clinician and a business owner.</p>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Services --------------------------------------------------------- -->
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="wrap two-col two-col--aside">
+    <div>
+      <h2 class="h2" id="services-title">Tax and pension services for GP partners</h2>
+    </div>
+
+    <div>
+      <div class="num-list">
+        <div class="num-list__item">
+          <span class="num-list__num">01</span>
+          <div>
+            <h3>Partnership and partners&rsquo; tax returns and tax planning</h3>
+            <p>We prepare your personal Self Assessment return from your share of partnership profits, claim the costs you pay personally (such as professional fees and some motor costs), and plan for your tax bills so you keep enough aside from your drawings.</p>
+          </div>
+        </div>
+        <div class="num-list__item">
+          <span class="num-list__num">02</span>
+          <div>
+            <h3>Preparation of annual superannuation certificates for GPs</h3>
+            <p>We prepare your Type 1 certificate from the practice accounts, so your pensionable profits are reported correctly to Primary Care Support England (PCSE).</p>
+          </div>
+        </div>
+        <div class="num-list__item">
+          <span class="num-list__num">03</span>
+          <div>
+            <h3>Retirement planning and pension forecasting</h3>
+            <p>We show how your pension is building, check the annual allowance before the year ends, and help you plan retirement, including returning to work after retiring.</p>
+          </div>
+        </div>
+        <div class="num-list__item">
+          <span class="num-list__num">04</span>
+          <div>
+            <h3>Reviewing partnership agreements and surgery ownership options</h3>
+            <p>Support when you join or leave a partnership, change profit shares, buy into the premises or the practice takes on a new partner.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="copy mt-20">Moving from a salaried post into partnership? Our <a href="/sector/salaried-gps/">salaried GPs</a> page covers the change.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Partnership tax -------------------------------------------------- -->
+<section class="section section--mist" id="tax" aria-labelledby="tax-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <h2 class="h2" id="tax-title">How GP partners are taxed</h2>
+        <p>The practice files a partnership tax return showing each partner&rsquo;s share of the profit. Each partner then reports that share on their own Self Assessment return and pays the tax personally.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step__num">1</span>
+        <h3>Partnership return</h3>
+        <p>The practice&rsquo;s return allocates the year&rsquo;s profit between partners. Its figures need to match the practice accounts and every partner&rsquo;s own return.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">2</span>
+        <h3>Your own return</h3>
+        <p>Your share of profits, plus any other income such as private, locum or rental income, goes on your personal return, due online by 31 January after the end of the tax year.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">3</span>
+        <h3>Payments on account</h3>
+        <p>Most partners pay tax in advance, on 31 January and 31 July. Your first year as a partner often brings a larger bill, because a balancing payment and the first payment on account fall due together.</p>
+      </div>
+    </div>
+
+    <p class="copy mt-20">If your practice&rsquo;s year end is not 31 March, basis period reform changed how partnership profits are taxed from 2024/25. Profits are now taxed on a tax-year basis, and any transition profit can be spread over up to five years. We check how this affects you.</p>
+
+    <!-- FAQs ----------------------------------------------------------- -->
+    <div class="faqs__grid mt-36" id="faqs" aria-labelledby="faq-title">
+      <div class="faqs__aside">
+        <p class="eyebrow">Answers from our specialist medical accountants</p>
+        <h3 class="h3" id="faq-title">GP partner tax questions</h3>
+      </div>
+
+      <div class="faq-set faq-set--cards">
+        <details class="faq" open>
+          <summary>
+            <h3>Do GP partners pay tax on drawings or on profits?</h3>
+            <span class="faq__marker" aria-hidden="true"></span>
+          </summary>
+          <p>On profits. Your tax is based on your share of the practice&rsquo;s profit for the year, whatever you have drawn.</p>
+        </details>
+        <details class="faq">
+          <summary>
+            <h3>What expenses can a GP partner claim?</h3>
+            <span class="faq__marker" aria-hidden="true"></span>
+          </summary>
+          <p>Costs you pay personally for your work as a partner, such as professional subscriptions, indemnity you pay yourself, and the business share of motor costs. We agree with the practice which costs are paid centrally and which personally.</p>
+        </details>
+        <details class="faq">
+          <summary>
+            <h3>Why is my first tax bill as a new partner so high?</h3>
+            <span class="faq__marker" aria-hidden="true"></span>
+          </summary>
+          <p>Because the balancing payment for your first year and your first payment on account for the next year are due on the same day.</p>
+        </details>
+        <details class="faq">
+          <summary>
+            <h3>Do I still need a Type 1 certificate if I retire mid-year?</h3>
+            <span class="faq__marker" aria-hidden="true"></span>
+          </summary>
+          <p>Yes. Your certificate covers the period you were a partner, and retiring partners usually need final figures from the practice accounts.</p>
+        </details>
+        <details class="faq">
+          <summary>
+            <h3>How much should I set aside for tax as a GP partner?</h3>
+            <span class="faq__marker" aria-hidden="true"></span>
+          </summary>
+          <p>Your tax liabilities depend on your taxable profit share, other income, pension contributions and personal circumstances. We can prepare estimated tax calculations to help you plan ahead and avoid unexpected liabilities.</p>
+        </details>
+        <details class="faq">
+          <summary>
+            <h3>What happens financially when I join or leave a GP partnership?</h3>
+            <span class="faq__marker" aria-hidden="true"></span>
+          </summary>
+          <p>Joining or leaving a partnership can affect your capital account, current account, drawings, tax liabilities, NHS pension contributions and entitlement to practice assets. We help you understand and reconcile the accounting and tax implications of these changes.</p>
+        </details>
+        <details class="faq">
+          <summary>
+            <h3>Can you help with NHS annual allowance charges?</h3>
+            <span class="faq__marker" aria-hidden="true"></span>
+          </summary>
+          <p>Yes. We can review your pension savings statements, calculate your available annual allowance and carry-forward position, and establish whether an annual allowance tax charge may arise.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NHS pension ------------------------------------------------------ -->
+<section class="section" id="pension" aria-labelledby="pension-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Annual pension certificates for GP partners</p>
+        <h2 class="h2" id="pension-title">Type 1 certificates, annual allowance and Scheme Pays</h2>
+        <p>Each year, GP partners in England and Wales submit a Type 1 certificate showing their pensionable profits. It is based on the practice accounts, so it can only be finished once the accounts are final. PCSE sets the deadline, usually the end of February after the year ends.</p>
+      </div>
+    </div>
+
+    <div class="statement-card statement-card--spaced">
+      <h3>Annual allowance charges and Scheme Pays</h3>
+      <div>
+        <p>If your pension savings grow by more than your annual allowance in a tax year, a tax charge can arise. We calculate your position, tell you early if a charge is likely, and help you use Scheme Pays so the charge can be paid from your pension. We also review McCloud remedy statements where your earlier years are affected.</p>
+      </div>
+    </div>
+
+    <p class="copy mt-20">
+      <a href="/services/type-1-pension-certificate/">Type 1 pension certificate (guide)</a> &middot;
+      <a href="/services/nhs-pension-services/">NHS pension services</a> &middot;
+      <a href="/services/mccloud-remedy/">McCloud remedy</a>
+    </p>
+  </div>
+</section>
+
+<!-- Practice CTA ----------------------------------------------------- -->
+<section class="section section--mist" aria-labelledby="practice-cta-title">
+  <div class="wrap">
+    <div class="cta-bar">
+      <div>
+        <p class="eyebrow">Looking for support for your practice?</p>
+        <h2 id="practice-cta-title">Need help with your practice accounts too?</h2>
+        <p>Practice accounts, partnership returns, payroll and bookkeeping are covered on our GP practices page. We usually act for both the practice and its partners, so everyone&rsquo;s figures agree.</p>
+      </div>
+      <a class="btn btn--primary" href="/sector/gp-practices/">GP practice accountants</a>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to an accountant for GP partners" %}
+    {% set form_intro = "Joining a partnership, or worried about a pension charge? Discuss your query online and we will look at your figures." %}
+    {% set services = [
+      ("partnership-tax-return", "Partnership tax return"),
+      ("type-1-annual-superannuation-certificate", "Type 1 annual superannuation certificate"),
+      ("annual-allowance-and-scheme-pays", "Annual allowance and Scheme Pays"),
+      ("retirement-planning", "Retirement planning"),
+      ("partnership-agreement-review", "Partnership agreement review"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <p class="copy contact-card__map"><a href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">8 Station Parade, Wanstead &mdash; open in Google Maps &rarr;</a></p>
+      <p class="copy mt-20"><a href="/medical-accountants/">&larr; Back to medical accountants</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

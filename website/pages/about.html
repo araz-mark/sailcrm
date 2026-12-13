@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="about-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="100" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">About Us</span>
+      </nav>
+      <p class="page-hero__eyebrow">About us</p>
+      <h1 class="page-hero__title" id="about-title">About SIAL Accountants</h1>
+      <p class="page-hero__lede">SIAL Accountants is an award-winning firm of specialist accountants and tax advisers dedicated to supporting medical and healthcare professionals across the UK. With extensive experience in the healthcare sector, we combine specialist industry knowledge with proactive accounting, tax planning and business advisory services to help you achieve your professional and financial goals.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/team/">Meet the team</a>
+      </div>
+    </div>
+
+    <div class="page-hero__aside">
+      <div class="badge-panel">
+        <img src="/assets/img/avn-award.png" alt="AVN Practice Differentiation Award 2024/25" width="104" height="104">
+        <p>Winner, AVN Practice Differentiation Award 2024/25</p>
+      </div>
+      <div class="member-panel">
+        <span class="member-panel__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#002352" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <p>Proud members of the <strong>ICAEW Healthcare Group</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Welcome --------------------------------------------------------- -->
+<section class="section" aria-labelledby="welcome-title">
+  <div class="wrap intro-split">
+    <p class="eyebrow">About SIAL</p>
+    <h2 class="h2" id="welcome-title">Welcome to SIAL Accountants and Tax Advisers</h2>
+    <div class="intro-split__body copy">
+      <p>We understand that healthcare professionals face financial challenges that go beyond preparing accounts and tax returns. From NHS pensions and partnership arrangements to private practice income and specialist VAT regulations, having the right expertise makes a difference.</p>
+      <p>Our experienced team combines specialist knowledge with modern technology and a personal approach, helping you stay compliant, make informed decisions and plan for the future.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Who we work with ----------------------------------------------- -->
+<section class="serve" aria-labelledby="serve-title">
+  <div class="wrap serve__inner">
+    <div>
+      <p class="eyebrow">Accountants for healthcare professionals</p>
+      <h2 class="h2 h2--sm" id="serve-title">Who we work with</h2>
+      <div class="chip-row">
+        <a class="chip" href="/medical-accountants/">Doctors</a>
+        <a class="chip" href="/sector/gp-practices/">GPs</a>
+        <a class="chip" href="/sector/accountants-for-opticians/">Opticians</a>
+        <a class="chip" href="/sector/dental-practices/">Dental professionals</a>
+        <a class="chip" href="/sector/pharmacists/">Pharmacies</a>
+      </div>
+    </div>
+    <p class="serve__copy">We work with <a href="/medical-accountants/">doctors and GP practices</a>, <a href="/healthcare-accountants/">dentists, pharmacies and opticians</a>, and <a href="/sectors/">small businesses and landlords</a>.</p>
+  </div>
+</section>
+
+<!-- What we do ------------------------------------------------------ -->
+<section class="section" aria-labelledby="what-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Why choose SIAL Accountants for your healthcare practice?</p>
+        <h2 class="h2" id="what-title">What we do for our <span class="accent">clients</span></h2>
+      </div>
+    </div>
+
+    <div class="service-grid">
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+        </span>
+        <h3><a href="/services/bookkeeping/">Accounting and Bookkeeping</a></h3>
+        <p>Year-end accounts and monthly bookkeeping in cloud software.</p>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 7h7a3 3 0 0 1 0 6H7"/></svg>
+        </span>
+        <h3><a href="/services/tax-returns/">Taxation</a></h3>
+        <p>Personal, partnership and company tax returns and planning.</p>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M17 8h4M19 6v4"/></svg>
+        </span>
+        <h3>Payroll</h3>
+        <p>Monthly payroll, pensions and RTI for practice staff.</p>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 4-6"/></svg>
+        </span>
+        <h3>Strategic Planning</h3>
+        <p>Budgets, forecasts and decisions about growth.</p>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+        </span>
+        <h3>Performance Monitoring</h3>
+        <p>Management accounts and benchmarking so you can compare your results.</p>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="7" height="7" rx="1.5"/><rect x="13" y="14" width="7" height="7" rx="1.5"/><path d="M7.5 10v6a2 2 0 0 0 2 2H13"/></svg>
+        </span>
+        <h3>Business Structuring</h3>
+        <p>Sole trader, partnership or limited company: we compare the options with your figures.</p>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8"/><path d="M15 7h5v5"/></svg>
+        </span>
+        <h3>Growth and Transition</h3>
+        <p>Buying or selling a practice, bringing in partners and planning retirement.</p>
+      </article>
+
+      <a class="svc-card svc-card--cta" href="/healthcare-accountants/">
+        <p>Every service, built for healthcare.</p>
+        <span>Explore all services &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- How we work + pull quote ---------------------------------------- -->
+<section class="section" aria-labelledby="approach-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Innovative approach</p>
+      <h2 class="h2" id="approach-title">A Personal Approach, Backed by Specialist Expertise</h2>
+      <p class="split__copy">We believe working with your accountant should be straightforward. Our team provides clear advice, transparent fees, modern accounting technology and proactive communication. Whether you prefer to speak by telephone, email or video, we make it easy to access the specialist support you need, wherever you are in the UK.</p>
+    </div>
+
+    <figure class="pullquote">
+      <svg width="44" height="32" viewBox="0 0 44 32" fill="none" aria-hidden="true"><path d="M18 2C8 6 2 14 2 24v6h16V14h-8c0-4 3-7 8-9zm24 0c-10 4-16 12-16 22v6h16V14h-8c0-4 3-7 8-9z" fill="rgba(56,194,203,0.45)"/></svg>
+      <blockquote>
+        <p>Having SIAL keep all my books in order saves me so much stress, and means that the end of year accounts are just a formality. Happy to recommend them 100%.</p>
+      </blockquote>
+      <figcaption><cite>K.W., Optician, Ealing</cite></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Four pillars ---------------------------------------------------- -->
+<section class="section section--mist" id="values" aria-labelledby="pillars-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Why choose us</p>
+        <h2 class="h2" id="pillars-title">What sets us apart</h2>
+      </div>
+    </div>
+
+    <div class="pillar-grid">
+      <article class="pillar">
+        <span class="pillar__num">01</span>
+        <h3>Specialist healthcare expertise</h3>
+        <p>Supporting healthcare professionals is at the heart of our practice. We understand the financial and regulatory challenges specific to your profession.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar__num">02</span>
+        <h3>Proactive and personal support</h3>
+        <p>We take the time to understand your circumstances, explain complex matters clearly and help you plan ahead.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar__num">03</span>
+        <h3>Nationwide services</h3>
+        <p>Using modern technology and secure online systems, we provide specialist accounting services to healthcare professionals across the UK.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar__num">04</span>
+        <h3>Award-winning practice</h3>
+        <p>Our industry recognition reflects our commitment to specialist expertise, high standards and delivering value beyond compliance.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AVN award band --------------------------------------------------- -->
+<section class="award-band" id="awards" aria-labelledby="award-title">
+  <div class="wrap award-band__inner">
+    <div class="award-band__media">
+      <img src="/assets/img/avn-award.png" alt="AVN Practice Differentiation Award 2024/25" width="220" height="220" loading="lazy">
+    </div>
+    <div>
+      <h2 id="award-title">Winner of the 2024 AVN Practice Differentiation Award</h2>
+      <p>In 2024 SIAL Accountants won the AVN Practice Differentiation Award, which recognises accountancy firms that go beyond compliance to help clients improve their businesses.</p>
+      <a class="btn btn--primary" href="/awards/avn-practice-differentiation-award/">Read the story</a>
+    </div>
+  </div>
+</section>
+
+<!-- Difference + enquiry -------------------------------------------- -->
+<section class="section" id="enquiry" aria-labelledby="diff-title">
+  <div class="wrap diff">
+    <div>
+      <p class="eyebrow">Our difference</p>
+      <h2 class="h2" id="diff-title">Specialist Knowledge That Makes a Difference</h2>
+      <p class="diff__copy">Our experience extends beyond routine accounting and tax compliance. We support healthcare professionals with complex NHS pension matters, GP partnership finances, private practice structures and specialist optical VAT schemes.</p>
+      <p class="diff__copy">By investing in continuous professional development and sharing our knowledge through guides and educational resources, we help our clients better understand their finances and make confident decisions.</p>
+      <p class="diff__copy"><a class="arrow-link" href="/core-values/">Our core values</a></p>
+    </div>
+
+    {% set show_practice = false %}
+    {% set form_title = "Speak to SIAL Accountants" %}
+    {% set form_intro = "Tell us about yourself or your practice and we will be in touch within a few hours on working days." %}
+    {% set sectors = [
+      ("medical-gp", "Medical / GP"),
+      ("opticians", "Opticians"),
+      ("dental", "Dental"),
+      ("pharmacists", "Pharmacists"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+  </div>
+</section>
+
+<!-- FAQ ------------------------------------------------------------- -->
+<section class="section section--mist" aria-labelledby="about-faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Frequently Asked Questions</p>
+      <h2 class="h2" id="about-faq-title">About SIAL Accountants: common questions</h2>
+      <p>Choosing the right accountant for your medical practice is crucial. The financial landscape of healthcare is intricate, with its own set of challenges and regulations. Here are some frequently asked questions to guide you in making an informed decision.</p>
+    </div>
+
+    <div>
+      <details class="faq" open>
+        <summary>
+          <h3>Where is SIAL Accountants based?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Our office is at 8 Station Parade, High Street, Wanstead, London E11 1QF, and we act for clients across the UK.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Who does SIAL Accountants work with?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Mainly healthcare professionals and practices: GPs, consultants, locum doctors, dentists, pharmacists and opticians. We also act for small businesses and landlords.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Is SIAL Accountants a professionally qualified accountancy firm?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. SIAL Accountants is a firm of Chartered Certified Accountants with ACCA-qualified professionals. Our team combines professional accounting and tax qualifications with specialist experience in the healthcare sector.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How are your fees set?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>We agree a fixed fee after a free consultation, before any work starts.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How do I become a client?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Discuss your query online or <a href="/contact/">contact us</a>. We will agree the scope and fee, then handle the handover from your current accountant.</p>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

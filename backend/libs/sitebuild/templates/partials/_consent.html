@@ -1,0 +1,103 @@
+  <!-- Cookie consent. Rendered hidden and revealed by assets/js/consent.js when
+       no current decision is stored; the footer link re-opens it. Every button
+       ends in window.SialTrack.consent(), the single writer that updates GTM
+       Consent Mode and POSTs /api/v1/public/consent.
+
+       A small card in the bottom-left corner rather than a full-width bar: the
+       question stays out of the reading flow and the panel scrolls inside the
+       card instead of pushing the page around. The copy for a first visit and
+       for a six-month review are both in the markup; consent.js shows one and
+       points aria-labelledby/aria-describedby at it.
+
+       The preferences panel carries its own minimise control, because the card
+       is far taller when open and reaching for a close button that answers the
+       question for you would turn a collapse into an accidental rejection. -->
+  <section class="consent" id="consent" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+    <div class="consent__head">
+      <span class="consent__icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><circle cx="9.4" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.2" cy="8.9" r=".85" fill="currentColor" stroke="none"/><circle cx="13.1" cy="14.4" r="1.05" fill="currentColor" stroke="none"/><circle cx="9" cy="14.9" r=".7" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <p class="consent__eyebrow">Cookies</p>
+    </div>
+
+    <div class="consent__intro" data-consent-intro="first">
+      <h2 class="consent__title" id="consent-title">Your privacy and cookie preferences</h2>
+      <div class="consent__text" id="consent-text">
+        <p>We use essential cookies to make our website work and remember your preferences.</p>
+        <p>With your permission, optional cookies help us understand usage, personalise content and measure our marketing.</p>
+        <p>You can accept, reject or customise these at any time.</p>
+      </div>
+    </div>
+
+    <div class="consent__intro" data-consent-intro="renew" hidden>
+      <h2 class="consent__title" id="consent-renew-title">Review your cookie preferences</h2>
+      <div class="consent__text" id="consent-renew-text">
+        <p>It&rsquo;s time to review your cookie preferences. You can choose which optional technologies we use to improve your browsing experience, personalise relevant content and measure our website and marketing performance.</p>
+        <p>You can accept, reject or customise your preferences and change them at any time.</p>
+      </div>
+    </div>
+
+    <p class="consent__links">
+      <a href="/cookies/">Cookie Policy</a>
+      <span aria-hidden="true">|</span>
+      <a href="/privacy/">Privacy Policy</a>
+    </p>
+
+    <div class="consent__actions">
+      <button type="button" class="btn btn--primary consent__btn" data-consent-choice="all">Accept all</button>
+      <button type="button" class="btn consent__btn consent__btn--ghost" data-consent-choice="essential">Reject non-essential</button>
+      <button type="button" class="consent__more" data-consent-choice="settings" aria-expanded="false" aria-controls="consent-preferences">Customise preferences</button>
+    </div>
+
+    <p class="consent__note">Rejecting optional cookies will not restrict your access.</p>
+
+    <div class="consent__prefs" id="consent-preferences" role="group" aria-label="Manage your cookie preferences" hidden>
+      <div class="consent__prefs-head">
+        <h2 class="consent__prefs-title">Manage your cookie preferences</h2>
+        <button type="button" class="consent__collapse" data-consent-choice="collapse" aria-label="Minimise cookie preferences" title="Minimise">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+        </button>
+      </div>
+      <p class="consent__prefs-text">Choose how you would like us to use cookies and similar technologies. You can enable or disable optional categories individually. Essential technologies remain active because they are necessary for the website to function.</p>
+
+      <div class="consent__cat consent__cat--locked">
+        <div class="consent__cat-head">
+          <p class="consent__cat-title">Strictly necessary <span class="consent__status">Always active</span></p>
+          <input type="checkbox" class="consent__switch" role="switch" checked disabled aria-label="Strictly necessary technologies, always active">
+        </div>
+        <p class="consent__cat-text">These technologies are necessary for the website to function correctly, maintain security and remember your privacy preferences. They cannot be disabled through this preference panel.</p>
+      </div>
+
+      <label class="consent__cat">
+        <span class="consent__cat-head">
+          <span class="consent__cat-title">Analytics &amp; performance</span>
+          <input type="checkbox" class="consent__switch" role="switch" data-consent-toggle="analytics" aria-label="Analytics and performance technologies">
+        </span>
+        <span class="consent__cat-text">Help us understand how visitors use our website, including which pages they visit, how they navigate and which resources they find useful. This information helps us improve website performance, content and usability.</span>
+      </label>
+
+      <label class="consent__cat">
+        <span class="consent__cat-head">
+          <span class="consent__cat-title">Personalisation &amp; experience</span>
+          <input type="checkbox" class="consent__switch" role="switch" data-consent-toggle="personalization" aria-label="Personalisation and experience technologies">
+        </span>
+        <span class="consent__cat-text">Allow us to tailor your browsing experience based on your interactions, professional interests and service requirements. This helps us recommend relevant accounting services, sector-specific guidance, resources and tools that may be useful to you.</span>
+      </label>
+
+      <label class="consent__cat">
+        <span class="consent__cat-head">
+          <span class="consent__cat-title">Marketing &amp; advertising</span>
+          <input type="checkbox" class="consent__switch" role="switch" data-consent-toggle="marketing" aria-label="Marketing and advertising technologies">
+        </span>
+        <span class="consent__cat-text">Help us understand the effectiveness of our advertising campaigns, measure enquiries generated through advertisements and improve the relevance of our marketing activities. These technologies may involve sharing information with advertising partners such as Google and Meta.</span>
+      </label>
+
+      <p class="consent__prefs-note">Your choices will be remembered for six months. You can review or change them at any time using the Cookie settings link in the website footer. Rejecting optional cookies will not prevent you from accessing our website or its core services.</p>
+
+      <div class="consent__prefs-actions">
+        <button type="button" class="btn btn--primary consent__btn" data-consent-choice="all">Accept all</button>
+        <button type="button" class="btn consent__btn consent__btn--ghost" data-consent-choice="essential">Reject non-essential</button>
+        <button type="button" class="consent__more" data-consent-choice="save">Save my preferences</button>
+      </div>
+    </div>
+  </section>

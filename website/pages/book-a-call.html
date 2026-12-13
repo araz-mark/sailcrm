@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{# The page every "Discuss your query" button now points at.
+
+   booking.js mounts the same wizard that lives in base.html into the <dialog>
+   on top of this page and opens it on load (data-booking-autoopen), so the
+   visitor starts at step 1 without a second click. Closing the dialog leaves
+   this page, which is why it has to work on its own: the prose below explains
+   the call, and the <noscript> block keeps the external calendar and the phone
+   number reachable when the script never runs. #}
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Book a call</span>
+    </nav>
+
+    <p class="page-hero__eyebrow">Free 30 minute discovery call</p>
+    <h1 class="page-hero__title" id="page-title">Book a call with a specialist accountant</h1>
+    <p class="page-hero__lede">Pick a time that suits you and choose the sector you work in, so the accountant who knows your rules takes the call. No charge, no obligation, and no preparation needed from you.</p>
+
+    <div class="page-hero__actions">
+      <button class="btn btn--primary" type="button" data-booking-open>Choose a time</button>
+      <a class="btn btn--outline" href="{{ site.phone.href }}">Call {{ site.phone.display }}</a>
+    </div>
+
+    <noscript>
+      <p>The booking form needs JavaScript. You can still
+        <a href="{{ site.calendly }}">open our calendar</a> or call
+        <a href="{{ site.phone.href }}">{{ site.phone.display }}</a> and we will find a time together.</p>
+    </noscript>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="call-title">
+  <div class="wrap">
+    <h2 class="h2" id="call-title">What happens on the call</h2>
+    <div class="journey">
+      <div class="journey__item">
+        <span class="journey__num">01</span>
+        <h3>You pick the sector and the time</h3>
+        <p>GP, hospital doctor, dentist, optician, pharmacist or a growing business. The slots you see are live, taken from the same diary the team works from.</p>
+      </div>
+      <div class="journey__item">
+        <span class="journey__num">02</span>
+        <h3>We come prepared</h3>
+        <p>A few optional questions tell us the shape of your income, so the person on the call already knows your pension, tax and VAT position.</p>
+      </div>
+      <div class="journey__item">
+        <span class="journey__num">03</span>
+        <h3>A real conversation with an accountant</h3>
+        <p>Thirty minutes on the phone, Zoom or Teams with {{ booking.host.name }}, who founded the practice. Ask anything; there is no charge and no obligation to go further.</p>
+      </div>
+      <div class="journey__item">
+        <span class="journey__num">04</span>
+        <h3>Everything in writing afterwards</h3>
+        <p>Your invitation carries the joining details or confirms the call-back number, and we follow up in writing with what we discussed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

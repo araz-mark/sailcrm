@@ -1,0 +1,58 @@
+# Core FastAPI dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Database
+sqlalchemy==2.0.23
+alembic==1.13.1
+psycopg[binary]==3.1.13
+psycopg_pool==3.2.0
+asyncpg==0.29.0
+
+# Authentication & Security
+cryptography>=41.0.0
+python-jose[cryptography]==3.3.0
+PyJWT==2.8.0
+passlib[bcrypt]==1.7.4
+bcrypt>=4.0.1,<4.1  # Pin to 4.0.x for passlib compatibility (bcrypt 4.1+ removes __about__)
+python-multipart==0.0.6
+
+# HTTP Client
+httpx==0.24.1
+aiohttp==3.9.1
+
+# Messaging & Events
+redis==5.0.1
+aioredis==2.0.1
+celery==5.3.4
+
+# Monitoring & Logging
+structlog==23.2.0
+prometheus-client==0.19.0
+
+# HTML parsing (loads AAA fuel price table)
+beautifulsoup4==4.12.3
+
+# Utilities
+python-dotenv==1.0.0
+tenacity==8.2.3
+phonenumbers==8.13.25
+email-validator==2.2.0
+pytz==2025.2
+dateparser==1.2.0
+
+# Email
+aiosmtplib==2.0.0
+jinja2==3.1.2
+
+# GCP Storage (drivers MVR upload, media_handler, scripts; installed for all Cloud Run images from this file)
+google-cloud-storage==2.14.0
+google-auth==2.30.0
+google-cloud-aiplatform==1.59.0
+grpcio==1.64.1
+protobuf==4.25.3
+supabase==2.3.0
+gotrue==2.8.1  # pin: gotrue>=2.9 passes proxy= to httpx 0.24 (TypeError on create_client)
+langchain==0.1.20

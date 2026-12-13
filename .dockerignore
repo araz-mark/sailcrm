@@ -1,0 +1,24 @@
+# The website image builds from the repository root (it needs
+# backend/libs/sitebuild), so keep the context to what the render actually reads.
+frontend/
+**/node_modules/
+**/__pycache__/
+**/*.pyc
+backend/_archive/
+.git/
+.venv/
+
+# Build output is produced inside the image; archived sources are not shipped.
+website/dist/
+website/_legacy/
+website/_design/
+
+# Deployment artefacts (image tar, upload zip) are not build inputs.
+deploy/
+
+# Live credentials never enter an image; production values come from the
+# platform's variables (Railway) at runtime.
+backend/env.*
+!backend/env.template
+.env
+.env.*

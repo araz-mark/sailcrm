@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero -------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/about/">About Us</a>
+        <span aria-hidden="true">/</span>
+        <a href="/awards/">Our Awards</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">AVN Practice Differentiation Award 2024</span>
+      </nav>
+      <h1 class="page-hero__title" id="page-title"><span class="page-hero__eyebrow">Awards</span>The 2024 AVN Practice Differentiation Award for Most Inspiring Accountants</h1>
+      <p class="page-hero__lede">Named the winner of the Practice Differentiation category at the AVN Most Inspiring Accountants Awards 2024.</p>
+    </div>
+
+    <aside class="page-hero__aside">
+      <figure class="award-aside">
+        <img src="/assets/img/avn-award-2024.webp" alt="AVN Practice Differentiation Award 2024/25 badge" width="890" height="894" fetchpriority="high">
+        <figcaption>AVN Practice Differentiation Award 2024/25</figcaption>
+      </figure>
+    </aside>
+  </div>
+</section>
+
+<!-- The announcement -------------------------------------------------- -->
+<section class="section" aria-labelledby="announcement-title">
+  <div class="wrap two-col two-col--aside">
+    <div>
+      <p class="eyebrow">The announcement</p>
+      <h2 class="h2 h2--sm" id="announcement-title">SIAL Accountants was recognised in the prestigious AVN Most Inspiring Accountants Awards 2024.</h2>
+    </div>
+
+    <div>
+      <p class="copy">Our firm has been named the winner in the Practice Differentiation category, an accolade that celebrates our commitment to providing tailored accounting solutions for healthcare professionals.</p>
+      <p class="copy mt-20">At SIAL Accountants, we understand that a one-size-fits-all approach doesn&rsquo;t work, especially for professionals in specialised industries like healthcare. Our expertise in working with <strong>GPs</strong>, <strong>dentists</strong>, <strong>opticians</strong>, and <strong>pharmacists</strong> allows us to deliver bespoke accounting services that are crafted to meet the specific needs of our clients.</p>
+      <p class="mt-36"><a class="arrow-link" href="https://avn.co.uk/" rel="noopener">See the AVN award winners <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- What AVN said ----------------------------------------------------- -->
+<section class="section section--navy" aria-labelledby="quote-title">
+  <div class="wrap">
+    <p class="eyebrow" id="quote-title">What AVN said</p>
+    <blockquote class="avn-quote">&ldquo;SIAL Accountants&rsquo; focus is on supporting healthcare professionals, including GPs, doctors, opticians, dental professionals and pharmacies. This specialism means they have a deep understanding of the needs of their clients and are able to deliver the kind of financial solutions that really matter. I&rsquo;m really impressed by the way that Usman and his team have developed their services to fit the needs of their clients.&rdquo;</blockquote>
+    <p class="avn-quote__cite">Shane Lukas, Managing Director of AVN Inspiring Accountants</p>
+  </div>
+</section>
+
+<!-- In our words ------------------------------------------------------ -->
+<section class="section section--mist" aria-labelledby="words-title">
+  <div class="wrap two-col two-col--aside">
+    <div>
+      <p class="eyebrow">In our words</p>
+      <h2 class="h2 h2--sm" id="words-title">What This Award Means to Us</h2>
+    </div>
+
+    <div>
+      <p class="copy">Winning this award is a reflection of our team&rsquo;s dedication to excellence and innovation. Usman Sial, Managing Director of SIAL Accountants, shares:</p>
+
+      <figure class="quote-card mt-20">
+        <span class="quote-card__mark" aria-hidden="true">&ldquo;</span>
+        <blockquote>Winning the Practice Differentiation Award is a proud moment for our team. It reaffirms our commitment to providing specialised, high-quality services that go beyond traditional accounting. We strive to truly understand our client&rsquo;s needs and offer solutions that help them succeed. This win motivates us to continue pushing boundaries and delivering exceptional service.</blockquote>
+        <figcaption>Usman Sial, Managing Director of SIAL Accountants</figcaption>
+      </figure>
+
+      <p class="copy mt-20">We are honoured to be a finalist for the overall Most Inspiring Accountant 2024/25, and we remain committed to delivering exceptional service to our clients.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Next -------------------------------------------------------------- -->
+<section class="section" aria-labelledby="next-title">
+  <div class="wrap two-col two-col--aside">
+    <div>
+      <p class="eyebrow">Next</p>
+      <h2 class="h2 h2--sm" id="next-title">Looking Forward</h2>
+    </div>
+
+    <div>
+      <p class="copy">As we celebrate this achievement, we remain focused on pushing the boundaries of what we can offer. This award serves as a reminder of our commitment to innovation, excellence, and client satisfaction.</p>
+      <p class="mt-36"><a class="arrow-link" href="/awards/">See all our awards <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ----------------------------------------------------------- -->
+<section class="section section--mist" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set services = [
+      ("accounts-and-tax-returns", "Accounts and tax returns"),
+      ("bookkeeping-and-cloud-accounting", "Bookkeeping and cloud accounting"),
+      ("nhs-pensions-and-mccloud", "NHS pensions and McCloud"),
+      ("vat-and-partial-exemption", "VAT and partial exemption"),
+      ("other", "Other"),
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div>
+      <div class="contact-card">
+        <div class="contact-card__row">
+          <span class="contact-card__icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          </span>
+          <span>
+            <span class="contact-card__label">Phone</span>
+            <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+          </span>
+        </div>
+        <div class="contact-card__row">
+          <span class="contact-card__icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          </span>
+          <span>
+            <span class="contact-card__label">Address</span>
+            <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+          </span>
+        </div>
+        <div class="contact-card__row">
+          <span class="contact-card__icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          </span>
+          <span>
+            <span class="contact-card__label">Email</span>
+            <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+          </span>
+        </div>
+      </div>
+
+      <figure class="contact-card__mapimg">
+        <img src="/assets/img/contact-map.webp" alt="Map showing 8 Station Parade, Wanstead, London E11 1QF" width="806" height="452" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+{% endblock %}

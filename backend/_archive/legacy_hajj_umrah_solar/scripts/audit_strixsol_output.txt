@@ -1,0 +1,285 @@
+﻿python : C:\Users\BIT\AppData\Local\Programs\Python\Python311\Lib\site-packages\pydantic_settings\main.py:247: 
+UserWarning: A custom validator is returning a value other than `self`.
+At C:\Users\BIT\AppData\Local\Temp\ps-script-216e43e4-3011-4e8c-983e-12658d41e255.ps1:104 char:28
++ ... ChatBotCRM; python backend/scripts/audit_tenant_kb.py strixsol 2>&1 | ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\BIT\Ap...er than `self`.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Returning anything other than `self` from a top level model validator isn't supported when validating via `__init__`.
+See the `model_validator` docs (https://docs.pydantic.dev/latest/concepts/validators/#model-validators) for more 
+details.
+  super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+C:\Users\BIT\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg_pool\pool_async.py:167: RuntimeWarning: 
+opening the async pool AsyncConnectionPool in the constructor is deprecated and will not be supported anymore in a 
+future release. Please use `await pool.open()`, or use the pool as context manager using: `async with 
+AsyncConnectionPool(...) as pool: `...
+  warnings.warn(
+[OK] Loaded environment: D:\projects\ChatBotCRM\.env.production
+================================================================================
+TENANT AUDIT: strixsol (query slug: strixsol)
+================================================================================
+
+## KB CHUNKS IN DB (12 rows)
+
+--- Chunk 1: sales_script/faq_0 [FAQ: Do any university offers Scholarships?] topic= idx=0 ---
+FAQ
+Q: Do any university offers Scholarships?
+A: We do not deal in universities that offer scholarships.
+
+--- Chunk 2: sales_script/faq_1 [FAQ: What is the minimum IELTS required for bachelors or Masters ] topic= idx=0 ---
+FAQ
+Q: What is the minimum IELTS required for bachelors or Masters Programs ?
+A: As only consultant can confirm that as different universities have different English literacy requirements. But overall 6 bands is required in IELTS and 7 band in PTE tests.
+
+--- Chunk 3: sales_script/qualification_questions [Qualification questions] topic= idx=0 ---
+Study visa qualification questions (ask one at a time):
+1. [basic_information] What is your full name?
+2. [basic_information] Which country are you interested in studying in? (UK, Australia, USA, Germany, Italy, Denmark, Finland, Sweden, Turkey, Malaysia, China, Other)
+3. [basic_information] What is your last completed qualification? (Matric, Intermediate, Bachelor Degree, Master Degree)
+4. [basic_information] What percentage / CGPA did you obtain?
+5. [basic_information] What year did you complete your last qualification?
+6. [language_test] Have you taken any English proficiency test? (IELTS, PTE, Duolingo, TOEFL, Not yet)
+7. [language_test] What is your score? (Ask only if a test has already been taken.)
+8. [financial_qualification] For your selected country, visa authorities may require financial proof. Can you arrange the required bank statement amount? (Amount varies by country.) (Ye
+
+--- Chunk 4: sales_script/qualification_questions [Qualification questions] topic= idx=1 ---
+s, No, Not sure)
+
+--- Chunk 5: sales_script/services [Services] topic= idx=0 ---
+Services offered:
+- Study Visa
+
+--- Chunk 6: sales_script/summary [Summary] topic= idx=0 ---
+Company summary:
+We help clients with study visas of Australia, USA and UK.
+
+--- Chunk 7: sales_script/usps [USPs] topic= idx=0 ---
+Unique selling points:
+- Experienced immigration consultants
+
+--- Chunk 8: study_visa_countries/countries_offered [Countries offered] topic= idx=0 ---
+Study visa countries offered by this tenant (authoritative list):
+Australia, United Kingdom, United States
+
+--- Chunk 9: study_visa_countries/country_au [Australia study visa] topic= idx=0 ---
+Study visa ù Australia (AU)
+Intakes: February 2027, July 2027
+Programs: BBA in Marketing, BCSC with specialization in AI, BBA in Human Resources, BS in Socialogy, Masters in Human Resources, Masters in computer sciences leading to Mphil, Master in Socialogy
+Eligibility: IELTS 6 overall for Bachelor Programs; Minimum above 3. CGPA or 60% marks required for Bachelors and master programs
+Documents required: Passport; Academic documents; IELTS / PTE; Genuine Student Statement (GS); SOP; Financial documents; Experience letters
+Bank statement required PKR 5,000,000
+Bank statement notes: 3 Months
+Tuition fees: Undergraduate Program: AUD 20,000/Year; Masters Program: AUD 24,000/Year
+Partner universities: XYZ University, ABC University
+Additional info: No univeristy is offering Scholarships; IELTS/PTE is mandatory - No exceptions for any programs; Minimum IELTS of 6 is required for bachelors and
+
+--- Chunk 10: study_visa_countries/country_au [Australia study visa] topic= idx=1 ---
+Masters programs
+
+--- Chunk 11: study_visa_countries/country_gb [United Kingdom study visa] topic= idx=0 ---
+Study visa ù United Kingdom (GB)
+Intakes: September 26, Feburary 27
+Programs: Masters in Video Generation, Bachelors in Computer Science
+Eligibility: CGPA must be more than 3.4; more than 55% in percentage
+Documents required: Passport Copy; Recommendation Letter; IELTS certificate; Bank Statement 6 months
+Bank statement required PKR 9,000,000
+Bank statement notes: 6 months
+Tuition fees: Masters in Video Generation: GBP 4000/semester; Bachelors in Computer Science: GBP 9000/semester
+Partner universities: Glasglow University, London College of Commerce
+
+--- Chunk 12: study_visa_countries/country_us [United States study visa] topic= idx=0 ---
+Study visa ù United States (US)
+Intakes: February 27, September 26
+Programs: Undergraduate Program, Masters Program
+Eligibility: TOEFL; CGPA more than 60% for Master Courses; more than 60% in Intermediate for undergraduate courses
+Documents required: Passport Copy; Academic transcripts; TOEFL Report; SOP; Recommendation Letter; Resume; Financial Affidavit; Bank Statement; 1-20 Document
+Bank statement required PKR 7,000,000
+Bank statement notes: 6 months
+Partner universities: Arizona State University, New York University
+Additional info: Sevis Fee Mandatory; Arizona State University offers Sponsorships for students having CGPA more than 3.7 and TOEFL Score more than 800
+
+
+## SALES_SCRIPT (tenant_settings) ù top-level keys
+
+[
+  "states",
+  "prompts",
+  "identity",
+  "language",
+  "guardrails",
+  "transitions",
+  "industry_key",
+  "score_weights",
+  "workflow_type",
+  "schema_version",
+  "handoff_actions",
+  "business_context",
+  "booking_threshold",
+  "discovery_questions",
+  "required_for_qualification"
+]
+
+### business_context fields:
+  summary: "We help clients with study visas of Australia, USA and UK."
+  services: [{"key": "study_visa", "offered": true}, {"key": "visit_visa", "offered": false}, {"key": "tr_permanent_residency", "offered": false}, {"key": "second_passport", "offered": false}]
+  usps: ["Experienced immigration consultants"]
+  faqs: [{"a": "We do not deal in universities that offer scholarships. ", "q": "Do any university offers Scholarships?"}, {"a": "As only consultant can confirm that as different universities have different English literacy requirements. But overall 6 bands is required in IELTS and 7 band in PTE tests. ", "q": "What is the minimum IELTS required for bachelors or Masters Programs ?"}]
+
+## STUDY_VISA_COUNTRIES (3 active rows)
+
+### Australia (AU) active=True
+  intakes: ["February 2027", "July 2027"]
+  eligibility: ["IELTS 6 overall for Bachelor Programs", "Minimum above 3. CGPA or 60% marks required for Bachelors and master programs"]
+  university_names: ["XYZ University", "ABC University"]
+  programs: ["BBA in Marketing", "BCSC with specialization in AI", "BBA in Human Resources", "BS in Socialogy", "Masters in Human Resources", "Masters in computer sciences leading to Mphil", "Master in Socialogy"]
+  documents_required: ["Passport", "Academic documents", "IELTS / PTE", "Genuine Student Statement (GS)", "SOP", "Financial documents", "Experience letters"]
+  tuition_fee: [{"program": "Undergraduate Program", "fee": "AUD 20,000/Year"}, {"program": "Masters Program", "fee": "AUD 24,000/Year"}]
+  bank_statement_required: {"required": true, "amount_pkr": 5000000, "notes": ["3 Months"]}
+  additional_info: ["No univeristy is offering Scholarships", "IELTS/PTE is mandatory - No exceptions for any programs", "Minimum IELTS of 6 is required for bachelors and Masters programs"]
+
+### United Kingdom (GB) active=True
+  intakes: ["September 26", "Feburary 27"]
+  eligibility: ["CGPA must be more than 3.4", "more than 55% in percentage"]
+  university_names: ["Glasglow University", "London College of Commerce"]
+  programs: ["Masters in Video Generation", "Bachelors in Computer Science"]
+  documents_required: ["Passport Copy", "Recommendation Letter", "IELTS certificate", "Bank Statement 6 months"]
+  tuition_fee: [{"program": "Masters in Video Generation", "fee": "GBP 4000/semester"}, {"program": "Bachelors in Computer Science", "fee": "GBP 9000/semester"}]
+  bank_statement_required: {"required": true, "amount_pkr": 9000000, "notes": ["6 months"]}
+
+### United States (US) active=True
+  intakes: ["February 27", "September 26"]
+  eligibility: ["TOEFL", "CGPA more than 60% for Master Courses", "more than 60% in Intermediate for undergraduate courses"]
+  university_names: ["Arizona State University", "New York University"]
+  programs: ["Undergraduate Program", "Masters Program"]
+  documents_required: ["Passport Copy", "Academic transcripts", "TOEFL Report", "SOP", "Recommendation Letter", "Resume", "Financial Affidavit", "Bank Statement", "1-20 Document"]
+  bank_statement_required: {"required": true, "amount_pkr": 7000000, "notes": ["6 months"]}
+  additional_info: ["Sevis Fee Mandatory", "Arizona State University offers Sponsorships for students having CGPA more than 3.7 and TOEFL Score more than 800"]
+
+
+## EXPECTED INDEX DOCUMENTS (from code, not DB)
+
+  sales_script/summary topic= len=75
+  sales_script/services topic= len=30
+  sales_script/usps topic= len=60
+  sales_script/faq_0 topic= len=105
+  sales_script/faq_1 topic= len=255
+  sales_script/qualification_questions topic= len=916
+  study_visa_countries/countries_offered topic=catalog len=106
+  study_visa_countries/country_au_intake topic=intake len=50
+  study_visa_countries/country_au_university topic=university len=70
+  study_visa_countries/country_au_fees topic=fees len=186
+  study_visa_countries/country_au_documents topic=documents len=156
+  study_visa_countries/country_au_eligibility topic=eligibility len=155
+  study_visa_countries/country_au_programs topic=programs len=220
+  study_visa_countries/country_au_scholarship topic=scholarship len=80
+  study_visa_countries/country_gb_intake topic=intake len=56
+  study_visa_countries/country_gb_university topic=university len=92
+  study_visa_countries/country_gb_fees topic=fees len=215
+  study_visa_countries/country_gb_documents topic=documents len=122
+  study_visa_countries/country_gb_eligibility topic=eligibility len=99
+  study_visa_countries/country_gb_programs topic=programs len=98
+  study_visa_countries/country_us_intake topic=intake len=55
+  study_visa_countries/country_us_university topic=university len=89
+  study_visa_countries/country_us_fees topic=fees len=103
+  study_visa_countries/country_us_documents topic=documents len=178
+  study_visa_countries/country_us_eligibility topic=eligibility len=144
+  study_visa_countries/country_us_programs topic=programs len=77
+  sales_script/special_instruction_strategy topic=special_instruction len=340
+  sales_script/special_instruction_rule_0 topic=special_instruction len=111
+  sales_script/special_instruction_rule_1 topic=special_instruction len=115
+  sales_script/special_instruction_rule_2 topic=special_instruction len=121
+  sales_script/special_instruction_rule_3 topic=special_instruction len=104
+  sales_script/special_instruction_rule_4 topic=special_instruction len=107
+  sales_script/special_instruction_rule_5 topic=special_instruction len=82
+
+## GAP ANALYSIS ù fields in DB not represented in kb_chunks
+
+  - Australia: university_names has data but expected doc study_visa_countries:country_au_university missing from kb_chunks
+  - Australia: programs has data but expected doc study_visa_countries:country_au_programs missing from kb_chunks
+  - Australia: eligibility has data but expected doc study_visa_countries:country_au_eligibility missing from kb_chunks
+  - Australia: additional_info line NOT in any kb_chunk: Minimum IELTS of 6 is required for bachelors and Masters programs
+  - United Kingdom: university_names has data but expected doc study_visa_countries:country_gb_university missing from kb_chunks
+  - United Kingdom: programs has data but expected doc study_visa_countries:country_gb_programs missing from kb_chunks
+  - United Kingdom: eligibility has data but expected doc study_visa_countries:country_gb_eligibility missing from kb_chunks
+  - United States: university_names has data but expected doc study_visa_countries:country_us_university missing from kb_chunks
+  - United States: programs has data but expected doc study_visa_countries:country_us_programs missing from kb_chunks
+  - United States: eligibility has data but expected doc study_visa_countries:country_us_eligibility missing from kb_chunks
+  - special instruction doc missing from kb: sales_script:special_instruction_strategy
+  - special instruction doc missing from kb: sales_script:special_instruction_rule_0
+  - special instruction doc missing from kb: sales_script:special_instruction_rule_1
+  - special instruction doc missing from kb: sales_script:special_instruction_rule_2
+  - special instruction doc missing from kb: sales_script:special_instruction_rule_3
+  - special instruction doc missing from kb: sales_script:special_instruction_rule_4
+  - special instruction doc missing from kb: sales_script:special_instruction_rule_5
+
+## MISSING expected docs (code would index but not in kb_chunks)
+
+  - sales_script:special_instruction_rule_0
+    preview: DECISION RULE: condition='Budget or financial proof is low' recommend_countries=['Malaysia', 'Turkey', 'Italy']...
+  - sales_script:special_instruction_rule_1
+    preview: DECISION RULE: condition='Student wants scholarship opportunities' recommend_countries=['Italy', 'China', 'Turkey']...
+  - sales_script:special_instruction_rule_2
+    preview: DECISION RULE: condition='Student wants migration pathway after study' recommend_countries=['Australia', 'UK', 'Germany']...
+  - sales_script:special_instruction_rule_3
+    preview: DECISION RULE: condition='Student has strong academics' recommend_countries=['USA', 'Germany', 'Sweden']...
+  - sales_script:special_instruction_rule_4
+    preview: DECISION RULE: condition='Student has not taken IELTS yet' recommend_countries=['Malaysia', 'Turkey', 'UK']...
+  - sales_script:special_instruction_rule_5
+    preview: DECISION RULE: condition='Student has visa refusal history' recommend_countries=[]...
+  - sales_script:special_instruction_strategy
+    preview: BOT STRATEGY NOTES:
+Fast qualification: ask only the 8 core questions in qualification_questions. Always confirm target country before deep eligibility questions. Derive study_gap_years from qualification_year and the current year ù never ask about study gap directly. Use decision_logic to suggest a...
+  - study_visa_countries:country_au_documents
+    preview: Australia (AU) ù Required documents:
+Passport; Academic documents; IELTS / PTE; Genuine Student Statement (GS); SOP; Financial documents; Experience letters...
+  - study_visa_countries:country_au_eligibility
+    preview: Australia (AU) ù Eligibility criteria:
+IELTS 6 overall for Bachelor Programs; Minimum above 3. CGPA or 60% marks required for Bachelors and master programs...
+  - study_visa_countries:country_au_fees
+    preview: Australia (AU) ù Financial requirements:
+Tuition fees: Undergraduate Program: AUD 20,000/Year; Masters Program: AUD 24,000/Year
+Bank statement required PKR 5,000,000
+Bank notes: 3 Months...
+  - study_visa_countries:country_au_intake
+    preview: Australia (AU) ù Intakes: February 2027, July 2027...
+  - study_visa_countries:country_au_programs
+    preview: Australia (AU) ù Programs offered: BBA in Marketing, BCSC with specialization in AI, BBA in Human Resources, BS in Socialogy, Masters in Human Resources, Masters in computer sciences leading to Mphil, Master in Socialogy...
+  - study_visa_countries:country_au_scholarship
+    preview: Australia (AU) ù Scholarship information:
+No univeristy is offering Scholarships...
+  - study_visa_countries:country_au_university
+    preview: Partner universities in Australia (AU): XYZ University, ABC University...
+  - study_visa_countries:country_gb_documents
+    preview: United Kingdom (GB) ù Required documents:
+Passport Copy; Recommendation Letter; IELTS certificate; Bank Statement 6 months...
+  - study_visa_countries:country_gb_eligibility
+    preview: United Kingdom (GB) ù Eligibility criteria:
+CGPA must be more than 3.4; more than 55% in percentage...
+  - study_visa_countries:country_gb_fees
+    preview: United Kingdom (GB) ù Financial requirements:
+Tuition fees: Masters in Video Generation: GBP 4000/semester; Bachelors in Computer Science: GBP 9000/semester
+Bank statement required PKR 9,000,000
+Bank notes: 6 months...
+  - study_visa_countries:country_gb_intake
+    preview: United Kingdom (GB) ù Intakes: September 26, Feburary 27...
+  - study_visa_countries:country_gb_programs
+    preview: United Kingdom (GB) ù Programs offered: Masters in Video Generation, Bachelors in Computer Science...
+  - study_visa_countries:country_gb_university
+    preview: Partner universities in United Kingdom (GB): Glasglow University, London College of Commerce...
+  - study_visa_countries:country_us_documents
+    preview: United States (US) ù Required documents:
+Passport Copy; Academic transcripts; TOEFL Report; SOP; Recommendation Letter; Resume; Financial Affidavit; Bank Statement; 1-20 Document...
+  - study_visa_countries:country_us_eligibility
+    preview: United States (US) ù Eligibility criteria:
+TOEFL; CGPA more than 60% for Master Courses; more than 60% in Intermediate for undergraduate courses...
+  - study_visa_countries:country_us_fees
+    preview: United States (US) ù Financial requirements:
+Bank statement required PKR 7,000,000
+Bank notes: 6 months...
+  - study_visa_countries:country_us_intake
+    preview: United States (US) ù Intakes: February 27, September 26...
+  - study_visa_countries:country_us_programs
+    preview: United States (US) ù Programs offered: Undergraduate Program, Masters Program...
+  - study_visa_countries:country_us_university
+    preview: Partner universities in United States (US): Arizona State University, New York University...

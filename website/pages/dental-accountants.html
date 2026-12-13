@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Dental Accountants</span>
+      </nav>
+      <h1 class="page-hero__title" id="page-title"><span class="page-hero__eyebrow">Dental accountants</span>Dental Accountants for Every Role in Dentistry</h1>
+      <p class="page-hero__lede">SIAL Accountants are specialist dental accountants for dentists across the UK. Whether you own a practice, work as an associate, take a salary, locum, or work as a hygienist or therapist, we handle your accounts, tax returns, NHS pension and VAT, and explain your numbers in plain English.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      <div class="hero-panel">
+        <p class="hero-panel__label">Find your role</p>
+        <div class="chip-row">
+          <a class="chip chip--on-dark" href="/sector/dental-practices/">Dental Practice Owners</a>
+          <a class="chip chip--on-dark" href="/sector/dental-associates/">Dental Associates</a>
+          <a class="chip chip--on-dark" href="/sector/salaried-dentists/">Salaried Dentists</a>
+          <a class="chip chip--on-dark" href="/sector/locum-dentists/">Locum Dentists</a>
+          <a class="chip chip--on-dark" href="/sector/dental-hygienists/">Hygienists &amp; Therapists</a>
+          <a class="chip chip--on-dark" href="/sector/dental-groups/">Dental Groups</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Choose your role ------------------------------------------------ -->
+<section class="section" id="roles" aria-labelledby="roles-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Dental accountants</p>
+        <h2 class="h2" id="roles-title">Choose your role</h2>
+        <p>Each role in dentistry is taxed differently. Choose yours to see how we help.</p>
+      </div>
+    </div>
+
+    <p class="eyebrow">Dentists and dental professionals</p>
+    <div class="link-cards">
+      <a class="link-card" href="/sector/dental-associates/">
+        <h3>Dental Associates</h3>
+        <p>Self Assessment, lab fees and expenses, and NHS pension for self-employed associates.</p>
+        <span class="link-card__more">View Dental Associates &rarr;</span>
+      </a>
+      <a class="link-card" href="/sector/salaried-dentists/">
+        <h3>Salaried Dentists</h3>
+        <p>PAYE checks, tax relief on professional fees and NHS pension advice.</p>
+        <span class="link-card__more">View Salaried Dentists &rarr;</span>
+      </a>
+      <a class="link-card" href="/sector/locum-dentists/">
+        <h3>Locum Dentists</h3>
+        <p>Tax returns, expenses and records across several practices.</p>
+        <span class="link-card__more">View Locum Dentists &rarr;</span>
+      </a>
+      <a class="link-card" href="/sector/dental-hygienists/">
+        <h3>Hygienists &amp; Therapists</h3>
+        <p>Tax for employed, self-employed or mixed working.</p>
+        <span class="link-card__more">View Hygienists &amp; Therapists &rarr;</span>
+      </a>
+    </div>
+
+    <p class="eyebrow mt-48">Practices and groups</p>
+    <div class="link-cards link-cards--three">
+      <a class="link-card" href="/sector/dental-practices/">
+        <h3>Dental Practice Owners</h3>
+        <p>Practice accounts, associate pay, payroll, bookkeeping and VAT.</p>
+        <span class="link-card__more">View Dental Practice Owners &rarr;</span>
+      </a>
+      <a class="link-card" href="/sector/dental-groups/">
+        <h3>Dental Groups</h3>
+        <p>Group accounts, multi-site reporting, payroll and cash flow.</p>
+        <span class="link-card__more">View Dental Groups &rarr;</span>
+      </a>
+      <a class="link-card link-card--cta" href="/contact/">
+        <h3>Can&rsquo;t see your role?</h3>
+        <p>Tell us what you do and we will tell you how we can help.</p>
+        <span class="link-card__more">Get in touch &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- What we cover --------------------------------------------------- -->
+<section class="section section--mist" aria-labelledby="cover-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">What we cover</p>
+        <h2 class="h2" id="cover-title">How we support dental professionals</h2>
+      </div>
+    </div>
+
+    <div class="mini-cards mini-cards--lg mini-cards--four">
+      <div class="mini-card">
+        <h3>Practice accounts</h3>
+        <p>Year-end accounts for sole traders, partnerships and limited companies, prepared on time.</p>
+      </div>
+      <div class="mini-card">
+        <h3>NHS and private income</h3>
+        <p>We help you reconcile NHS contract payments, associate remuneration, relevant activity-based payments and private treatment income, taking account of the contractual arrangements that apply to your practice.</p>
+      </div>
+      <a class="mini-card" href="/services/nhs-pension-services/">
+        <h3>Superannuation</h3>
+        <p>NHS pension figures and annual allowance checks for performers and providers.</p>
+        <span class="mini-card__more">NHS pension services &rarr;</span>
+      </a>
+      <div class="mini-card">
+        <h3>Personal tax</h3>
+        <p>Self Assessment for associates, locums and practice owners, with every allowable cost claimed.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Payroll</h3>
+        <p>Monthly payroll, pension auto-enrolment and RTI for dental nurses, receptionists and salaried clinicians.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Structure</h3>
+        <p>Sole trader, partnership or limited company: we compare the options with your real figures.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Buying or selling a practice</h3>
+        <p>We support dentists with the financial and tax aspects of purchasing, establishing or selling a practice, working alongside specialist solicitors, finance brokers and other professional advisers where required.</p>
+      </div>
+      <a class="mini-card mini-card--cta" href="/contact/">
+        <h3>Get a Quote</h3>
+        <p>Fixed fees agreed upfront after a free consultation.</p>
+        <span class="mini-card__more">Get a quote &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Also for dental professionals ------------------------------------ -->
+<section class="section" aria-labelledby="also-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Also for dental professionals</p>
+        <h2 class="h2" id="also-title">Tax returns, bookkeeping and pensions for dentists</h2>
+      </div>
+    </div>
+
+    <p class="lead">Your personal tax reporting requirements depend on whether you are employed, self-employed, a company director or receive other taxable income, and we review your circumstances to establish your obligations and any planning opportunities. Most practices also benefit from monthly bookkeeping, so VAT, payroll and year-end accounts are quicker, and NHS pension figures run through all of it.</p>
+
+    <div class="row-links row-links--pair" id="also">
+      <a class="row-link" href="/services/tax-returns/">
+        <span><b>Tax Returns</b><span>Self Assessment for every dental role.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/services/bookkeeping/">
+        <span><b>Bookkeeping &amp; Cloud Accounting</b><span>Tidy books in Xero, QuickBooks or Sage.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/services/nhs-pension-services/">
+        <span><b>NHS Pension Services</b><span>NHS pension certificates and annual allowance checks.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/vat-for-dentists/">
+        <span><b>VAT for Dentists</b><span>Guide to VAT for dental practices.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ ------------------------------------------------------------- -->
+<section class="section section--mist" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Dental accountants</p>
+      <h2 class="h2" id="faq-title">Dental accountants: common questions</h2>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>Which dental roles do you support?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Dental practice owners, associates, salaried and locum dentists, hygienists and therapists, and dental groups with several sites.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do you work with NHS and private dentists?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We act for NHS, private and mixed practices and the dentists who work in them, and we record NHS contract income and private fees correctly.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can you help me move from associate to practice owner?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We help with the numbers behind buying or setting up a practice, the right structure, funding and your first year as an owner, working alongside your solicitor and finance broker.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do you help with dental superannuation?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We prepare NHS pension figures and check your annual allowance, whether you are an associate, a salaried dentist or a practice owner.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do you only work with dentists in London?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>No. Our office is in Wanstead, East London, and we act for dentists across the UK by phone and video.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry --------------------------------------------------------- -->
+<section class="section" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to a dental accountant" %}
+    {% set form_intro = "Tell us your role and how you are paid, and we will come back with a fixed-fee quote." %}
+    {% set sectors = [
+("medical-gp", "Medical / GP"),
+("medical-consultant", "Medical / Consultant"),
+("medical-registrar", "Medical / Registrar"),
+("opticians", "Opticians"),
+("dental", "Dental"),
+("pharmacists", "Pharmacists"),
+("other", "Other")
+] %}
+{% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

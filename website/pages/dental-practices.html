@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/dental-accountants/">Dental Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Dental Practices</span>
+      </nav>
+      <p class="page-hero__eyebrow">Dental practices</p>
+      <h1 class="page-hero__title" id="page-title">Accountants for Dental Practice Owners</h1>
+      <p class="page-hero__lede">SIAL Accountants are specialist accountants for dental practice owners across the UK. We prepare your practice accounts, record NHS and private income correctly, handle associate payments, payroll, bookkeeping and VAT, and plan your tax, so you know how your practice is performing all year.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Introduction ---------------------------------------------------- -->
+<section class="section" aria-labelledby="intro-title">
+  <div class="wrap two-col two-col--aside">
+    <div>
+      <p class="eyebrow">Dental practice accountants</p>
+      <h2 class="h2" id="intro-title">Accountants for dentists, NHS and private</h2>
+    </div>
+    <div class="copy">
+      <p>Whether your practice is mainly NHS, fully private or mixed, the numbers behind it are specific to dentistry: NHS contract income, private fees, associate and hygienist pay, laboratory costs and NHS pension. Our specialist accountants for dentists work with these every week, so your accounts and tax returns reflect how your practice really earns.</p>
+      <p>Our office is in Wanstead, East London, and we act for dental practices across London and the rest of the UK.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Our services ---------------------------------------------------- -->
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text section-head__text--wide">
+        <p class="eyebrow">Our services</p>
+        <h2 class="h2" id="services-title">Why dental practices choose SIAL Accountants</h2>
+      </div>
+    </div>
+
+    <div class="tile-grid">
+      <article class="tile-card">
+        <span class="tile-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg>
+        </span>
+        <h3>Practice Accounts</h3>
+        <p>Year-end accounts for sole-owner practices, partnerships and dental companies, with NHS and private income, associate costs and lab fees shown clearly.</p>
+      </article>
+      <article class="tile-card">
+        <span class="tile-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        </span>
+        <h3>Superannuation and Pensions</h3>
+        <p>NHS pensionable earnings for practice owners and associates, the annual superannuation certificate and annual allowance checks.</p>
+        <p class="mt-20"><a class="arrow-link" href="/services/nhs-pension-services/">NHS pension services</a></p>
+      </article>
+      <article class="tile-card">
+        <span class="tile-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg>
+        </span>
+        <h3>Taxation</h3>
+        <p>Self Assessment, partnership and company tax returns, with tax planning before the year end so there are no surprises in January and July.</p>
+      </article>
+      <article class="tile-card">
+        <span class="tile-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        </span>
+        <h3>Bookkeeping, Payroll and VAT</h3>
+        <p>Dental bookkeeping in Xero or QuickBooks, monthly payroll for your team, and VAT: we review the nature of your services to establish the correct VAT treatment and any registration or partial exemption requirements.</p>
+        <p class="mt-20"><a class="arrow-link" href="/services/bookkeeping/">Bookkeeping services</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- What the accounts show ------------------------------------------- -->
+<section class="section section--mist" id="accounts" aria-labelledby="accounts-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text section-head__text--wide">
+        <p class="eyebrow">Dental-specific financial reporting</p>
+        <h2 class="h2" id="accounts-title">What your practice accounts should show</h2>
+      </div>
+    </div>
+
+    <div class="copy-stack">
+      <p>Your accounts and management reports separate the figures that drive a dental practice, so you can see where the profit is made and where the money goes.</p>
+    </div>
+
+    <div class="legal-tablewrap">
+      <table class="legal-table">
+        <thead>
+          <tr><th scope="col">Area</th><th scope="col">Financial information</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Income</td>
+            <td>NHS and private treatment income</td>
+          </tr>
+          <tr>
+            <td>Associates</td>
+            <td>Associate remuneration and retentions</td>
+          </tr>
+          <tr>
+            <td>Direct costs</td>
+            <td>Laboratory fees, materials and consumables</td>
+          </tr>
+          <tr>
+            <td>Staffing</td>
+            <td>Nurses, receptionists and management costs</td>
+          </tr>
+          <tr>
+            <td>Profitability</td>
+            <td>Gross profit, operating profit and profitability trends</td>
+          </tr>
+          <tr>
+            <td>Cash flow</td>
+            <td>Tax provisions, borrowing and capital expenditure</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Practice journey ------------------------------------------------ -->
+<section class="section" id="journey" aria-labelledby="journey-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text section-head__text--wide">
+        <p class="eyebrow">Your practice journey</p>
+        <h2 class="h2" id="journey-title">Support at every stage of your dental practice</h2>
+      </div>
+    </div>
+
+    <div class="journey">
+      <div class="journey__item">
+        <span class="journey__num">01</span>
+        <h3>Starting or buying</h3>
+        <p>We help you assess the financial implications of buying or establishing a dental practice, including profitability, cash flow, business structure and tax considerations. Where specialist valuations, legal due diligence or finance arrangements are required, we work alongside the appropriate professionals.</p>
+      </div>
+      <div class="journey__item">
+        <span class="journey__num">02</span>
+        <h3>Running</h3>
+        <p>Monthly bookkeeping, management accounts, payroll and associate statements, so you can see each surgery&rsquo;s results.</p>
+      </div>
+      <div class="journey__item">
+        <span class="journey__num">03</span>
+        <h3>Growing</h3>
+        <p>Advice on adding surgeries, taking on associates or hygienists, incorporation and opening a second site.</p>
+      </div>
+      <div class="journey__item">
+        <span class="journey__num">04</span>
+        <h3>Selling or retiring</h3>
+        <p>We help you understand the tax implications of selling your dental practice, including the proposed transaction structure, allocation of proceeds and potential eligibility for Business Asset Disposal Relief.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What makes us different ------------------------------------------ -->
+<section class="section section--navy" id="different" aria-labelledby="different-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Dental accountants</p>
+        <h2 class="h2" id="different-title">What makes SIAL different for dentists</h2>
+      </div>
+    </div>
+
+    <div class="glass-cards">
+      <div class="glass-card">
+        <span class="glass-card__num">01</span>
+        <h3>One named adviser</h3>
+        <p>The same specialist each year, who knows your practice and your NHS contract.</p>
+      </div>
+      <div class="glass-card">
+        <span class="glass-card__num">02</span>
+        <h3>Dental-specific reporting</h3>
+        <p>Accounts that show NHS and private income, associate costs and lab fees separately, so you can compare performance year on year.</p>
+      </div>
+      <div class="glass-card">
+        <span class="glass-card__num">03</span>
+        <h3>Fixed fees</h3>
+        <p>Agreed upfront after a free consultation.</p>
+      </div>
+    </div>
+
+    <p class="member-note">Members of the ICAEW Healthcare Group</p>
+  </div>
+</section>
+
+<!-- Guides ---------------------------------------------------------- -->
+<section class="section" id="articles" aria-labelledby="articles-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Latest news for dental practices</p>
+        <h2 class="h2" id="articles-title">Guides for dentists</h2>
+      </div>
+      <a class="arrow-link" href="/insights/">View all articles</a>
+    </div>
+
+    <div class="article-rows">
+      <a class="article-row" href="/insights/">
+        <h3>VAT for dentists</h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="article-row" href="/insights/">
+        <h3>Self Assessment tax returns for dentists</h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="article-row" href="/insights/">
+        <h3>Autumn Budget 2026: what dentists need to know</h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="article-row" href="/insights/">
+        <h3>Tax planning for dentists</h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section section--mist" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Answers from our dental practice specialist accountants</p>
+      <h2 class="h2" id="faq-title">Dental accounting questions</h2>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>Why should a dental practice use a specialist dental accountant?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Dental accounts involve NHS contract income, private fees, associate pay, lab costs and NHS pension figures. A specialist knows how these fit together and where practices most often overpay tax.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What accounting services do you offer dental practices?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Year-end accounts, tax returns, bookkeeping, payroll, VAT, NHS pension figures, tax planning, and support when you buy, grow or sell a practice.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do dentists charge VAT?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Qualifying dental treatment may be VAT-exempt where the principal purpose is to protect, maintain or restore health and the relevant exemption conditions are met. Treatments undertaken solely for cosmetic purposes and certain product sales may be taxable. We review the nature of your services to establish the correct VAT treatment and any registration or partial exemption requirements. Read more in our <a href="/insights/">VAT for dentists guide</a>.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do you provide bookkeeping for dental practices?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We keep your books up to date in Xero or QuickBooks each month, so payroll, VAT and year-end accounts are quicker and more accurate.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can you help me buy or sell a dental practice?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We help with valuation, finance, due diligence and the tax on a purchase or sale.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do you work with dental associates too?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. <a href="/sector/dental-associates/">Associates have their own page</a> covering Self Assessment, expenses and NHS pension.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to a dental accountant" %}
+    {% set form_intro = "Tell us about your practice &ndash; number of surgeries, NHS or private mix and how many associates &ndash; and we will come back with a fixed-fee quote." %}
+    {% set services = [
+      ("new-enquiry", "New enquiry"),
+      ("practice-accounts", "Practice accounts"),
+      ("superannuation-certificates", "Superannuation certificates"),
+      ("payroll", "Payroll"),
+      ("vat-and-private-income", "VAT and private income"),
+      ("buying-or-selling-a-practice", "Buying or selling a practice"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <a class="contact-card__mapimg" href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF" aria-label="Open 8 Station Parade, Wanstead in Google Maps">
+        <img src="/assets/img/contact-map.webp" width="806" height="452" alt="Map showing the SIAL Accountants office at 8 Station Parade, Wanstead" loading="lazy" decoding="async">
+      </a>
+      <p class="copy mt-20"><a href="/dental-accountants/">&larr; Back to dental accountants</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

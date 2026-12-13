@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Sectors</span>
+      </nav>
+
+      <p class="page-hero__eyebrow">Our sectors</p>
+      <h1 class="page-hero__title" id="page-title">Specialist Accounting Services for Healthcare Professionals</h1>
+      <p class="page-hero__lede">SIAL Accountants look after the accounts, tax, VAT, payroll and NHS pensions of doctors, dentists, pharmacists and opticians across the UK. Choose your sector below to see how we help.</p>
+
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      <div class="hero-panel">
+        <p class="hero-panel__label">Jump to your sector</p>
+        <div class="chip-row">
+          <a class="chip chip--on-dark" href="#medical">Medical</a>
+          <a class="chip chip--on-dark" href="#dental">Dental</a>
+          <a class="chip chip--on-dark" href="#opticians">Opticians</a>
+          <a class="chip chip--on-dark" href="#pharmacists">Pharmacists</a>
+          <a class="chip chip--on-dark" href="#sme">Small business</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Sector 01 — Medical ---------------------------------------------- -->
+<section class="section section--mist" id="medical" aria-labelledby="medical-title">
+  <div class="wrap sector-row">
+    <div>
+      <div class="sector-row__head">
+        <span class="sector-row__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="1.5"/></svg>
+        </span>
+        <span class="sector-row__label">Sector 01</span>
+      </div>
+      <h2 class="h2" id="medical-title">Medical accountants for doctors and GP practices</h2>
+      <p class="sector-row__copy">Accounts, tax returns and NHS pension support for GP partners, GP practices, salaried and locum GPs, NHS and private consultants, trainee doctors and Primary Care Networks.</p>
+      <a class="btn btn--ink" href="/medical-accountants/">Explore Medical Accountants <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="row-links row-links--two">
+      <a class="row-link" href="/sector/gp-partners/">
+        <span><b>GP Partners</b><span>Partnership tax and Self Assessment for GP partners.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/gp-practices/">
+        <span><b>GP Practices</b><span>Practice accounts and partnership tax.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/salaried-gps/">
+        <span><b>Salaried GPs</b><span>Self Assessment and Type 2 pension forms.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/accountants-for-locum-doctors/">
+        <span><b>Locum Doctors</b><span>Self Assessment and locum expenses.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/accountant-for-hospital-consultants/">
+        <span><b>NHS Consultants</b><span>NHS and private income, tax and pensions.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/private-consultants/">
+        <span><b>Private Consultants</b><span>Private practice income, tax and pensions.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/accountants-for-trainee-doctors/">
+        <span><b>Medical Registrars</b><span>Tax returns and tax code reviews.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/primary-care-networks/">
+        <span><b>Primary Care Networks</b><span>Accounts and reporting for PCNs.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/services/nhs-pension-services/">
+        <span><b>NHS Pension Services</b><span>Type 1 and Type 2 pension certificates.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/services/mccloud-remedy/">
+        <span><b>McCloud Remedy</b><span>Support with the NHS pension remedy.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Sector 02 — Dental ----------------------------------------------- -->
+<section class="section" id="dental" aria-labelledby="dental-title">
+  <div class="wrap sector-row">
+    <div>
+      <div class="sector-row__head">
+        <span class="sector-row__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5c-2.6 0-4.5 2-4.5 4.8 0 2.2 1 3.7 1.6 5.6.8 2.6.9 6.6 2.9 6.6 1.9 0 1.7-4.5 4.5-4.5s2.6 4.5 4.5 4.5c2 0 2.1-4 2.9-6.6.6-1.9 1.6-3.4 1.6-5.6 0-2.8-1.9-4.8-4.5-4.8-1.8 0-2.8 1-4.5 1s-2.7-1-4.5-1z"/></svg>
+        </span>
+        <span class="sector-row__label">Sector 02</span>
+      </div>
+      <h2 class="h2" id="dental-title">Dental accountants</h2>
+      <p class="sector-row__copy">Accounts, tax and NHS pension support for every role in dentistry: practice owners, associates, salaried and locum dentists, hygienists, therapists and dental groups.</p>
+      <a class="btn btn--ink" href="/dental-accountants/">Explore Dental Accountants <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="row-links row-links--two">
+      <a class="row-link" href="/sector/dental-practices/">
+        <span><b>Dental Practice Owners</b><span>Practice accounts, payroll and benchmarking.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/dental-associates/">
+        <span><b>Dental Associates</b><span>Tax returns and expenses for associates.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/salaried-dentists/">
+        <span><b>Salaried Dentists</b><span>PAYE reviews, tax relief and pension tax.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/locum-dentists/">
+        <span><b>Locum Dentists</b><span>Self Assessment and expenses for locums.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/dental-hygienists/">
+        <span><b>Hygienists &amp; Therapists</b><span>Employed, self-employed or both.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/dental-groups/">
+        <span><b>Dental Groups</b><span>Group accounts, payroll and site reporting.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Sector 03 — Opticians -------------------------------------------- -->
+<section class="section section--mist" id="opticians" aria-labelledby="opticians-title">
+  <div class="wrap sector-row">
+    <div>
+      <div class="sector-row__head">
+        <span class="sector-row__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="14" r="4"/><circle cx="17.5" cy="14" r="4"/><path d="M10.5 14a1.5 1.5 0 0 1 3 0"/></svg>
+        </span>
+        <span class="sector-row__label">Sector 03</span>
+      </div>
+      <h2 class="h2" id="opticians-title">Accountants for opticians</h2>
+      <p class="sector-row__copy">Accounts, payroll and VAT apportionment for independent optical practices, and tax returns for locum optometrists.</p>
+      <a class="btn btn--ink" href="/sector/accountants-for-opticians/">Explore Optician Practice <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="row-links">
+      <a class="row-link" href="/sector/accountants-for-opticians/">
+        <span><b>Optician Practice</b><span>Accounts, payroll and VAT for optical practices.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/services/vat-for-opticians/">
+        <span><b>VAT for Opticians</b><span>Taxable goods and exempt dispensing, split correctly.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/locum-optom/">
+        <span><b>Locum Optometrists</b><span>Self Assessment and expenses for locum optometrists.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Sector 04 — Pharmacists ------------------------------------------ -->
+<section class="section" id="pharmacists" aria-labelledby="pharmacists-title">
+  <div class="wrap sector-row">
+    <div>
+      <div class="sector-row__head">
+        <span class="sector-row__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="m9.5 9 4.5 6.5"/></svg>
+        </span>
+        <span class="sector-row__label">Sector 04</span>
+      </div>
+      <h2 class="h2" id="pharmacists-title">Pharmacy accountants</h2>
+      <p class="sector-row__copy">Accounts, stock valuation, VAT on NHS and retail sales and payroll for pharmacies, and tax returns for locum pharmacists.</p>
+      <a class="btn btn--ink" href="/sector/pharmacists/">Explore Pharmacy Accountants <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="row-links">
+      <a class="row-link" href="/sector/pharmacists/">
+        <span><b>Pharmacies</b><span>Accounts, VAT and payroll for pharmacies.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/locum-pharmacist/">
+        <span><b>Locum Pharmacists</b><span>Tax returns and expenses for locums.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Sector 05 — SME -------------------------------------------------- -->
+<section class="section section--mist" id="sme" aria-labelledby="sme-title">
+  <div class="wrap sector-row">
+    <div>
+      <div class="sector-row__head">
+        <span class="sector-row__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 12h18"/></svg>
+        </span>
+        <span class="sector-row__label">Sector 05</span>
+      </div>
+      <h2 class="h2" id="sme-title">Small business, property and personal tax</h2>
+      <p class="sector-row__copy">We also act for small and growing businesses, landlords and property businesses, and individuals who need a tax return.</p>
+      <a class="btn btn--ink" href="/sector/small-and-growing-business/">Explore Small &amp; Growing Business <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="row-links">
+      <a class="row-link" href="/sector/small-and-growing-business/">
+        <span><b>Small &amp; Growing Business</b><span>Accounts, payroll and bookkeeping.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/sector/property-business/">
+        <span><b>Property Business</b><span>Rental income and property tax.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/services/tax-returns/">
+        <span><b>Tax Returns</b><span>Personal tax returns, filed on time.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row-link" href="/services/bookkeeping/">
+        <span><b>Bookkeeping</b><span>Records kept clean, current and ready.</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="sector-row__copy">Not sure which service you need? <a href="/healthcare-accountants/">See all healthcare sectors</a>.</p>
+  </div>
+</section>
+
+<!-- CTA -------------------------------------------------------------- -->
+<section class="section" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="sector-cta">
+      <svg class="sector-cta__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+        <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+        <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <h2 class="h2" id="cta-title">Talk to a specialist accountant</h2>
+        <p>Tell us what you do and we will recommend the right service and a fixed fee.</p>
+      </div>
+      <div class="sector-cta__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

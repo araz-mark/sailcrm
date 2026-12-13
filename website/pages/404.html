@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <!-- Not found ------------------------------------------------------- -->
+    <section class="page-hero" aria-labelledby="notfound-title">
+      <div class="wrap page-hero__inner">
+        <div>
+          <h1 class="page-hero__title" id="notfound-title"><span class="page-hero__eyebrow">404</span>That page is not here</h1>
+          <p class="page-hero__sub">The address may have changed when we rebuilt this site, or the link may be out of date.</p>
+          <p class="page-hero__lede">Try one of the pages below, or call <a href="{{ site.phone.href }}">{{ site.phone.display }}</a> and we will point you to the right place.</p>
+          <div class="page-hero__actions">
+            <a class="btn btn--primary" href="/">Back to the homepage</a>
+            <a class="btn btn--outline" href="/contact/">Contact us</a>
+          </div>
+        </div>
+        <div class="page-hero__aside">
+          <div class="member-panel">
+            <p>Looking for a specific sector? Start with <a href="/sectors/">sectors</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="popular-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head__text">
+            <p class="eyebrow">Popular pages</p>
+            <h2 class="h2" id="popular-title">Where most people go next</h2>
+          </div>
+        </div>
+        <div class="chip-row">
+          <a class="chip" href="/sectors/">Sectors</a>
+          <a class="chip" href="/medical-accountants/">Medical accountants</a>
+          <a class="chip" href="/sector/dental-practices/">Dentists</a>
+          <a class="chip" href="/sector/accountants-for-opticians/">Opticians</a>
+          <a class="chip" href="/sector/pharmacists/">Pharmacists</a>
+          <a class="chip" href="/services/tax-returns/">Tax returns</a>
+          <a class="chip" href="/team/">Meet the team</a>
+          <a class="chip" href="/contact/">Contact</a>
+        </div>
+      </div>
+    </section>
+{% endblock %}

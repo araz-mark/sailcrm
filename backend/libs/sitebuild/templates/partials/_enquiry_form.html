@@ -1,0 +1,92 @@
+{# "Make An Enquiry" card at the foot of every audience/service page.
+   Shell is shared; the option lists stay in the page because they genuinely
+   differ per sector. Set before including:
+     services       - [(slug, label), ...] rendered as multi-select pills (name=services)
+     sectors        - [(slug, label), ...] rendered as a single <select> (name=sector)
+     practice_label - "Practice name" (default), "Pharmacy name", "Business name", ...
+     show_practice  - false on pages that do not ask for a business name
+     message_label  - "Comment or message" (default)
+     form_title     - "Make An Enquiry" (default)
+     form_intro     - optional sentence rendered under the form title
+     submit_label   - "Submit" (default)
+     form_key       - data-form-key sent to the API, defaults to "enquiry_card"
+     form_endpoint  - overrides the intake URL, defaults to site.json
+                      api.base_url + api.lead_endpoint
+   Practice name is deliberately optional: no required attribute, and the API
+   stores it as nullable.
+   Handler: website/assets/js/forms.js - the same file drives
+   _consult_form.html, so field differences never need new JavaScript.
+
+   Every form on the site posts to the same CRM intake route; data-form-key is
+   what tells the three surfaces apart in the lead list. forms.js posts JSON and
+   mints the reCAPTCHA v3 token from data-recaptcha-site-key at submit time; the
+   API scores it server-side. #}
+<form class="enquiry-card" action="{{ form_endpoint|default(site.api.base_url ~ site.api.lead_endpoint) }}" method="post"
+      data-lead-form
+      data-form-key="{{ form_key|default('enquiry_card') }}"
+      data-recaptcha-site-key="{{ site.forms.recaptcha_site_key }}"
+      data-source-page="{{ page.path }}"
+      data-lead-endpoint="{{ site.api.base_url }}{{ site.api.lead_endpoint }}"
+      aria-labelledby="enquiry-title">
+  <h2 id="enquiry-title">{{ form_title|default('Make An Enquiry') }}</h2>
+{% if form_intro %}
+  <p class="copy">{{ form_intro }}</p>
+{% endif %}
+
+  <div class="field-row">
+    <label class="field">First name *
+      <input type="text" name="first" autocomplete="given-name" required>
+    </label>
+    <label class="field">Last name *
+      <input type="text" name="last" autocomplete="family-name" required>
+    </label>
+  </div>
+  <div class="field-row">
+    <label class="field">Phone number
+      <input type="tel" name="phone" autocomplete="tel">
+    </label>
+    <label class="field">Email *
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+  </div>
+
+{% if show_practice|default(true) %}
+  <label class="field">{{ practice_label|default('Practice name') }} (optional)
+    <input type="text" name="practice" autocomplete="organization">
+  </label>
+{% endif %}
+
+{% if services %}
+  <fieldset class="field field--pills" data-required-group>
+    <legend>What best describes your enquiry? *</legend>
+    <div class="sector-pills">
+      {% for value, label in services %}
+      <label class="sector-pill">
+        <input type="checkbox" name="services" value="{{ value }}">
+        <span>{{ label }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <p class="form-note form-note--error" data-group-error hidden>Choose at least one option.</p>
+  </fieldset>
+{% endif %}
+
+{% if sectors %}
+  <label class="field">Your sector *
+    <select name="sector" required>
+      <option value="">Please choose&hellip;</option>
+      {% for value, label in sectors %}
+      <option value="{{ value }}">{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+{% endif %}
+
+  <label class="field">{{ message_label|default('Comment or message') }} *
+    <textarea name="message" rows="3" required></textarea>
+  </label>
+
+  <input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn btn--ink" type="submit">{{ submit_label|default('Submit') }}</button>
+  <p class="form-note" data-form-status role="status"></p>
+</form>

@@ -1,0 +1,22 @@
+{# Credentials strip under the hero: Medics Money review badge, Google rating
+   and AVN award. Shared by the home page and the sector pages so the same
+   accreditations appear wherever a client lands. A page can override the intro
+   line by setting `proof_intro` before it includes this partial. #}
+{% set proof_intro = proof_intro|default("Trusted by GPs, consultants and dental, optical and pharmacy owners across the UK.") %}
+<section class="proof" aria-label="Credentials">
+  <div class="wrap proof__inner">
+    <p class="proof__text">{{ proof_intro }}</p>
+    <div class="proof__items">
+      <a class="proof__item proof__item--mm" href="https://medicsmoney.co.uk/accountant/sial-accountants" target="_blank" rel="noopener">
+        <img src="/assets/img/medics-money-reviews.png" alt="Medics Money approved &#8212; 33 reviews" width="130" height="116">
+      </a>
+      <span class="proof__divider" aria-hidden="true"></span>
+      <span class="proof__item"><span class="proof__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>5.0 on Google</span>
+      <span class="proof__divider" aria-hidden="true"></span>
+      <span class="proof__item proof__item--award">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b7a85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7"/></svg>
+        <span class="proof__award">AVN Practice<br>Differentiation Award <span class="proof__year">2024</span></span>
+      </span>
+    </div>
+  </div>
+</section>

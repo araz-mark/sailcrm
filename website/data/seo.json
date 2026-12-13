@@ -1,0 +1,3995 @@
+{
+  "get-quote": {
+    "path": "/get-quote/",
+    "nav_section": "",
+    "title": "Build your fee estimate | Fixed annual fees | SIAL Accountants",
+    "description": "Build a fixed annual fee estimate in a few clicks. Published prices for accounting, tax, payroll and NHS pension support for doctors, dentists, opticians and pharmacists. Prices exclude VAT.",
+    "og_title": "Build your fee estimate | SIAL Accountants",
+    "og_description": "Choose your sector, package and extra services to see a fixed annual fee. Published prices, confirmed in writing before any work begins.",
+    "og_type": "website",
+    "robots": "noindex,follow",
+    "sitemap": false,
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sial-accountants.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Get a quote",
+            "item": "https://sial-accountants.co.uk/get-quote/"
+          }
+        ]
+      }
+    ]
+  },
+  "index": {
+    "path": "/",
+    "nav_section": "",
+    "title": "Accountants for Doctors &amp; Dentists, London | SIAL Accountants",
+    "description": "Specialist accountants for doctors, dentists, pharmacists and opticians. Accounts, tax and NHS pension support from a named adviser. Free consultation.",
+    "og_title": "Accountants for Doctors &amp; Dentists, London | SIAL Accountants",
+    "og_description": "Specialist accountants for doctors, dentists, pharmacists and opticians. Accounts, tax and NHS pension support from a named adviser.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 1.0,
+      "changefreq": "weekly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "AccountingService",
+            "@id": "https://sial-accountants.co.uk/#organization",
+            "name": "SIAL Accountants",
+            "legalName": "Sial Accountants & Tax Advisers Ltd",
+            "url": "https://sial-accountants.co.uk/",
+            "logo": "https://sial-accountants.co.uk/assets/img/logo-sial.png",
+            "telephone": "+44 20 8532 9999",
+            "email": "info@sial-accountants.co.uk",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "8 Station Parade",
+              "addressLocality": "Wanstead",
+              "addressRegion": "London",
+              "postalCode": "E11 1QF",
+              "addressCountry": "GB"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            },
+            "founder": {
+              "@type": "Person",
+              "name": "Usman Sial"
+            },
+            "award": "AVN Practice Differentiation Award 2024",
+            "knowsAbout": [
+              "Medical accounting",
+              "Dental accounting",
+              "NHS pensions",
+              "VAT for opticians",
+              "Pharmacy accounting"
+            ],
+            "sameAs": [
+              "https://www.google.com/maps?cid=5820602015165978828",
+              "https://www.linkedin.com/company/sialaccountants/",
+              "https://medicsmoney.co.uk/accountant/sial-accountants"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://sial-accountants.co.uk/#website",
+            "url": "https://sial-accountants.co.uk/",
+            "name": "SIAL Accountants",
+            "publisher": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why do doctors and dentists need a specialist accountant?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Healthcare income follows rules that most general accountants rarely encounter: NHS pension certificates, the annual allowance, partnership superannuation, locum Forms A and B, and the split between NHS and private earnings. A specialist understands these rules and plans for them before the deadlines arrive."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who do you work with?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We work with GP partners and GP practices, salaried and locum GPs, hospital consultants, trainee doctors, dentists and dental associates, pharmacists, opticians and Primary Care Networks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much does an accountant for doctors or dentists cost?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Fees depend on your role, the number of income sources you have and whether you need pension or practice support. We agree a fixed fee after a free consultation, before any work begins."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you help with the NHS pension and the McCloud remedy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We check your annual allowance position, prepare Type 1 and Type 2 certificates and review your remedy statements, so the pension figures on your tax return are correct."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I claim my GMC, BMA or indemnity fees?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Professional subscriptions on HMRC's approved list, such as GMC and BMA fees, are usually tax-deductible. Indemnity insurance depends on how you work. We check both on every return."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should a locum work as self-employed or through a limited company?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It depends on your income, your pension position and how you are engaged. Self-employed GP locums can usually continue paying NHS pension contributions on their locum work, which often settles the question. Private work can suit a limited company. We compare both before you decide."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I switch accountants partway through the year?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We contact your current accountant, collect your records and take over at whatever point in the tax year suits you."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you only work with clients in London?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Our office is in Wanstead, East London, but we act for healthcare clients across the UK by phone and video."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which software do you use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We work with Xero and QuickBooks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When is the Self Assessment deadline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The online return and any balancing payment are due by 31 January following the end of the tax year, and the second payment on account is due by 31 July."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sectors": {
+    "path": "/sectors/",
+    "nav_section": "sectors",
+    "title": "Accounting Services for Doctors &amp; Dentists | SIAL",
+    "description": "Specialist accounting, tax, VAT, payroll and NHS pension services for doctors, GP practices, dentists, opticians, pharmacies and small businesses.",
+    "og_title": "Accounting Services for Doctors &amp; Dentists | SIAL",
+    "og_description": "Specialist accounting, tax, VAT, payroll and NHS pension services for doctors, GP practices, dentists, opticians, pharmacies and small businesses.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.9,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://sial-accountants.co.uk/sectors/#webpage",
+            "name": "Accounting Services for Doctors, Dentists & Healthcare | SIAL",
+            "description": "Specialist accounting, tax, VAT, payroll and NHS pension services for doctors, GP practices, dentists, pharmacies and opticians, plus small and property businesses.",
+            "url": "https://sial-accountants.co.uk/sectors/",
+            "isPartOf": {
+              "@id": "https://sial-accountants.co.uk/#website"
+            },
+            "about": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Sectors",
+                "item": "https://sial-accountants.co.uk/sectors/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "path": "/contact/",
+    "nav_section": "contact",
+    "title": "Contact SIAL Accountants | Wanstead, London E11 | 0208 532 9999",
+    "description": "Contact SIAL Accountants, specialist accountants for doctors, dentists and healthcare businesses. 8 Station Parade, High Street, Wanstead, London E11 1QF.",
+    "og_title": "Contact SIAL Accountants | Wanstead, London E11 | 0208 532 9999",
+    "og_description": "Contact SIAL Accountants, specialist accountants for doctors, dentists and healthcare businesses. 8 Station Parade, High Street, Wanstead, London E11 1QF.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.9,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ContactPage",
+            "@id": "https://sial-accountants.co.uk/contact/#webpage",
+            "name": "Contact SIAL Accountants | Wanstead, London E11 | 0208 532 9999",
+            "description": "Contact SIAL Accountants, specialist accountants for doctors, dentists and healthcare businesses. 8 Station Parade, High Street, Wanstead, London E11 1QF.",
+            "url": "https://sial-accountants.co.uk/contact/",
+            "isPartOf": {
+              "@id": "https://sial-accountants.co.uk/#website"
+            },
+            "about": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Contact",
+                "item": "https://sial-accountants.co.uk/contact/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What makes SIAL Accountants different from other local accountants?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We specialise in healthcare. Most of our clients are doctors, dentists, pharmacists and opticians, so we know the NHS pension, VAT and contract rules that apply to them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you offer accounting services for healthcare professionals?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We act for GPs and GP practices, consultants, locum doctors, dentists, pharmacies and optical practices."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I work with SIAL Accountants if I'm not in London?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We act for clients across the UK by phone, video and secure online document sharing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I book a consultation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use the \"Discuss your query online\" button to choose a time, call 0208 532 9999 or send the form on this page."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What areas do you serve as local accountants?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Our office is in Wanstead, so we see many clients from East London and Essex, including Woodford, Leytonstone, Walthamstow, Ilford and Chigwell."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to visit your office to work with you?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. We work with healthcare professionals and businesses across the UK, and consultations, document sharing and ongoing communication can all be handled remotely by telephone, video meeting or secure online exchange. In-person meetings can also be arranged at our Wanstead office where that is easier for you."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "about": {
+    "path": "/about/",
+    "nav_section": "about",
+    "title": "About SIAL Accountants | Healthcare Accountants in Wanstead, London",
+    "description": "SIAL Accountants is a specialist accountancy firm in Wanstead, London, for doctors, dentists, pharmacists and opticians. AVN award winners. Meet the firm.",
+    "og_title": "About SIAL Accountants | Healthcare Accountants in Wanstead, London",
+    "og_description": "SIAL Accountants is a specialist accountancy firm in Wanstead, London, for doctors, dentists, pharmacists and opticians. AVN award winners. Meet the firm.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "AboutPage",
+            "@id": "https://sial-accountants.co.uk/about/#webpage",
+            "name": "About SIAL Accountants | Healthcare Accountants in Wanstead, London",
+            "description": "SIAL Accountants is a specialist accountancy firm in Wanstead, London, for doctors, dentists, pharmacists and opticians. AVN award winners. Meet the firm.",
+            "url": "https://sial-accountants.co.uk/about/",
+            "isPartOf": {
+              "@id": "https://sial-accountants.co.uk/#website"
+            },
+            "about": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "About Us",
+                "item": "https://sial-accountants.co.uk/about/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Where is SIAL Accountants based?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Our office is at 8 Station Parade, High Street, Wanstead, London E11 1QF, and we act for clients across the UK."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who does SIAL Accountants work with?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Mainly healthcare professionals and practices: GPs, consultants, locum doctors, dentists, pharmacists and opticians. We also act for small businesses and landlords."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is SIAL Accountants a professionally qualified accountancy firm?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. SIAL Accountants is a firm of Chartered Certified Accountants with ACCA-qualified professionals. Our team combines professional accounting and tax qualifications with specialist experience in the healthcare sector."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are your fees set?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We agree a fixed fee after a free consultation, before any work starts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I become a client?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Discuss your query online or contact us. We will agree the scope and fee, then handle the handover from your current accountant."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "medical-accountants": {
+    "path": "/medical-accountants/",
+    "nav_section": "sectors",
+    "title": "Specialist Medical Accountants for Doctors &amp; GPs UK",
+    "description": "Specialist medical accountants supporting GPs, consultants, locum doctors, GP practices and PCNs with accounting, tax planning and NHS pensions across the UK.",
+    "og_title": "Specialist Medical Accountants for Doctors &amp; GPs UK",
+    "og_description": "Specialist medical accountants supporting GPs, consultants, locum doctors, GP practices and PCNs with accounting, tax planning and NHS pensions across the UK.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/medical-accountants/#service",
+            "name": "Specialist Medical Accountants for Doctors and GP Practices",
+            "serviceType": "Medical accounting",
+            "description": "Specialist medical accountants supporting GPs, consultants, locum doctors, GP practices and PCNs with accounting, tax planning and NHS pensions across the UK.",
+            "url": "https://sial-accountants.co.uk/medical-accountants/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Sectors",
+                "item": "https://sial-accountants.co.uk/sectors/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What does a medical accountant do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A medical accountant prepares accounts and tax returns for doctors and medical practices, and handles the NHS-specific work around them: pension certificates, annual allowance checks, partnership accounts and locum pension forms."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do doctors need a specialist accountant?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not always, but most doctors benefit. NHS pay, pension rules and mixed income from salaried, locum and private work are where general accountants most often make mistakes, and those mistakes can mean overpaid tax or an unexpected pension charge."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who do you work with?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GP partners and practices, salaried and locum GPs, NHS and private consultants, medical registrars and trainee doctors, and Primary Care Networks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you help with NHS pensions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We prepare Type 1 and Type 2 certificates, check your annual allowance position, help with Scheme Pays elections and review McCloud remedy statements."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What expenses can doctors claim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We review your professional subscriptions, medical indemnity costs, travel, training and other expenses to establish which qualify for tax relief. The rules differ depending on whether you are employed, self-employed or operating through a limited company."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I set up a limited company?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It can suit doctors with significant private income, but it affects NHS pension access for some work and brings extra costs. We compare the options using your real figures before you decide."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I have to be based in London?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Our office is in Wanstead, East London, and we act for doctors across the UK by phone and video."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I get started?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Discuss your query online or ask for a quote. We agree a fixed fee, contact your current accountant for your records and take it from there."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "accountants-for-opticians": {
+    "path": "/sector/accountants-for-opticians/",
+    "nav_section": "sectors",
+    "title": "Accountants for Opticians &amp; Optometrists | SIAL Accountants",
+    "description": "Specialist accountants for opticians and optical practices: accounts, VAT on dispensing, NHS sight test income, payroll, bookkeeping and tax planning.",
+    "og_title": "Accountants for Opticians &amp; Optometrists | SIAL Accountants",
+    "og_description": "Accounts, VAT on dispensing, NHS sight test income, payroll, bookkeeping and tax planning for opticians and optical practices.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/accountants-for-opticians/#service",
+            "name": "Accountants for Opticians",
+            "serviceType": "Accounting and tax for optical practices",
+            "description": "Specialist accountants for opticians and optical practices: accounts, VAT on dispensing, NHS sight test income, payroll, bookkeeping and tax planning.",
+            "url": "https://sial-accountants.co.uk/sector/accountants-for-opticians/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Healthcare Accountants",
+                "item": "https://sial-accountants.co.uk/healthcare-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Opticians",
+                "item": "https://sial-accountants.co.uk/sector/accountants-for-opticians/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What accounting services do you offer optical practices in the UK?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Year-end accounts, tax returns, bookkeeping, payroll, VAT returns and apportionment, management accounts and tax planning for independent optical practices."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why do opticians need a specialist accountant?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Optical practices mix VAT-exempt clinical services with standard-rated goods, and NHS sight test income with private fees. A specialist makes sure VAT and income are treated correctly, which general accountants often get wrong."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is there VAT on eye tests?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Eye examinations by a registered optometrist are exempt from VAT. Frames and lenses are standard-rated goods, and the dispensing service is exempt, so a sale of glasses usually needs an apportionment. Read more in our VAT for opticians guide."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you work with optometrists as well as practice owners?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We act for practice owners and for locum optometrists."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I improve my practice's profitability?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We help you monitor turnover, gross profit margins, staffing costs, stock levels and operating profitability each month, review your pricing and make sure VAT is apportioned correctly. Where practice management information is available, we can include indicators such as average dispensing values in that analysis."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dental-practices": {
+    "path": "/sector/dental-practices/",
+    "nav_section": "sectors",
+    "title": "Dental Practice Accountants | Accounts, Tax &amp; VAT for Practices | SIAL",
+    "description": "Specialist accountants for dental practice owners: practice accounts, NHS and private income, associate pay, bookkeeping, payroll and VAT. Free consultation.",
+    "og_title": "Dental Practice Accountants | SIAL Accountants",
+    "og_description": "Practice accounts, NHS and private income, associate pay, payroll and VAT for dental practice owners across the UK.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/dental-practices/#service",
+            "name": "Dental Practice Accountants",
+            "serviceType": "Accounting and tax for dental practices",
+            "description": "Specialist accountants for dental practice owners: practice accounts, NHS and private income, associate pay, bookkeeping, payroll and VAT. Free consultation.",
+            "url": "https://sial-accountants.co.uk/sector/dental-practices/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Dental Accountants",
+                "item": "https://sial-accountants.co.uk/dental-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Dental Practices",
+                "item": "https://sial-accountants.co.uk/sector/dental-practices/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why should a dental practice use a specialist dental accountant?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Dental accounts involve NHS contract income, private fees, associate pay, lab costs and NHS pension figures. A specialist knows how these fit together and where practices most often overpay tax."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What accounting services do you offer dental practices?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Year-end accounts, tax returns, bookkeeping, payroll, VAT, NHS pension figures, tax planning, and support when you buy, grow or sell a practice."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do dentists charge VAT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Qualifying dental treatment may be VAT-exempt where the principal purpose is to protect, maintain or restore health and the relevant exemption conditions are met. Treatments undertaken solely for cosmetic purposes and certain product sales may be taxable. We review the nature of your services to establish the correct VAT treatment and any registration or partial exemption requirements. Read more in our VAT for dentists guide."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you provide bookkeeping for dental practices?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We keep your books up to date in Xero or QuickBooks each month, so payroll, VAT and year-end accounts are quicker and more accurate."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you help me buy or sell a dental practice?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We help with valuation, finance, due diligence and the tax on a purchase or sale."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you work with dental associates too?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Associates have their own page covering Self Assessment, expenses and NHS pension."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pharmacists": {
+    "path": "/sector/pharmacists/",
+    "nav_section": "sectors",
+    "title": "Pharmacy Accountants for Independent Pharmacies | SIAL",
+    "description": "Specialist pharmacy accountants: accounts, stock valuation, VAT on NHS and retail sales, payroll, bookkeeping and branch reporting for pharmacies and pharmacists.",
+    "og_title": "Pharmacy Accountants for Independent Pharmacies | SIAL",
+    "og_description": "Specialist pharmacy accountants: accounts, stock valuation, VAT on NHS and retail sales, payroll, bookkeeping and branch reporting for pharmacies and pharmacists.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/pharmacists/#service",
+            "name": "Pharmacy Accountants",
+            "serviceType": "Accounting, VAT and payroll for pharmacies",
+            "description": "Specialist pharmacy accountants: accounts, stock valuation, VAT on NHS and retail sales, payroll, bookkeeping and branch reporting for pharmacies and pharmacists.",
+            "url": "https://sial-accountants.co.uk/sector/pharmacists/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Healthcare Accountants",
+                "item": "https://sial-accountants.co.uk/healthcare-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Pharmacy Accountants",
+                "item": "https://sial-accountants.co.uk/sector/pharmacists/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does a pharmacy have to register for VAT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A pharmacy's taxable turnover includes standard-rated and zero-rated supplies, including qualifying zero-rated dispensing income. VAT registration is generally required where taxable turnover exceeds the applicable registration threshold, subject to any available exceptions. Although some healthcare services may be VAT-exempt, qualifying zero-rated supplies remain taxable supplies for VAT purposes. We review your income streams and expenditure to establish the appropriate VAT treatment and recovery position."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does stock valuation change the profit so much?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Closing stock affects cost of sales and reported gross profit. An overstatement or understatement of closing stock can therefore distort reported profit and the resulting tax liability. Stock should be valued in accordance with the applicable accounting requirements, taking account of cost, expected recoverable value, obsolete products and expired medicines. The amount of the tax impact depends on the applicable tax rate and other adjustments. It is not normally equal to the stock valuation adjustment. An accurate physical stock count is important, but does not by itself establish the correct financial value. We work with your stock records and valuation information to ensure inventory is appropriately reflected in your accounts. Where independent stocktaking or specialist stock valuation services are required, these should be arranged with a suitable provider."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does a pharmacy accountant do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Prepares accounts and tax returns, values stock, handles VAT across NHS and retail income, runs payroll and bookkeeping, and advises on buying, growing or selling a pharmacy."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you handle more than one branch?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We report each branch separately and prepare group or consolidated accounts where needed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you help locum pharmacists?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Locum pharmacists have their own service page."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are your fees set?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "By the number of branches, the volume of transactions and the services you need. We agree a fixed fee after a free consultation."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "small-and-growing-business": {
+    "path": "/sector/small-and-growing-business/",
+    "nav_section": "sectors",
+    "title": "Small Business Accountants in London | Growing Businesses | SIAL",
+    "description": "Accountants for small and growing businesses: limited company accounts, tax, VAT, payroll, cloud bookkeeping and cash flow advice, from our Wanstead office.",
+    "og_title": "Small Business Accountants in London | Growing Businesses | SIAL",
+    "og_description": "Accountants for small and growing businesses: limited company accounts, tax, VAT, payroll, cloud bookkeeping and cash flow advice, from our Wanstead office.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/small-and-growing-business/#service",
+            "name": "Accountants for Small and Growing Businesses",
+            "serviceType": "Accounting, tax and payroll for small businesses",
+            "description": "Accountants for small and growing businesses: limited company accounts, tax, VAT, payroll, cloud bookkeeping and cash flow advice, from our Wanstead office.",
+            "url": "https://sial-accountants.co.uk/sector/small-and-growing-business/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Sectors",
+                "item": "https://sial-accountants.co.uk/sectors/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Small & Growing Business",
+                "item": "https://sial-accountants.co.uk/sector/small-and-growing-business/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What accounting services does a small business need?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "At a minimum, annual accounts and tax returns. Most growing businesses also need bookkeeping, VAT returns once registered, and payroll when they take on staff."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can an accountant help with business growth strategy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "By turning your figures into forecasts, showing which products or clients are most profitable, and planning cash and tax before you invest or hire."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What financial documents should small businesses maintain?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sales and purchase invoices, bank statements, receipts, payroll records and VAT records, kept for at least six years. Record-keeping requirements depend on your business structure and tax obligations. Limited companies, sole traders, VAT-registered businesses and employers may be subject to different statutory record retention periods. We help you understand which requirements apply to your business."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How often should small businesses review their financials?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Monthly is ideal; quarterly at the least. Regular reviews show problems early and make year-end quicker."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the benefits of cloud accounting for small businesses?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Up-to-date figures at any time, bank feeds that save data entry, and easy sharing with your accountant."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can an accountant assist with cash flow management?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "By forecasting cash in and out, planning tax payments, and advising on invoicing, credit terms and funding."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What accounting software do SIAL Accountants work with?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We work with leading accounting software, including Xero, QuickBooks and Sage, and can help you select an appropriate solution for your business."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "property-business": {
+    "path": "/sector/property-business/",
+    "nav_section": "sectors",
+    "title": "Property Accountants for Landlords &amp; Developers | London | SIAL",
+    "description": "Property accountants for landlords, developers and property companies: rental income tax returns, mortgage interest relief, CGT on sales, VAT and limited company advice.",
+    "og_title": "Property Accountants for Landlords &amp; Developers | London | SIAL",
+    "og_description": "Property accountants for landlords, developers and property companies: rental income tax returns, mortgage interest relief, CGT on sales, VAT and limited company advice.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/property-business/#service",
+            "name": "Property Accountants",
+            "serviceType": "Accounting and tax for landlords and property businesses",
+            "description": "Property accountants for landlords, developers and property companies: rental income tax returns, mortgage interest relief, CGT on sales, VAT and limited company advice.",
+            "url": "https://sial-accountants.co.uk/sector/property-business/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Sectors",
+                "item": "https://sial-accountants.co.uk/sectors/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Property Business",
+                "item": "https://sial-accountants.co.uk/sector/property-business/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What accounting services does a property business need?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Annual accounts and tax returns, plus bookkeeping for rent and costs. Developers and larger landlords often also need VAT, CIS and company accounts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need an accountant for my property business in the UK?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is not compulsory, but property tax rules are complex. An accountant makes sure you claim every allowable cost and report sales correctly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can SIAL Accountants help with VAT on property transactions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Commercial property transactions may involve VAT exemption, an option to tax, taxable supplies or other specialist VAT arrangements. We review the specific transaction and ownership arrangements to establish the appropriate treatment."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What should I know about tax for landlords in the UK?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Rental profit is taxed as income. Individual residential landlords are generally subject to restrictions on tax relief for residential property finance costs. Rather than deducting qualifying finance costs in full from rental income, relief is generally provided through a basic-rate tax reduction, subject to statutory limits and conditions. Different rules may apply to property businesses operating through limited companies. UK-resident individuals generally need to report disposals of UK residential property and pay any Capital Gains Tax due within 60 days of completion, where the applicable reporting requirements are met. Non-UK residents may have wider reporting obligations, including disposals where no tax is payable."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I minimise tax on my property portfolio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "By claiming all allowable costs, using joint ownership where it suits, timing disposals and reviewing whether a limited company is right for future purchases."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the most common property tax deductions available?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Letting agent and management fees, repairs and maintenance, insurance, ground rent and service charges, accountancy fees and the cost of replacing furnishings in furnished lets."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tax-returns": {
+    "path": "/services/tax-returns/",
+    "nav_section": "sectors",
+    "title": "Self Assessment Tax Return Accountants | London &amp; UK | SIAL",
+    "description": "Self Assessment tax returns prepared and filed by specialist accountants. Doctors, consultants, landlords and the self-employed. Fixed fees, filed on time.",
+    "og_title": "Self Assessment Tax Return Accountants | London &amp; UK | SIAL",
+    "og_description": "Self Assessment tax returns prepared and filed by specialist accountants. Doctors, consultants, landlords and the self-employed. Fixed fees, filed on time.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/services/tax-returns/#service",
+            "name": "Self Assessment Tax Returns",
+            "serviceType": "Personal tax return preparation and filing",
+            "description": "Self Assessment tax returns prepared and filed by specialist accountants. Doctors, consultants, landlords and the self-employed. Fixed fees, filed on time.",
+            "url": "https://sial-accountants.co.uk/services/tax-returns/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Sectors",
+                "item": "https://sial-accountants.co.uk/sectors/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Tax Returns",
+                "item": "https://sial-accountants.co.uk/services/tax-returns/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "When is the Self Assessment deadline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Online tax returns are due by 31 January after the end of the tax year (5 April), and paper returns by 31 October. Any tax owed is also due by 31 January."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who needs to file a Self Assessment tax return?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You may need to complete a Self Assessment tax return if you receive self-employment income, partnership profits, rental income, certain untaxed income, taxable capital gains or have other specific tax reporting obligations. High employment income alone does not automatically mean you need a tax return. We can review your circumstances to establish whether registration or continued reporting is required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens if I file late?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Missing a Self Assessment filing deadline can result in penalties, even where no tax is payable. Additional penalties and interest may arise for continued late filing or late payment, depending on the applicable rules."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you help if I have missed past tax returns?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We bring your returns up to date and deal with HMRC on your behalf."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you only work with doctors?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. We specialise in healthcare, but we also prepare tax returns for the self-employed, landlords and company directors."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "gp-partners": {
+    "path": "/sector/gp-partners/",
+    "nav_section": "sectors",
+    "title": "Accountants for GP Partners | Tax &amp; NHS Pension | SIAL",
+    "description": "Tax and NHS pension support for GP partners: tax returns on partnership profits, Type 1 certificates, annual allowance checks and partnership changes.",
+    "og_title": "Accountants for GP Partners | Tax &amp; NHS Pension | SIAL",
+    "og_description": "Tax and NHS pension support for GP partners: tax returns on partnership profits, Type 1 certificates, annual allowance checks and partnership changes.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/gp-partners/#service",
+            "name": "Accountants for GP Partners",
+            "serviceType": "Tax and NHS pension advice for GP partners",
+            "description": "Tax and NHS pension support for GP partners: tax returns on partnership profits, Type 1 certificates, annual allowance checks and partnership changes.",
+            "url": "https://sial-accountants.co.uk/sector/gp-partners/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "GP Partners",
+                "item": "https://sial-accountants.co.uk/sector/gp-partners/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do GP partners pay tax on drawings or on profits?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "On profits. Your tax is based on your share of the practice's profit for the year, whatever you have drawn."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What expenses can a GP partner claim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Costs you pay personally for your work as a partner, such as professional subscriptions, indemnity you pay yourself, and the business share of motor costs. We agree with the practice which costs are paid centrally and which personally."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is my first tax bill as a new partner so high?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Because the balancing payment for your first year and your first payment on account for the next year are due on the same day."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I still need a Type 1 certificate if I retire mid-year?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Your certificate covers the period you were a partner, and retiring partners usually need final figures from the practice accounts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much should I set aside for tax as a GP partner?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your tax liabilities depend on your taxable profit share, other income, pension contributions and personal circumstances. We can prepare estimated tax calculations to help you plan ahead and avoid unexpected liabilities."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens financially when I join or leave a GP partnership?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Joining or leaving a partnership can affect your capital account, current account, drawings, tax liabilities, NHS pension contributions and entitlement to practice assets. We help you understand and reconcile the accounting and tax implications of these changes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you help with NHS annual allowance charges?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We can review your pension savings statements, calculate your available annual allowance and carry-forward position, and establish whether an annual allowance tax charge may arise."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "gp-practices": {
+    "path": "/sector/gp-practices/",
+    "nav_section": "sectors",
+    "title": "GP Accountants for Practices &amp; Surgeries | SIAL Accountants",
+    "description": "Specialist GP accountants for practices and surgeries: practice accounts, partnership tax returns, superannuation, payroll and bookkeeping. Free consultation.",
+    "og_title": "GP Accountants for Practices &amp; Surgeries | SIAL Accountants",
+    "og_description": "Specialist GP accountants for practices and surgeries: practice accounts, partnership tax returns, superannuation, payroll and bookkeeping. Free consultation.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/gp-practices/#service",
+            "name": "GP Practice Accountants",
+            "serviceType": "Accounting for GP practices",
+            "description": "Specialist GP accountants for practices and surgeries: practice accounts, partnership tax returns, superannuation, payroll and bookkeeping. Free consultation.",
+            "url": "https://sial-accountants.co.uk/sector/gp-practices/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "GP Practices",
+                "item": "https://sial-accountants.co.uk/sector/gp-practices/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What do GP accountants do for a practice?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "They prepare the practice's year-end and partnership accounts, the partnership tax return, superannuation figures for each partner, and often the payroll and bookkeeping. A specialist also advises on contract income, partner changes and tax planning."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does a GP practice need a specialist accountant?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Practice accounts feed directly into each partner's tax return and NHS pension certificate. Errors in how NHS income, PCN payments or superannuation are treated can affect every partner, so knowing the NHS rules matters."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is PCN income shown in practice accounts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It depends on how your PCN is set up and whether your practice holds the funds for the network. We agree the treatment with you and record it consistently each year."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you provide bookkeeping and payroll for GP practices?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We keep the books up to date in Xero or QuickBooks and run monthly payroll, including pension auto-enrolment and RTI submissions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you take over our practice accounts mid-year?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We contact your current accountant, collect the records and take over at any point in the year."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you work with GP surgeries outside London?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We are based in Wanstead, East London, and act for practices across the UK."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "salaried-gps": {
+    "path": "/sector/salaried-gps/",
+    "nav_section": "sectors",
+    "title": "Accountants for Salaried GPs | Tax Returns &amp; Type 2 Forms | SIAL Accountants",
+    "description": "Tax returns, Type 2 pension forms and expense claims for salaried GPs. Specialist medical accountants who check your payslips, pension and tax code.",
+    "og_title": "Accountants for Salaried GPs | Tax Returns &amp; Type 2 Forms | SIAL Accountants",
+    "og_description": "Tax returns, Type 2 pension forms and expense claims for salaried GPs. Specialist medical accountants who check your payslips, pension and tax code.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/salaried-gps/#service",
+            "name": "Accountants for Salaried GPs",
+            "serviceType": "Tax returns and NHS pension forms for salaried GPs",
+            "description": "Tax returns, Type 2 pension forms and expense claims for salaried GPs. Specialist medical accountants who check your payslips, pension and tax code.",
+            "url": "https://sial-accountants.co.uk/sector/salaried-gps/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Salaried GPs",
+                "item": "https://sial-accountants.co.uk/sector/salaried-gps/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do I need to submit a tax return if I'm a salaried GP?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not necessarily. If your income is fully taxed through PAYE and you have no other Self Assessment reporting requirements, you may not need to submit a personal tax return. However, additional self-employment income, rental income, certain pension tax charges and other circumstances may create a reporting requirement. We can review your position and establish whether a tax return is required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the NHS pension scheme affect my taxes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your contributions get tax relief through payroll. If your pension grows by more than your annual allowance in a year, a tax charge can arise, which is reported on your tax return."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What expenses can a salaried GP claim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Professional subscriptions on HMRC's approved list (such as GMC, BMA and RCGP fees), indemnity you pay yourself and some work travel between sites. Ordinary commuting can't be claimed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is a Type 2 form?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "An annual NHS pension form for salaried and other non-partner GPs, showing pensionable pay from each practice so contributions can be checked."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "I work at two practices. Is my tax code right?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Often not. With more than one employer, your personal allowance can be split wrongly. We check and ask HMRC to correct it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you also handle my locum sessions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We include locum income, expenses and Forms A and B in the same service. Accountants for locum doctors."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "accountants-for-locum-doctors": {
+    "path": "/sector/accountants-for-locum-doctors/",
+    "nav_section": "sectors",
+    "title": "Accountants for Locum Doctors &amp; Locum GPs | SIAL Accountants",
+    "description": "Specialist accountants for locum doctors and locum GPs: tax returns, expenses, NHS pension Forms A and B, IR35 and limited company advice. Free consultation.",
+    "og_title": "Accountants for Locum Doctors &amp; Locum GPs | SIAL Accountants",
+    "og_description": "Specialist accountants for locum doctors and locum GPs: tax returns, expenses, NHS pension Forms A and B, IR35 and limited company advice. Free consultation.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/accountants-for-locum-doctors/#service",
+            "name": "Accountants for Locum Doctors",
+            "serviceType": "Tax and accounting for locum doctors",
+            "description": "Specialist accountants for locum doctors and locum GPs: tax returns, expenses, NHS pension Forms A and B, IR35 and limited company advice. Free consultation.",
+            "url": "https://sial-accountants.co.uk/sector/accountants-for-locum-doctors/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Locum Doctors",
+                "item": "https://sial-accountants.co.uk/sector/accountants-for-locum-doctors/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What expenses can I claim as a locum doctor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Professional subscriptions such as GMC and BMA fees, medical indemnity, royal college fees, work-related courses, equipment, a share of phone costs, plus travel costs where the journey qualifies for tax relief. Ordinary commuting to a regular workplace can't be claimed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I claim travel expenses for locum work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Whether you can claim tax relief on travel depends on your employment status, working arrangements and the nature of the journey. Ordinary commuting is generally not allowable for employees, while self-employed locums must consider whether travel has been undertaken wholly and exclusively for their business. We review your working arrangements to establish which journeys and motoring expenses qualify for tax relief."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are locum doctors taxed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Self-employed locums pay Income Tax and National Insurance on their profits through Self Assessment, usually with payments on account in January and July. Locums paid through PAYE or an umbrella company have tax deducted at source."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is a locum doctor self-employed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Most locum GPs who invoice practices directly are self-employed. Hospital locums engaged through agencies or trust staff banks are often taxed through PAYE. Your status depends on how each engagement works."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should a locum GP set up a limited company?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not usually for NHS work, because it can mean losing NHS pension contributions on that work. It can suit higher private earnings. We compare both using your real figures."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do locum doctors need to pay into the NHS pension?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It isn't compulsory, but self-employed locum GPs can pay in through Forms A and B, and for many it is valuable. We help you decide and handle the forms."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do locum doctors need to register for VAT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It depends on the nature of the services provided and the contractual arrangements. Qualifying medical care supplied by an appropriately registered healthcare professional may be VAT-exempt, whereas supplies of staff and certain non-clinical services may be taxable. We review your arrangements and taxable turnover to establish whether VAT registration is required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you work with hospital locums as well as locum GPs?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We act for locum GPs, hospital locums and salaried doctors who do extra locum sessions."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "accountant-for-hospital-consultants": {
+    "path": "/sector/accountant-for-hospital-consultants/",
+    "nav_section": "sectors",
+    "title": "Accountants for NHS Hospital Consultants | SIAL Accountants",
+    "description": "Tax returns, annual allowance checks and Scheme Pays for NHS hospital consultants. Specialist medical accountants for consultants' tax and NHS pension planning.",
+    "og_title": "Accountants for NHS Hospital Consultants | SIAL Accountants",
+    "og_description": "Tax returns, annual allowance checks and Scheme Pays for NHS hospital consultants. Specialist medical accountants for consultants' tax and NHS pension planning.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/accountant-for-hospital-consultants/#service",
+            "name": "Accountants for NHS Hospital Consultants",
+            "serviceType": "Tax and NHS pension advice for hospital consultants",
+            "description": "Tax returns, annual allowance checks and Scheme Pays for NHS hospital consultants. Specialist medical accountants for consultants' tax and NHS pension planning.",
+            "url": "https://sial-accountants.co.uk/sector/accountant-for-hospital-consultants/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "NHS Consultants",
+                "item": "https://sial-accountants.co.uk/sector/accountant-for-hospital-consultants/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What expenses can hospital consultants claim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Professional subscriptions on HMRC's approved list (GMC, BMA, royal college fees), indemnity you pay yourself, and some work-related travel and courses. Ordinary commuting to your hospital can't be claimed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do hospital consultants need to complete a tax return?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Often, yes: if you have private or other untaxed income, an annual allowance charge, or high income that affects allowances. If all your income is NHS salary taxed through PAYE and none of these apply, you may not need one."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you assist with HMRC investigations?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We review the enquiry, gather the records HMRC needs and deal with HMRC on your behalf."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will I have to pay an annual allowance charge?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It depends on how much the value of your pension benefits increases in the year under the statutory valuation rules, and on your total income. We calculate it from your NHS pension statement and tell you before your tax return is due."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is Scheme Pays?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You may be eligible to have the NHS Pension Scheme pay some or all of your annual allowance charge, in exchange for an adjustment to your future pension benefits. Eligibility, limits and election deadlines must be considered, so we check them early."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I retire and return?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It affects your pension, lump sum and tax, and the answer depends on your circumstances. We explain the tax implications; personalised recommendations about which pension benefits to take should come from an appropriately authorised financial adviser."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "private-consultants": {
+    "path": "/sector/private-consultants/",
+    "nav_section": "sectors",
+    "title": "Accountants for Consultants in Private Practice | SIAL",
+    "description": "Accounts, tax and limited company advice for consultants in private practice, including medico-legal VAT, bookkeeping and profit planning alongside your NHS role.",
+    "og_title": "Accountants for Consultants in Private Practice | SIAL",
+    "og_description": "Accounts, tax and limited company advice for consultants in private practice, including medico-legal VAT, bookkeeping and profit planning alongside your NHS role.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/private-consultants/#service",
+            "name": "Accountants for Consultants in Private Practice",
+            "serviceType": "Accounting and tax for private medical practice",
+            "description": "Accounts, tax and limited company advice for consultants in private practice, including medico-legal VAT, bookkeeping and profit planning alongside your NHS role.",
+            "url": "https://sial-accountants.co.uk/sector/private-consultants/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Private Consultants",
+                "item": "https://sial-accountants.co.uk/sector/private-consultants/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do I need to complete a tax return if I have private practice income?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Private practice income may create a requirement to register for Self Assessment, depending on the nature and level of the income and your other circumstances. Where you operate through a limited company, the company has its own accounting and Corporation Tax obligations, and income you receive personally may also need to be reported."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I reduce my tax liability?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "By claiming every allowable cost, choosing the right structure, using pension contributions where they make sense, and timing income and spending carefully. We plan this before the year ends, not after."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is private medical work VAT-exempt?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Medical care by a registered professional usually is. Medico-legal reports and expert-witness work generally are not, which can mean registering for VAT."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When should a consultant form a limited company?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually only when private profits are high and you don't need all the income personally. We compare both options with your figures first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you work alongside my practice manager or secretary?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We can take records from your practice software, secretary or bookkeeper, and set up a simple monthly routine."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "accountants-for-trainee-doctors": {
+    "path": "/sector/accountants-for-trainee-doctors/",
+    "nav_section": "sectors",
+    "title": "Accountants for Resident &amp; Trainee Doctors | SIAL Accountants",
+    "description": "Tax code checks, eligible fee claims, student loan and NHS pension help for resident doctors, trainee doctors and medical registrars.",
+    "og_title": "Accountants for Resident &amp; Trainee Doctors | SIAL Accountants",
+    "og_description": "Tax code checks, eligible fee claims, student loan and NHS pension help for resident doctors, trainee doctors and medical registrars.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/accountants-for-trainee-doctors/#service",
+            "name": "Accountants for Resident Doctors, Trainee Doctors and Medical Registrars",
+            "serviceType": "Tax and NHS pension support for resident and trainee doctors",
+            "description": "Tax code checks, eligible fee claims, student loan and NHS pension help for resident doctors, trainee doctors and medical registrars.",
+            "url": "https://sial-accountants.co.uk/sector/accountants-for-trainee-doctors/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Trainee Doctors & Registrars",
+                "item": "https://sial-accountants.co.uk/sector/accountants-for-trainee-doctors/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can you help with student loan repayments?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We help you understand how student loan repayments are calculated through PAYE and Self Assessment, including how additional income may affect your repayment obligations. Where payroll deductions appear incorrect, we can help you identify the appropriate next steps."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do resident doctors and registrars claim tax rebates?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Eligible professional fees and other allowable costs can be claimed from HMRC online if you don't file a tax return, or through your return if you do. Claims can cover up to the last four tax years. We prepare and submit them for you."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I prepare financially for becoming a consultant?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Plan for higher-rate tax, check how your pension will grow, and decide early how you will handle private work. We start this planning in your final training years."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can resident and trainee doctors claim exam fees?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sometimes. Tax relief may be available on eligible royal college exam and training fees, as well as GMC, BMA and royal college membership subscriptions, where the relevant HMRC conditions are satisfied. We review your individual circumstances to establish which of your expenses qualify."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why do I keep getting an emergency tax code?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "New employers often don't receive your previous pay details in time when you rotate. We check your code and ask HMRC to correct it, and claim back any overpayment."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need a tax return as a resident or trainee doctor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not usually, if all your income is taxed through PAYE, including your training post and any bank or agency shifts. Genuine self-employed locum work may create a Self Assessment reporting requirement, and so may other untaxed income. We review how your work is engaged and paid to establish your obligations."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "primary-care-networks": {
+    "path": "/sector/primary-care-networks/",
+    "nav_section": "sectors",
+    "title": "Accountants for Primary Care Networks (PCNs) | SIAL",
+    "description": "Specialist PCN accountants providing financial reporting, ARRS funding reconciliation, budgeting, payroll and VAT support for Primary Care Networks.",
+    "og_title": "Accountants for Primary Care Networks (PCNs) | SIAL",
+    "og_description": "Specialist PCN accountants providing financial reporting, ARRS funding reconciliation, budgeting, payroll and VAT support for Primary Care Networks.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/primary-care-networks/#service",
+            "name": "Accountants for Primary Care Networks",
+            "serviceType": "Accounting and VAT for PCNs",
+            "description": "Specialist PCN accountants providing financial reporting, ARRS funding reconciliation, budgeting, payroll and VAT support for Primary Care Networks.",
+            "url": "https://sial-accountants.co.uk/sector/primary-care-networks/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Primary Care Networks",
+                "item": "https://sial-accountants.co.uk/sector/primary-care-networks/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does a Primary Care Network need its own accounts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A PCN itself is usually not a separate legal entity, but its income and spending still need clear records. If the PCN operates through a company or federation, that entity must prepare its own statutory accounts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is PCN income shown in a practice's accounts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The accounting treatment of PCN income depends on the contractual arrangements and whether the nominated payee acts as principal or agent. We review the relevant agreements and transactions to establish how income, expenditure and outstanding balances should be recognised within each organisation's accounts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do PCNs have VAT issues?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "They can. VAT treatment depends on the contractual arrangements between member practices, the identity of the employer, the nature of the services supplied and the relevant exemption conditions. Recharging staff costs at cost does not automatically make a transaction VAT-exempt. We review your arrangements to establish the appropriate treatment and identify potential VAT risks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is ARRS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The Additional Roles Reimbursement Scheme supports eligible staffing costs under the applicable Network Contract DES arrangements. Eligibility, reimbursable costs and funding conditions depend on the relevant contract year and current NHS guidance."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you act for the PCN and its member practices?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We can support PCNs and their member practices where appropriate, subject to professional independence, confidentiality and conflict-of-interest considerations. This can help improve financial reporting and reconciliation between organisations while respecting the responsibilities owed to each client."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vat-for-opticians": {
+    "path": "/services/vat-for-opticians/",
+    "nav_section": "sectors",
+    "title": "VAT for Opticians | Optical VAT Specialists | SIAL Accountants",
+    "description": "VAT for opticians handled properly: exempt eye tests and dispensing, standard-rated frames and lenses, Full Cost Apportionment, partial exemption and VAT returns.",
+    "og_title": "VAT for Opticians | Optical VAT Specialists | SIAL Accountants",
+    "og_description": "Exempt eye tests and dispensing, standard-rated frames and lenses, Full Cost Apportionment, partial exemption and VAT returns, from optical VAT specialists.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/services/vat-for-opticians/#service",
+            "name": "VAT for Opticians",
+            "serviceType": "VAT advice and returns for optical practices",
+            "description": "VAT for opticians handled properly: exempt eye tests and dispensing, standard-rated frames and lenses, Full Cost Apportionment, partial exemption and VAT returns.",
+            "url": "https://sial-accountants.co.uk/services/vat-for-opticians/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Healthcare Accountants",
+                "item": "https://sial-accountants.co.uk/healthcare-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "VAT for Opticians",
+                "item": "https://sial-accountants.co.uk/services/vat-for-opticians/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is there VAT on eye tests?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Eye examinations carried out by a registered optometrist or medical practitioner are exempt from VAT."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is there VAT on glasses?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Partly. The frames and lenses are standard-rated at 20%, but the dispensing service is exempt, so the price of a pair of prescription glasses is split between the two for VAT."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What VAT rate applies to optical services?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Clinical services such as eye tests and dispensing are exempt. Goods such as frames, lenses, contact lenses and sunglasses are standard-rated at 20%."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can opticians reclaim VAT on business purchases?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Optical practices making both taxable and exempt supplies must consider the VAT partial exemption rules when recovering VAT on their costs. Input VAT directly attributable to taxable supplies is generally recoverable, subject to the normal rules. Input VAT directly attributable to exempt supplies is generally not recoverable unless the applicable de minimis conditions are satisfied. VAT on costs relating to both taxable and exempt activities is apportioned using the appropriate partial exemption method. An annual adjustment may also be required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can an optical practice recover VAT relating to exempt services?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In certain circumstances, the partial exemption de minimis rules allow recovery of exempt input VAT where the relevant limits and conditions are satisfied. We review your partial exemption calculations to establish whether these rules apply."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How should VAT be handled on non-prescription sunglasses?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "They are ordinary retail goods, so they are standard-rated in full with no dispensing element."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens if an optical practice gets VAT wrong?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Where VAT has been incorrectly calculated, it may be possible to correct earlier returns or submit a repayment claim, subject to the applicable time limits, correction procedures, supporting evidence and other statutory conditions. We review historic VAT arrangements to identify potential overpayments and previously unrecognised compliance risks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can a VAT review save my practice money?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Often, yes. Reviewing your apportionment method and past returns can identify overpaid VAT and reduce future liabilities."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bookkeeping": {
+    "path": "/services/bookkeeping/",
+    "nav_section": "sectors",
+    "title": "Bookkeeping for Medical &amp; Healthcare Practices | SIAL",
+    "description": "Bookkeeping and cloud accounting for GP, dental, pharmacy and optical practices: monthly records in Xero or QuickBooks, VAT, management reports and payroll.",
+    "og_title": "Bookkeeping and Cloud Accounting for Healthcare Practices | SIAL",
+    "og_description": "Bookkeeping and cloud accounting for GP, dental, pharmacy and optical practices: monthly records in Xero or QuickBooks, VAT, management reports and payroll.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/services/bookkeeping/#service",
+            "name": "Bookkeeping and Cloud Accounting",
+            "serviceType": "Bookkeeping and cloud accounting for healthcare practices",
+            "description": "Bookkeeping and cloud accounting for GP, dental, pharmacy and optical practices: monthly records in Xero or QuickBooks, VAT, management reports and payroll.",
+            "url": "https://sial-accountants.co.uk/services/bookkeeping/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Sectors",
+                "item": "https://sial-accountants.co.uk/sectors/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Bookkeeping",
+                "item": "https://sial-accountants.co.uk/services/bookkeeping/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "locum-optom": {
+    "path": "/sector/locum-optom/",
+    "nav_section": "sectors",
+    "title": "Accountants for Locum Optometrists &amp; Opticians | SIAL",
+    "description": "Specialist accountants for locum optometrists and locum dispensing opticians: tax returns, expenses, key tax dates, and self-employed or limited company advice.",
+    "og_title": "Accountants for Locum Optometrists &amp; Opticians | SIAL",
+    "og_description": "Specialist accountants for locum optometrists and locum dispensing opticians: tax returns, expenses, key tax dates, and self-employed or limited company advice.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/locum-optom/#service",
+            "name": "Accountants for Locum Optometrists",
+            "serviceType": "Tax and accounting for locum optometrists",
+            "description": "Specialist accountants for locum optometrists and locum dispensing opticians: tax returns, expenses, key tax dates, and self-employed or limited company advice.",
+            "url": "https://sial-accountants.co.uk/sector/locum-optom/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Healthcare Accountants",
+                "item": "https://sial-accountants.co.uk/healthcare-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Locum Optometrists",
+                "item": "https://sial-accountants.co.uk/sector/locum-optom/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why do I need an accountant as a locum optometrist?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "To make sure all your income is reported, every allowable expense is claimed and you set aside the right amount for tax, especially in your first years when payments on account can make the January bill larger."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What expenses can I claim as a locum optometrist?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Whether you can claim an expense depends on your employment status, working arrangements and the nature of the cost. Ordinary commuting to a regular workplace can't be claimed, and self-employed locums must show that a cost was incurred wholly and exclusively for their business. We review GOC registration, College of Optometrists or ABDO membership, indemnity insurance, CPD courses, equipment and travel between practices to establish which qualify for tax relief."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to register for VAT as a locum optometrist?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Qualifying optical healthcare services supplied under the relevant exemption conditions may be VAT-exempt. However, the VAT position can differ where the arrangement constitutes a supply of staff rather than a supply of healthcare services. We consider your contractual arrangements, professional services and taxable turnover when assessing whether VAT registration is required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if I work as a locum and through a limited company?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each engagement is taxed according to how you work on it. We keep the two sets of income separate and make sure both are reported correctly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you help if I have fallen behind with my tax?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We bring your returns up to date, work out what is owed and deal with HMRC on your behalf."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you help locum dispensing opticians too?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The same service covers locum dispensing opticians."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dental-associates": {
+    "path": "/sector/dental-associates/",
+    "nav_section": "sectors",
+    "title": "Accountants for Dental Associates | Tax &amp; NHS Pension | SIAL",
+    "description": "Specialist accountants for self-employed dental associates: Self Assessment, lab fees and expenses, NHS pension, Making Tax Digital and incorporation advice.",
+    "og_title": "Accountants for Dental Associates | Tax &amp; NHS Pension | SIAL",
+    "og_description": "Specialist accountants for self-employed dental associates: Self Assessment, lab fees and expenses, NHS pension, Making Tax Digital and incorporation advice.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/dental-associates/#service",
+            "name": "Accountants for Dental Associates",
+            "serviceType": "Tax and accounting for dental associates",
+            "description": "Specialist accountants for self-employed dental associates: Self Assessment, lab fees and expenses, NHS pension, Making Tax Digital and incorporation advice.",
+            "url": "https://sial-accountants.co.uk/sector/dental-associates/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Dental Accountants",
+                "item": "https://sial-accountants.co.uk/dental-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Dental Associates",
+                "item": "https://sial-accountants.co.uk/sector/dental-associates/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What are the main tax obligations for dental associates in the UK?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Many associates work on a self-employed basis, but the correct position depends on your contract and how you actually work. Where you are self-employed, you register with HMRC, file a Self Assessment return each year and pay Income Tax and National Insurance on your profits, usually with payments on account in January and July."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What expenses can dental associates claim on their tax returns?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Costs incurred wholly for your work, such as GDC registration, indemnity, professional memberships, courses, equipment and travel between practices. Lab fees are deducted from your income in line with your associate agreement."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do dental associates need to register for VAT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually not, because dental treatment is generally exempt from VAT. It can apply if you provide significant cosmetic-only treatments or other taxable services. We check your position."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do dental associates contribute to the NHS pension?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Associates doing NHS work are usually members of the NHS Pension Scheme, with contributions taken from their NHS earnings. We check the figures each year and your annual allowance."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can dental associates set up a limited company?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "They can, but it suits some associates more than others, mainly those with significant private income. We compare both options with your figures before you decide."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you help locum dentists?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Locum dentists have their own page, covering tax returns, expenses and records across several practices. Locum dentists →"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dental-accountants": {
+    "path": "/dental-accountants/",
+    "nav_section": "sectors",
+    "title": "Specialist Dental Accountants for Dentists &amp; Practices UK",
+    "description": "Specialist dental accountants supporting dental associates, practice owners and dental groups with accounts, tax planning, NHS pensions, payroll and VAT.",
+    "og_title": "Specialist Dental Accountants for Dentists &amp; Practices UK",
+    "og_description": "Specialist dental accountants supporting dental associates, practice owners and dental groups with accounts, tax planning, NHS pensions, payroll and VAT.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/dental-accountants/#service",
+            "name": "Dental Accountants",
+            "serviceType": "Accounting and tax for dentists and dental practices",
+            "description": "Specialist dental accountants for every role: practice owners, associates, salaried and locum dentists, hygienists, therapists and dental groups. Free consultation.",
+            "url": "https://sial-accountants.co.uk/dental-accountants/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Dental Accountants",
+                "item": "https://sial-accountants.co.uk/dental-accountants/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Which dental roles do you support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Dental practice owners, associates, salaried and locum dentists, hygienists and therapists, and dental groups with several sites."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you work with NHS and private dentists?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We act for NHS, private and mixed practices and the dentists who work in them, and we record NHS contract income and private fees correctly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you help me move from associate to practice owner?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We help with the numbers behind buying or setting up a practice, the right structure, funding and your first year as an owner, working alongside your solicitor and finance broker."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you help with dental superannuation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We prepare NHS pension figures and check your annual allowance, whether you are an associate, a salaried dentist or a practice owner."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you only work with dentists in London?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Our office is in Wanstead, East London, and we act for dentists across the UK by phone and video."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "salaried-dentists": {
+    "path": "/sector/salaried-dentists/",
+    "nav_section": "sectors",
+    "title": "Accountants for Salaried Dentists | Tax Relief &amp; PAYE | SIAL",
+    "description": "Tax help for salaried dentists: PAYE and tax code checks, tax relief on GDC and professional fees, NHS pension annual allowance and Self Assessment where needed.",
+    "og_title": "Accountants for Salaried Dentists | Tax Relief &amp; PAYE | SIAL",
+    "og_description": "Tax help for salaried dentists: PAYE and tax code checks, tax relief on GDC and professional fees, NHS pension annual allowance and Self Assessment where needed.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/salaried-dentists/#service",
+            "name": "Accountants for Salaried Dentists",
+            "serviceType": "Tax and NHS pension advice for salaried dentists",
+            "description": "Tax help for salaried dentists: PAYE and tax code checks, tax relief on GDC and professional fees, NHS pension annual allowance and Self Assessment where needed.",
+            "url": "https://sial-accountants.co.uk/sector/salaried-dentists/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Dental Accountants",
+                "item": "https://sial-accountants.co.uk/dental-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Salaried Dentists",
+                "item": "https://sial-accountants.co.uk/sector/salaried-dentists/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do salaried dentists need to file a Self Assessment tax return?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not every salaried dentist needs a personal tax return. If your income is fully taxed through PAYE and you have no other reporting obligations, a return may not be required. Additional income, certain pension tax charges or a notice from HMRC may change your position."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I claim tax relief on my GDC fee and professional memberships?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, if you pay them yourself and they are on HMRC's approved list. Smaller claims can be made directly to HMRC; larger claims go through Self Assessment."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can my NHS pension affect my tax bill?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. If your pension grows by more than your annual allowance in a year, you may owe an annual allowance charge, even though tax is already deducted from your salary."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "I work for more than one employer. Why might my tax be wrong?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your personal allowance is usually given against one job only. If the codes are set up wrongly, you can pay too much or too little tax. We check your codes and ask HMRC to correct them."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "locum-dentists": {
+    "path": "/sector/locum-dentists/",
+    "nav_section": "sectors",
+    "title": "Accountants for Locum Dentists | Tax &amp; Self Assessment | SIAL",
+    "description": "Accountants for locum dentists: Self Assessment, expenses, records across several practices, payments on account and employment status checks. Free consultation.",
+    "og_title": "Accountants for Locum Dentists | SIAL Accountants",
+    "og_description": "Self Assessment, expenses, records across several practices, payments on account and employment status checks for locum dentists.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/locum-dentists/#service",
+            "name": "Accountants for Locum Dentists",
+            "serviceType": "Tax and accounting for locum dentists",
+            "description": "Accountants for locum dentists: Self Assessment, expenses, records across several practices, payments on account and employment status checks. Free consultation.",
+            "url": "https://sial-accountants.co.uk/sector/locum-dentists/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Dental Accountants",
+                "item": "https://sial-accountants.co.uk/dental-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Locum Dentists",
+                "item": "https://sial-accountants.co.uk/sector/locum-dentists/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are locum dentists always self-employed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Most are, but status is decided arrangement by arrangement. Some agency, hospital or corporate roles are employment and paid through PAYE."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What expenses can a self-employed locum dentist claim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GDC retention fee, indemnity cover, professional memberships, CPD courses, equipment such as loupes, and travel between practices. Ordinary commuting to a regular workplace can't be claimed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long do I need to keep my records?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Self-employed individuals generally need to retain business records for at least five years after the 31 January submission deadline for the relevant tax year. Keep invoices, practice statements, bank records and receipts. Different requirements can apply in other circumstances."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are payments on account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Advance payments towards your next year's Self Assessment liability. They are generally required where the relevant tax liability is £1,000 or more, unless 80% or more of your tax was collected outside Self Assessment. Payments are normally due on 31 January and 31 July and are based on the relevant previous year's liability."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dental-hygienists": {
+    "path": "/sector/dental-hygienists/",
+    "nav_section": "sectors",
+    "title": "Accountants for Dental Hygienists &amp; Therapists | SIAL",
+    "description": "Tax help for dental hygienists and therapists who are employed, self-employed or both: Self Assessment, expenses, invoices from several practices and tax planning.",
+    "og_title": "Accountants for Dental Hygienists &amp; Therapists | SIAL",
+    "og_description": "Tax help for dental hygienists and therapists who are employed, self-employed or both: Self Assessment, expenses, invoices from several practices and tax planning.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/dental-hygienists/#service",
+            "name": "Accountants for Dental Hygienists and Therapists",
+            "serviceType": "Tax and accounting for dental hygienists and therapists",
+            "description": "Tax help for dental hygienists and therapists who are employed, self-employed or both: Self Assessment, expenses, invoices from several practices and tax planning.",
+            "url": "https://sial-accountants.co.uk/sector/dental-hygienists/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Dental Accountants",
+                "item": "https://sial-accountants.co.uk/dental-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Dental Hygienists",
+                "item": "https://sial-accountants.co.uk/sector/dental-hygienists/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can a dental hygienist or therapist be self-employed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Many work self-employed for one or more practices. Status depends on each arrangement, including who controls your work and whether you can work elsewhere, so it is checked practice by practice."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "I am employed at one practice and self-employed at another. What do I need to do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Where you receive both employment and self-employment income, you may need to register for Self Assessment, depending on the level of income and your other circumstances. We review your position and ensure all relevant income is reported correctly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What expenses can I claim as a self-employed hygienist?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GDC retention fee, indemnity cover, professional memberships, CPD courses, instruments and protective equipment, and travel between practices. Ordinary commuting to a regular workplace can't be claimed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How should I keep track of payments from several practices?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Keep a copy of every invoice and each practice's payment statement, and match them to your bank account monthly. We can set up simple software to do this for you."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are dental hygienists and therapists required to register for VAT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Qualifying dental care provided by appropriately registered professionals may be VAT-exempt. Other services may be taxable depending on their nature and the contractual arrangements. We review your taxable turnover and the relevant exemption conditions to establish whether registration is required."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dental-groups": {
+    "path": "/sector/dental-groups/",
+    "nav_section": "sectors",
+    "title": "Accountants for Dental Groups &amp; Multi-Site Practices | SIAL",
+    "description": "Accountants for dental groups and multi-site practices: group and company accounts, site-by-site reporting, payroll across sites, cash flow and growth advice.",
+    "og_title": "Accountants for Dental Groups &amp; Multi-Site Practices | SIAL",
+    "og_description": "Accountants for dental groups and multi-site practices: group and company accounts, site-by-site reporting, payroll across sites, cash flow and growth advice.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/dental-groups/#service",
+            "name": "Accountants for Dental Groups",
+            "serviceType": "Accounting for dental groups and multi-site practices",
+            "description": "Accountants for dental groups and multi-site practices: group and company accounts, site-by-site reporting, payroll across sites, cash flow and growth advice.",
+            "url": "https://sial-accountants.co.uk/sector/dental-groups/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Dental Accountants",
+                "item": "https://sial-accountants.co.uk/dental-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Dental Groups",
+                "item": "https://sial-accountants.co.uk/sector/dental-groups/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does a dental group need to prepare group accounts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It depends on the group's size and structure. Small groups can often use an exemption and file accounts for each company only. We check which rules apply to your group."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can management accounts help a multi-site practice?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "They show each site's income, costs and profit every month, so you can see which sites are performing and act before the year end."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you run payroll for staff across several sites?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We manage payroll in accordance with the employment arrangements and PAYE registrations of the relevant companies, including pension auto-enrolment and RTI submissions, and where appropriate payroll costs can be allocated and reported by practice or location."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you help us finance a new site?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We prepare financial forecasts and relevant supporting information to assist conversations with lenders and specialist finance brokers."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "locum-pharmacist": {
+    "path": "/sector/locum-pharmacist/",
+    "nav_section": "sectors",
+    "title": "Accountants for Locum Pharmacists | Tax &amp; Expenses | SIAL",
+    "description": "Specialist accountants for locum pharmacists: Self Assessment, expenses, mileage, payments on account, limited company and IR35 advice, and Making Tax Digital.",
+    "og_title": "Accountants for Locum Pharmacists | Tax &amp; Expenses | SIAL",
+    "og_description": "Specialist accountants for locum pharmacists: Self Assessment, expenses, mileage, payments on account, limited company and IR35 advice, and Making Tax Digital.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/sector/locum-pharmacist/#service",
+            "name": "Accountants for Locum Pharmacists",
+            "serviceType": "Tax and accounting for locum pharmacists",
+            "description": "Specialist accountants for locum pharmacists: Self Assessment, expenses, mileage, payments on account, limited company and IR35 advice, and Making Tax Digital.",
+            "url": "https://sial-accountants.co.uk/sector/locum-pharmacist/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Healthcare Accountants",
+                "item": "https://sial-accountants.co.uk/healthcare-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Locum Pharmacists",
+                "item": "https://sial-accountants.co.uk/sector/locum-pharmacist/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are locum pharmacists self-employed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Most are, when they invoice pharmacies or agencies for individual shifts and control how they work. Some agency arrangements are paid through PAYE or an umbrella company instead. Employment status depends on the contractual terms and the actual working relationship, not just how payments are invoiced, so your status is decided engagement by engagement."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can a locum pharmacist claim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GPhC fees, indemnity insurance, professional memberships, work-related courses, equipment, a share of phone costs and travel between pharmacies. Ordinary commuting to a regular workplace can't be claimed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is a locum pharmacist taxed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Self-employed locums pay Income Tax and National Insurance on their profits through Self Assessment, usually with payments on account on 31 January and 31 July."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should a locum pharmacist set up a limited company?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It can save tax at higher incomes but adds cost and IR35 checks. The overall position depends on your profits, personal income requirements, tax extraction costs and ongoing administration, so we compare both options with your real figures first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I claim mileage between pharmacies?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually yes, for travel to temporary workplaces. The rules depend on your employment status and working arrangements: employees follow the employment travel expense rules, while self-employed pharmacists must show the journey was undertaken wholly and exclusively for business purposes. Keep a mileage log and we apply HMRC's mileage rates or your actual costs."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to register for VAT as a locum pharmacist?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually not, because most locum pharmacy services are exempt from VAT where the relevant conditions are satisfied. Supplying staff can give rise to a different VAT treatment, even where the individual undertaking the work is a registered healthcare professional. We review your engagements and taxable turnover to determine your VAT obligations, including where you also earn from taxable work such as training or consultancy."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "healthcare-accountants": {
+    "path": "/healthcare-accountants/",
+    "nav_section": "sectors",
+    "title": "Healthcare Accountants for Pharmacies, Opticians &amp; Clinics | SIAL",
+    "description": "Specialist healthcare accountants for pharmacies, optical practices and other healthcare businesses. Accounts, tax, VAT, payroll and bookkeeping from a named adviser.",
+    "og_title": "Healthcare Accountants for Pharmacies, Opticians &amp; Clinics | SIAL",
+    "og_description": "Specialist healthcare accountants for pharmacies, optical practices and other healthcare businesses. Accounts, tax, VAT, payroll and bookkeeping from a named adviser.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/healthcare-accountants/#service",
+            "name": "Healthcare Accountants",
+            "serviceType": "Accounting, tax and VAT for healthcare businesses",
+            "description": "Specialist healthcare accountants for pharmacies, optical practices and other healthcare businesses. Accounts, tax, VAT, payroll and bookkeeping from a named adviser.",
+            "url": "https://sial-accountants.co.uk/healthcare-accountants/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Healthcare Accountants",
+                "item": "https://sial-accountants.co.uk/healthcare-accountants/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What does a healthcare accountant do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A healthcare accountant prepares accounts, tax returns, payroll and VAT for healthcare professionals and businesses, and understands the NHS contract income, VAT exemptions and pension rules that apply to them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why do dental, pharmacy and optical practices need a specialist accountant?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each has rules general accountants rarely meet: NHS contract income and associate pay in dentistry, NHS dispensing income and stock in pharmacy, and the split between VAT-exempt services and standard-rated goods in optical practices. Getting them wrong can mean paying too much tax or VAT."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you offer bookkeeping for healthcare businesses?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We keep your books up to date each month, so your VAT returns, payroll and year-end accounts are quicker and more accurate."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to be based in London?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Our office is in Wanstead, East London, and we act for healthcare businesses across the UK by phone and video."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "My healthcare business isn't listed. Can you still help?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Very likely. If your business provides healthcare, we can help with its accounts, VAT, payroll and tax. Tell us what you do and we will confirm."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much do your services cost?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Fees depend on the size of your business and the services you need. We agree a fixed fee after a free consultation, before any work starts."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "nhs-pension-services": {
+    "path": "/services/nhs-pension-services/",
+    "nav_section": "sectors",
+    "title": "NHS Pension Accountants | Annual Allowance &amp; Certificates | SIAL",
+    "description": "NHS pension support for doctors and dentists: Type 1 and Type 2 certificates, Locum A and B forms, annual allowance checks, Scheme Pays and the tax treatment of retirement and pension income.",
+    "og_title": "NHS Pension Accountants | Annual Allowance &amp; Certificates | SIAL",
+    "og_description": "NHS pension support for doctors and dentists: Type 1 and Type 2 certificates, Locum A and B forms, annual allowance checks, Scheme Pays and the tax treatment of retirement and pension income.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/services/nhs-pension-services/#service",
+            "name": "NHS Pension Services",
+            "serviceType": "NHS pension certificates and annual allowance support",
+            "description": "NHS pension support for doctors and dentists: Type 1 and Type 2 certificates, Locum A and B forms, annual allowance checks, Scheme Pays and the tax treatment of retirement and pension income.",
+            "url": "https://sial-accountants.co.uk/services/nhs-pension-services/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "NHS Pension Services",
+                "item": "https://sial-accountants.co.uk/services/nhs-pension-services/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is the NHS pension annual allowance?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The pension annual allowance determines the amount of pension saving you can build up during a tax year before a potential tax charge arises. For defined benefit schemes such as the NHS Pension Scheme, pension saving is calculated using statutory valuation rules rather than simply the contributions you have paid. Your available annual allowance may be affected by your income, pension savings in other schemes and unused allowance carried forward from previous tax years."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I know if I have an annual allowance charge?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Compare your pension growth for the year, shown on your NHS pension savings statement, with your available allowance, including any unused allowance from the last three years. We do this calculation for you."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is Scheme Pays?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "If you incur an annual allowance tax charge, you may be eligible to use Scheme Pays. This allows the NHS Pension Scheme to pay an eligible amount of the charge in return for an adjustment to your future pension benefits. We help you calculate your tax liability, understand the applicable election requirements and prepare the relevant documentation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who completes a Type 1 or Type 2 certificate?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GP partners complete a Type 1 certificate; salaried and other non-partner GPs complete a Type 2 form. Both report pensionable earnings for the year."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you help with retirement and NHS pension decisions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We help you understand the accounting and tax implications of retirement, partial retirement, retire-and-return arrangements, pension income and lump sums. Where personalised financial advice is required regarding pension benefit choices or retirement decisions, we recommend consulting an appropriately authorised financial adviser."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you help dentists with NHS pensions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We help dental associates and practice owners with their NHS pension figures and annual allowance."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "type-1-pension-certificate": {
+    "path": "/services/type-1-pension-certificate/",
+    "nav_section": "sectors",
+    "title": "Type 1 Pension Certificate for GP Partners | NHS Pensions | SIAL",
+    "description": "Type 1 annual certificates of pensionable profits for GP and non-GP partners: who completes one, the 28 February deadline and how we prepare and submit it.",
+    "og_title": "Type 1 Pension Certificate for GP Partners | NHS Pensions | SIAL",
+    "og_description": "Type 1 annual certificates of pensionable profits for GP and non-GP partners: who completes one, the 28 February deadline and how we prepare and submit it.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/services/type-1-pension-certificate/#service",
+            "name": "Type 1 Annual Certificates",
+            "serviceType": "NHS pension Type 1 annual certificates of pensionable profits",
+            "description": "Type 1 annual certificates of pensionable profits for GP and non-GP partners: who completes one, the 28 February deadline and how we prepare and submit it.",
+            "url": "https://sial-accountants.co.uk/services/type-1-pension-certificate/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Superannuation & Pensions",
+                "item": "https://sial-accountants.co.uk/services/nhs-pension-services/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Type 1 Annual Certificates",
+                "item": "https://sial-accountants.co.uk/services/type-1-pension-certificate/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do non-GP partners need a Type 1 certificate?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Non-GP partners, and non-GP providers working as single-handers, complete a Type 1 certificate each year in the same way as GP partners."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "I am a partner in two practices. Is one certificate enough?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. A separate Type 1 certificate is needed for each partnership position you hold."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does my locum work go on the Type 1?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Locum or solo earnings are considered under the pension certificate guidance, separately from your profit share, when your pensionable earnings are calculated."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "I became a partner part way through the year. What do I submit?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Both forms are needed. The Type 2 covers your time as a salaried GP, and the Type 1 covers your time in the partnership."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I submit after the deadline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Late certificates can still be submitted. Outstanding certificates can delay the reconciliation of contributions, so it is best to provide the information as soon as possible."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you prepare a Type 1 certificate if another accountant prepares my practice accounts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, subject to receiving the relevant practice accounts, profit allocations, pension contribution records and supporting information."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens if my pension contributions are incorrect?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your actual contributions are reconciled against the contributions calculated using your certified pensionable earnings. This may result in an additional payment, refund or adjustment to your contribution records."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "type-2-self-assessment-nhs-pension-gps": {
+    "path": "/services/type-2-self-assessment-nhs-pension-gps/",
+    "nav_section": "sectors",
+    "title": "Type 2 Self Assessment for GPs | NHS Pension Forms | SIAL",
+    "description": "The Type 2 self assessment of tiered contributions for salaried and non-partner GPs: who completes the form, the figures it needs and the 28 February deadline.",
+    "og_title": "Type 2 Self Assessment for GPs | NHS Pension Forms | SIAL",
+    "og_description": "The Type 2 self assessment of tiered contributions for salaried and non-partner GPs: who completes the form, the figures it needs and the 28 February deadline.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/services/type-2-self-assessment-nhs-pension-gps/#service",
+            "name": "Type 2 Self Assessment for GPs",
+            "serviceType": "NHS pension Type 2 medical practitioner self assessment of tiered contributions",
+            "description": "The Type 2 self assessment of tiered contributions for salaried and non-partner GPs: who completes the form, the figures it needs and the 28 February deadline.",
+            "url": "https://sial-accountants.co.uk/services/type-2-self-assessment-nhs-pension-gps/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Superannuation & Pensions",
+                "item": "https://sial-accountants.co.uk/services/nhs-pension-services/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Type 2 Self Assessment",
+                "item": "https://sial-accountants.co.uk/services/type-2-self-assessment-nhs-pension-gps/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can my accountant complete my Type 2 form?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. A third party such as your accountant or practice manager can complete it, but you review and approve the declaration before it is submitted."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need a Type 2 form if I only work as a self-employed GP locum?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GPs undertaking only eligible self-employed locum work generally use Locum Forms A and B rather than a Type 2 form. Where you have other practitioner roles, additional requirements may apply."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "I finished GP training and started a salaried post this year. What do I declare?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You declare the salaried role only. Your training post is an officer role and is not included on the Type 2."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "I was on maternity leave during the year. Which figure do I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Contributions during maternity and other authorised leave can follow specific pensionable pay and contribution rules. We review your payslips, contractual arrangements and the current pension guidance to establish the correct treatment for your circumstances."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you help with several years of outstanding Type 2 forms?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We can help review outstanding pension years and prepare the required forms, subject to the availability of your earnings and contribution records."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens after the form is submitted?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Following submission, the pension administrator reconciles the reported earnings and contributions. Any necessary contribution adjustments are processed in accordance with the applicable arrangements."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is a Type 2 pension form the same as my personal Self Assessment tax return?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. A Type 2 form is used for NHS pension reporting, whereas a personal Self Assessment tax return reports your taxable income and relevant tax liabilities to HMRC."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "mccloud-remedy": {
+    "path": "/services/mccloud-remedy/",
+    "nav_section": "sectors",
+    "title": "McCloud Remedy for NHS Pension Members | Tax Help | SIAL",
+    "description": "What the McCloud remedy means for NHS doctors: remediable service statements, your retirement choice and the tax changes that follow. Specialist accountant support.",
+    "og_title": "McCloud Remedy for NHS Pension Members | Tax Help | SIAL",
+    "og_description": "What the McCloud remedy means for NHS doctors: remediable service statements, your retirement choice and the tax changes that follow. Specialist accountant support.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://sial-accountants.co.uk/services/mccloud-remedy/#service",
+            "name": "McCloud Remedy Support",
+            "serviceType": "NHS pension remedy and tax adjustments",
+            "description": "What the McCloud remedy means for NHS doctors: remediable service statements, your retirement choice and the tax changes that follow. Specialist accountant support.",
+            "url": "https://sial-accountants.co.uk/services/mccloud-remedy/",
+            "provider": {
+              "@id": "https://sial-accountants.co.uk/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sial-accountants.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Medical Accountants",
+                "item": "https://sial-accountants.co.uk/medical-accountants/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "McCloud Remedy",
+                "item": "https://sial-accountants.co.uk/services/mccloud-remedy/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is a remediable service statement?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A statement from the NHS Pension Scheme showing your benefits for the remedy period under both the legacy and 2015 schemes. It helps you compare the options."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When do I make my McCloud choice?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For most members, at retirement. If you have already retired, the scheme contacts you about making your choice."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Could I get tax back?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Possibly. If moving service to the legacy scheme reduces your past pension growth, an annual allowance charge you paid may be refunded. It can also go the other way."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to amend old tax returns?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not necessarily. Depending on the tax year and the change involved, adjustments may be reported to HMRC through its public service pension adjustment service rather than by amending each old return. We establish the right route for your years and handle the submissions for you."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the McCloud remedy affect dentists too?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, if they were NHS Pension Scheme members during the remedy period and meet the eligibility rules."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "team": {
+    "path": "/team/",
+    "nav_section": "about",
+    "title": "Our Medical Accountants Team | SIAL Accountants",
+    "description": "Meet the SIAL Accountants team: specialist medical accountants, tax and VAT consultants supporting GPs, dentists, opticians and pharmacists across the UK.",
+    "og_title": "Our Medical Accountants Team | SIAL Accountants",
+    "og_description": "The people behind your accounts: directors, consultants and the accounts and tax team.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.7,
+      "changefreq": "monthly"
+    }
+  },
+  "core-values": {
+    "path": "/core-values/",
+    "nav_section": "about",
+    "title": "Our Core Values | SIAL Accountants",
+    "description": "The nine values behind every SIAL client relationship, from integrity and commitment to healthcare, to collaboration, accountability and sustainability.",
+    "og_title": "Our Core Values | SIAL Accountants",
+    "og_description": "Integrity, commitment to healthcare, a client-centric approach and six more values that shape how we work.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.6,
+      "changefreq": "yearly"
+    }
+  },
+  "insights": {
+    "path": "/insights/",
+    "nav_section": "resources",
+    "title": "Tax and Accounting Insights | SIAL Accountants",
+    "description": "Practical insight on tax, VAT and NHS pensions for doctors, dentists, opticians and pharmacists, written by the specialist healthcare accountants at SIAL Accountants.",
+    "og_title": "Tax and Accounting Insights | SIAL Accountants",
+    "og_description": "Practical guidance on tax, VAT and pensions for doctors, dentists, pharmacists and opticians.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "weekly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sial-accountants.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Insights",
+            "item": "https://sial-accountants.co.uk/insights/"
+          }
+        ]
+      }
+    ]
+  },
+  "awards": {
+    "path": "/awards/",
+    "nav_section": "about",
+    "title": "Our Awards | AVN and Accounting Excellence Recognition | SIAL",
+    "description": "SIAL Accountants awards: winner of the 2024 AVN Practice Differentiation Award, winner of the 2023 AVN Award for Consistently High Standards and a 2018 Accounting Excellence finalist.",
+    "og_title": "Our Awards | SIAL Accountants",
+    "og_description": "Recognition from AVN and the Accounting Excellence Awards for our work with healthcare professionals.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.6,
+      "changefreq": "yearly"
+    }
+  },
+  "avn-inspiring-accountants-award-2023": {
+    "path": "/avn-inspiring-accountants-award-2023/",
+    "nav_section": "about",
+    "title": "AVN Inspiring Accountants Award 2023 | SIAL Accountants",
+    "description": "SIAL Accountants was named the 2023 AVN Most Inspiring Accountant award winner in the Consistently High Standards category.",
+    "og_title": "The 2023 AVN Inspiring Accountants Award for Consistently High Standards | SIAL",
+    "og_description": "Winner of the Consistently High Standards category at the 2023 AVN Most Inspiring Accountant Awards.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.4,
+      "changefreq": "yearly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sial-accountants.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Our awards",
+            "item": "https://sial-accountants.co.uk/awards/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AVN Inspiring Accountants Award 2023",
+            "item": "https://sial-accountants.co.uk/avn-inspiring-accountants-award-2023/"
+          }
+        ]
+      }
+    ]
+  },
+  "avn-practice-differentiation-award": {
+    "path": "/awards/avn-practice-differentiation-award/",
+    "nav_section": "about",
+    "title": "AVN Practice Differentiation Award 2024 | SIAL Accountants",
+    "description": "SIAL Accountants was named the winner of the Practice Differentiation category at the AVN Most Inspiring Accountants Awards 2024.",
+    "og_title": "The 2024 AVN Practice Differentiation Award | SIAL Accountants",
+    "og_description": "Winner of the Practice Differentiation category at the AVN Most Inspiring Accountants Awards 2024.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.4,
+      "changefreq": "yearly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sial-accountants.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Our awards",
+            "item": "https://sial-accountants.co.uk/awards/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AVN Practice Differentiation Award 2024",
+            "item": "https://sial-accountants.co.uk/awards/avn-practice-differentiation-award/"
+          }
+        ]
+      }
+    ]
+  },
+  "finalist-for-accounting-excellence-award-2018": {
+    "path": "/finalist-for-accounting-excellence-award-2018/",
+    "nav_section": "about",
+    "title": "Finalist for Accounting Excellence Award 2018 | SIAL Accountants",
+    "description": "In 2018 SIAL Accountants was named a finalist for the Accounting Excellence New Firm of the Year Award. The story behind the recognition and what it meant for the firm.",
+    "og_title": "Finalist for Accounting Excellence Award 2018 | SIAL",
+    "og_description": "Named a finalist in the New Firm of the Year category at the 2018 Accounting Excellence Awards.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.4,
+      "changefreq": "yearly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sial-accountants.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Our awards",
+            "item": "https://sial-accountants.co.uk/awards/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Accounting Excellence Award 2018",
+            "item": "https://sial-accountants.co.uk/finalist-for-accounting-excellence-award-2018/"
+          }
+        ]
+      }
+    ]
+  },
+  "cookies": {
+    "path": "/cookies/",
+    "nav_section": "",
+    "title": "Cookie Policy | What We Store and Why | SIAL Accountants",
+    "description": "What SIAL Accountants stores on your device: the essential cookie-choice record, our own analytics identifier, and the Google Ads and Meta cookies that only run after you accept.",
+    "og_title": "Cookie Policy | SIAL Accountants",
+    "og_description": "Essential storage by default. Analytics and advertising cookies only after you accept, and you can change your mind at any time.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.3,
+      "changefreq": "yearly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sial-accountants.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cookie policy",
+            "item": "https://sial-accountants.co.uk/cookies/"
+          }
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "path": "/privacy/",
+    "nav_section": "",
+    "title": "Privacy Policy | SIAL Accountants",
+    "description": "How SIAL Accountants collects, uses and protects personal information, the lawful basis for each purpose, how long we keep records, and the rights you have.",
+    "og_title": "Privacy Policy | SIAL Accountants",
+    "og_description": "How SIAL Accountants collects, uses and protects personal information, and the choices you have.",
+    "og_type": "website",
+    "sitemap": {
+      "priority": 0.3,
+      "changefreq": "yearly"
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sial-accountants.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy policy",
+            "item": "https://sial-accountants.co.uk/privacy/"
+          }
+        ]
+      }
+    ]
+  },
+  "book-a-call": {
+    "path": "/book-a-call/",
+    "nav_section": "",
+    "title": "Book a 30 minute call | SIAL Accountants",
+    "description": "Choose a time that suits you for a free 30 minute discovery call with a specialist accountant for doctors, dentists, pharmacists and opticians.",
+    "og_title": "Book a 30 minute call | SIAL Accountants",
+    "og_description": "Pick a time for a free 30 minute call with a specialist accountant for healthcare professionals.",
+    "og_type": "website",
+    "robots": "noindex,follow",
+    "sitemap": false,
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sial-accountants.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Book a call",
+            "item": "https://sial-accountants.co.uk/book-a-call/"
+          }
+        ]
+      }
+    ]
+  },
+  "onlineMeeting-thank-you": {
+    "path": "/onlineMeeting-thank-you/",
+    "nav_section": "",
+    "title": "Your call is booked | SIAL Accountants",
+    "description": "The appointment you booked with SIAL Accountants, and what happens next.",
+    "og_title": "Your call is booked | SIAL Accountants",
+    "og_description": "The appointment you booked with SIAL Accountants.",
+    "og_type": "website",
+    "robots": "noindex,follow",
+    "sitemap": false
+  },
+  "404": {
+    "path": "/404.html",
+    "nav_section": "",
+    "title": "Page not found | SIAL Accountants",
+    "description": "The page you asked for is not here. Browse our services or contact SIAL Accountants in Wanstead, London.",
+    "og_title": "Page not found | SIAL Accountants",
+    "og_description": "The page you asked for is not here.",
+    "og_type": "website",
+    "robots": "noindex,follow",
+    "sitemap": false
+  }
+}

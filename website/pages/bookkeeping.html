@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/sectors/">Sectors</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Bookkeeping</span>
+      </nav>
+      <p class="page-hero__eyebrow">Bookkeeping</p>
+      <h1 class="page-hero__title" id="page-title">Bookkeeping and Cloud Accounting for Healthcare Practices</h1>
+      <p class="page-hero__lede">We keep your practice books up to date every month in cloud software, so NHS, private and retail income is recorded correctly, VAT returns are quick and you always know where the practice stands.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Introduction ---------------------------------------------------- -->
+<section class="section" aria-labelledby="intro-title">
+  <div class="wrap two-col bk-intro">
+    <div>
+      <p class="eyebrow">For every healthcare practice</p>
+      <h2 class="h2" id="intro-title">Bookkeeping that understands healthcare income</h2>
+      <p class="copy mt-20">Healthcare practices are paid from several sources: NHS contracts and claims, private patients, retail sales and grants. Each needs to be recorded in the right place for your accounts, VAT and partner or associate payments. We set it up properly once and keep it right every month.</p>
+    </div>
+
+    <figure class="bk-art">
+      <img src="/assets/img/bookkeeping-cloud-art.webp" alt="Cloud accounting dashboard with income, expenses and reporting tiles" width="1027" height="856" loading="lazy" decoding="async">
+    </figure>
+  </div>
+</section>
+
+<!-- Who we help ----------------------------------------------------- -->
+<section class="section section--mist" aria-labelledby="who-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Who we help</p>
+        <h2 class="h2" id="who-title">Built around how each practice earns</h2>
+      </div>
+    </div>
+
+    <div class="bk-who">
+      <article class="bk-who__card">
+        <span class="bk-who__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg>
+        </span>
+        <h3>Doctors &amp; GP Practices</h3>
+        <p class="bk-who__desc">Practice income, partner drawings, staff costs and superannuation recorded so year-end and partner figures agree.</p>
+        <div class="bk-who__links">
+          <a href="/sector/gp-practices/">GP practices <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="bk-who__card">
+        <span class="bk-who__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 0 4 1.6 4 4v1h2a1 1 0 0 1 1 1v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9a1 1 0 0 1 1-1h2V7c0-2.4 1-4 4-4z"/></svg>
+        </span>
+        <h3>Dentists &amp; Dental Associates</h3>
+        <p class="bk-who__desc">NHS and private fees, associate payments and lab bills tracked for each surgery.</p>
+        <div class="bk-who__links">
+          <a href="/dental-accountants/">Dental accountants <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="bk-who__card">
+        <span class="bk-who__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M11 14h2"/></svg>
+        </span>
+        <h3>Opticians &amp; Optical Practices</h3>
+        <p class="bk-who__desc">Sight test income, dispensing and goods recorded so VAT can be apportioned correctly.</p>
+        <div class="bk-who__links">
+          <a href="/sector/accountants-for-opticians/">Opticians <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="bk-who__card">
+        <span class="bk-who__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4a3 3 0 0 1-3 3 3 3 0 0 1-3-3z"/><path d="M12 10v6a2 2 0 0 0 4 0v-2"/><path d="M6 21h12"/></svg>
+        </span>
+        <h3>Pharmacists &amp; Pharmacies</h3>
+        <p class="bk-who__desc">NHS payments reconciled to submissions, retail sales and stock recorded for VAT and margin reporting.</p>
+        <div class="bk-who__links">
+          <a href="/sector/pharmacists/">Pharmacies <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="legal-tablewrap">
+      <table class="legal-table">
+        <thead>
+          <tr><th scope="col">Sector</th><th scope="col">Specialist bookkeeping areas</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GP practices</td>
+            <td>NHS remittances, PCN income, partner drawings and practice expenditure.</td>
+          </tr>
+          <tr>
+            <td>Dental practices</td>
+            <td>NHS and private income, associate remuneration, laboratory fees and materials.</td>
+          </tr>
+          <tr>
+            <td>Opticians</td>
+            <td>Clinical services, dispensing, retail goods, optical VAT apportionment and stock.</td>
+          </tr>
+          <tr>
+            <td>Pharmacies</td>
+            <td>NHS income reconciliation, dispensing, retail sales and inventory records.</td>
+          </tr>
+          <tr>
+            <td>Private medical practices</td>
+            <td>Patient fees, hospital settlements, medico-legal income and business expenses.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Our services ---------------------------------------------------- -->
+<section class="section section--navy" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Our services</p>
+        <h2 class="h2" id="services-title">Our bookkeeping and cloud accounting services</h2>
+      </div>
+    </div>
+
+    <div class="bk-svc">
+      <article class="bk-svc__card">
+        <h3>Bookkeeping Services</h3>
+        <p class="on-dark mt-20">Bank transactions coded and reconciled every month, with receipts and invoices matched.</p>
+      </article>
+
+      <article class="bk-svc__card">
+        <h3>Cloud Accounting Solutions</h3>
+        <p class="on-dark mt-20">Set-up and training in Xero or QuickBooks, with bank feeds and receipt apps connected.</p>
+      </article>
+
+      <article class="bk-svc__card">
+        <h3>VAT Management</h3>
+        <p class="on-dark mt-20">VAT returns filed under Making Tax Digital. We help classify transactions using the appropriate VAT treatment, including exempt, zero-rated and other taxable supplies, and maintain supporting records for VAT return preparation and partial exemption calculations where applicable.</p>
+      </article>
+
+      <article class="bk-svc__card">
+        <h3>Reporting &amp; Insights</h3>
+        <p class="on-dark mt-20">Monthly or quarterly management accounts showing income, costs and profit for each site, where included within your agreed services.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Process --------------------------------------------------------- -->
+<section class="section" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Our process</p>
+        <h2 class="h2" id="process-title">How it works</h2>
+      </div>
+    </div>
+
+    <div class="steps steps--four">
+      <div class="step">
+        <span class="step__num">1</span>
+        <h3>Free Consultation</h3>
+        <p>We look at how your practice is paid and what records you keep now.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">2</span>
+        <h3>Cloud Setup &amp; Integration</h3>
+        <p>We set up or tidy your software, bank feeds and chart of accounts.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">3</span>
+        <h3>Ongoing Bookkeeping &amp; Reporting</h3>
+        <p>We maintain your financial records at an agreed frequency based on your business requirements. Monthly or quarterly reporting and management accounts can also be provided where included within your agreed services.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">4</span>
+        <h3>Regular Reviews &amp; Advice</h3>
+        <p>We review the figures with you and plan for tax, VAT and growth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits and why choose us -------------------------------------- -->
+<section class="section section--mist" aria-labelledby="benefits-title">
+  <div class="wrap bk-split">
+    <div>
+      <h2 class="h2 h2--sm" id="benefits-title">Why practices outsource their bookkeeping</h2>
+      <p class="copy mt-20">Up-to-date books mean faster year-end accounts, fewer VAT errors and better decisions through the year. Your practice manager spends less time on data entry, and your accountant already knows the numbers when it is time to plan.</p>
+    </div>
+
+    <div>
+      <h2 class="h2 h2--sm">Why Choose SIAL Accountants for Healthcare Accounting?</h2>
+      <div class="bk-why">
+        <div class="bk-why__row">
+          <b>Recognised by Medics Money</b>
+          <p>Trusted referral partner for doctors.</p>
+        </div>
+        <div class="bk-why__row">
+          <b>Healthcare Expertise</b>
+          <p>Specialist accountants for the medical sector.</p>
+        </div>
+        <div class="bk-why__row">
+          <b>Cloud-Driven Approach</b>
+          <p>Cloud accounting makes it easier to access your financial records, share information securely and monitor your business performance. The accuracy and completeness of your reports depend on the records available and the agreed bookkeeping frequency.</p>
+        </div>
+        <div class="bk-why__row">
+          <b>Dedicated Support</b>
+          <p>A personal accountant who understands your needs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Talk to us about bookkeeping" %}
+    {% set form_intro = "Tell us roughly how many transactions your practice has each month and we will quote a fixed monthly fee." %}
+    {% set services = [
+      ("bookkeeping-and-cloud-accounting", "Bookkeeping and cloud accounting"),
+      ("switching-software", "Switching software"),
+      ("vat-and-partial-exemption", "VAT and partial exemption"),
+      ("management-accounts", "Management accounts"),
+      ("other", "Other"),
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div>
+      <div class="contact-card">
+        <div class="contact-card__row">
+          <span class="contact-card__icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          </span>
+          <span>
+            <span class="contact-card__label">Phone</span>
+            <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+          </span>
+        </div>
+        <div class="contact-card__row">
+          <span class="contact-card__icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          </span>
+          <span>
+            <span class="contact-card__label">Address</span>
+            <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+          </span>
+        </div>
+        <div class="contact-card__row">
+          <span class="contact-card__icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          </span>
+          <span>
+            <span class="contact-card__label">Email</span>
+            <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+          </span>
+        </div>
+      </div>
+
+      <figure class="contact-card__mapimg">
+        <img src="/assets/img/contact-map.webp" alt="Map showing 8 Station Parade, Wanstead, London E11 1QF" width="806" height="452" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+{% endblock %}

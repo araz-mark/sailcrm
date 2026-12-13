@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/sectors/">Sectors</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Property Business</span>
+      </nav>
+      <p class="page-hero__eyebrow">Property accountants</p>
+      <h1 class="page-hero__title" id="page-title">Property Accountants for Landlords and Developers</h1>
+      <p class="page-hero__lede">Whether you let one flat or run a property company, we prepare your rental accounts and tax returns, plan for capital gains tax when you sell and advise whether to hold property personally or through a limited company.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Introduction ---------------------------------------------------- -->
+<section class="section" aria-labelledby="intro-title">
+  <div class="wrap two-col two-col--intro">
+    <figure class="media-quote">
+      <img src="/assets/img/property-business.webp" width="790" height="638" alt="A business adviser holding a stylised model of a city skyline with a property development chart" loading="lazy" decoding="async">
+      <figcaption class="media-quote__card media-quote__card--foot">
+        <p>Landlords, developers and construction businesses.</p>
+        <span>Property specialists</span>
+      </figcaption>
+    </figure>
+
+    <div>
+      <p class="eyebrow">Landlords and property companies</p>
+      <h2 class="h2" id="intro-title">Specialist <span class="accent">property accountants and tax advisers</span></h2>
+      <div class="copy">
+        <p class="lead">Property tax rules change often: mortgage interest relief for individual landlords, capital gains tax reporting deadlines, Stamp Duty Land Tax and Making Tax Digital for landlords. Many of our healthcare clients also own property, so we look at the whole picture.</p>
+      </div>
+      <div class="cross-cols__links">
+        <a class="cross-link" href="/services/tax-returns/">Tax returns &rarr;</a>
+        <a class="cross-link" href="/sector/small-and-growing-business/">Small &amp; growing business &rarr;</a>
+      </div>
+      <div class="page-hero__actions">
+        <a class="btn btn--ink" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--light" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our services ---------------------------------------------------- -->
+<section class="section section--mist" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Our services</p>
+        <h2 class="h2" id="services-title">Tax and accounting <span class="accent">across the property sector</span></h2>
+      </div>
+    </div>
+
+    <div class="service-grid service-grid--two">
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6"/><path d="M6.5 10.5V20h11v-9.5"/><path d="M10.5 20v-5h3v5"/></svg>
+        </span>
+        <h3>Services for Residential Landlords</h3>
+        <ul class="tick-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Rental accounts and Self Assessment</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Allowable expenses and mortgage interest relief</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Making Tax Digital for property income</span></li>
+        </ul>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V6h8v14"/><path d="M11 20V10h6v10"/><path d="M17 14h4v6"/><path d="M6 9h2M6 13h2M14 13h1M14 16h1"/></svg>
+        </span>
+        <h3>Services for Commercial Landlords</h3>
+        <ul class="tick-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Rental accounts</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>VAT and the option to tax</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Lease premium calculations</span></li>
+        </ul>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/></svg>
+        </span>
+        <h3>Services for Property Developers</h3>
+        <ul class="tick-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Company accounts and corporation tax</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>VAT on new builds and conversions</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Project cash flow</span></li>
+        </ul>
+      </article>
+
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16"/><path d="M8 17V9l4-3 4 3v8"/><path d="M4 20h16"/><path d="M10 12h4"/></svg>
+        </span>
+        <h3>Services for Construction Industry</h3>
+        <ul class="tick-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Construction Industry Scheme (CIS) registration</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Monthly returns</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg><span>Subcontractor deduction refunds</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Ownership structure ---------------------------------------------- -->
+<section class="section" id="ownership" aria-labelledby="ownership-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Personal or company ownership</p>
+        <h2 class="h2" id="ownership-title">Should You Hold Property Personally or Through a Limited Company?</h2>
+      </div>
+    </div>
+
+    <div class="copy-stack">
+      <p>The most appropriate ownership structure depends on your existing property portfolio, borrowing arrangements, personal tax position, investment strategy and plans for accessing rental profits.</p>
+      <p>We help you understand the potential implications of Income Tax, Corporation Tax, finance cost restrictions, Capital Gains Tax, property transaction taxes and extracting funds from a company.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Property transaction taxes --------------------------------------- -->
+<section class="section section--mist" id="property-taxes" aria-labelledby="property-taxes-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text section-head__text--wide">
+        <p class="eyebrow">England, Scotland and Wales</p>
+        <h2 class="h2" id="property-taxes-title">Property transaction taxes <span class="accent">across the UK</span></h2>
+      </div>
+    </div>
+
+    <div class="legal-tablewrap">
+      <table class="legal-table">
+        <thead>
+          <tr><th scope="col">Location</th><th scope="col">Relevant property transaction tax</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>England and Northern Ireland</td>
+            <td>Stamp Duty Land Tax (SDLT)</td>
+          </tr>
+          <tr>
+            <td>Scotland</td>
+            <td>Land and Buildings Transaction Tax (LBTT)</td>
+          </tr>
+          <tr>
+            <td>Wales</td>
+            <td>Land Transaction Tax (LTT)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Healthcare property ----------------------------------------------- -->
+<section class="section" id="healthcare-property" aria-labelledby="healthcare-property-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Healthcare professionals</p>
+        <h2 class="h2" id="healthcare-property-title">Property Tax Support for Healthcare Professionals</h2>
+      </div>
+    </div>
+
+    <div class="copy-stack">
+      <p>Many healthcare professionals own rental properties, surgery premises or other commercial investments alongside their clinical income. We consider how property income and ownership arrangements interact with your wider personal and business tax position.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Answers from our specialist accountants for property business</p>
+      <h2 class="h2" id="faq-title">Property tax questions</h2>
+      <p>Here are the questions landlords, investors and developers ask us most.</p>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>What accounting services does a property business need?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Annual accounts and tax returns, plus bookkeeping for rent and costs. Developers and larger landlords often also need VAT, CIS and company accounts.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do I need an accountant for my property business in the UK?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>It is not compulsory, but property tax rules are complex. An accountant makes sure you claim every allowable cost and report sales correctly.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How can SIAL Accountants help with VAT on property transactions?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Commercial property transactions may involve VAT exemption, an option to tax, taxable supplies or other specialist VAT arrangements. We review the specific transaction and ownership arrangements to establish the appropriate treatment.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What should I know about tax for landlords in the UK?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Rental profit is taxed as income. Individual residential landlords are generally subject to restrictions on tax relief for residential property finance costs. Rather than deducting qualifying finance costs in full from rental income, relief is generally provided through a basic-rate tax reduction, subject to statutory limits and conditions. Different rules may apply to property businesses operating through limited companies.</p>
+        <p>UK-resident individuals generally need to report disposals of UK residential property and pay any Capital Gains Tax due within 60 days of completion, where the applicable reporting requirements are met. Non-UK residents may have wider reporting obligations, including disposals where no tax is payable.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How can I minimise tax on my property portfolio?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>By claiming all allowable costs, using joint ownership where it suits, timing disposals and reviewing whether a limited company is right for future purchases.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What are the most common property tax deductions available?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Letting agent and management fees, repairs and maintenance, insurance, ground rent and service charges, accountancy fees and the cost of replacing furnishings in furnished lets.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section section--mist" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set practice_label = "Property business name" %}
+    {% set form_title = "Speak to a property accountant" %}
+    {% set form_intro = "Tell us how many properties you own and how they are held, and we will quote a fixed fee." %}
+    {% set services = [
+      ("residential-lettings", "Residential lettings"),
+      ("commercial-property", "Commercial property"),
+      ("property-development", "Property development"),
+      ("construction-and-cis", "Construction and CIS"),
+      ("capital-gains-tax", "Capital gains tax"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <a class="contact-card__mapimg" href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF" aria-label="Open our Wanstead office in Google Maps">
+        <img src="/assets/img/contact-map.webp" width="806" height="452" alt="Map showing the SIAL Accountants office at 8 Station Parade, Wanstead, London E11 1QF" loading="lazy" decoding="async">
+      </a>
+      <p class="copy contact-card__map"><a href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">8 Station Parade, Wanstead &mdash; open in Google Maps &rarr;</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

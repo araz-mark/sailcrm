@@ -1,0 +1,136 @@
+{
+  "permanent": {
+    "Company pages": {
+      "/about-us": "/about/",
+      "/about-us-new": "/about/",
+      "/contact-us": "/contact/",
+      "/our-team": "/team/",
+      "/medical-accountants/team": "/team/",
+      "/medical-accountants/core-values": "/core-values/",
+      "/our-awards": "/awards/",
+      "/medical-accountants/awards": "/awards/",
+      "/medical-accountants/awards/avn-practice-differentiation-award": "/awards/avn-practice-differentiation-award/",
+      "/avn-practice-differentiation-award-2024": "/awards/avn-practice-differentiation-award/",
+      "/medical-accountants/awards/avn-inspiring-accountants": "/avn-inspiring-accountants-award-2023/",
+      "/privacy-policy": "/privacy/",
+      "/cookie-policy": "/cookies/"
+    },
+    "Main category hubs": {
+      "/services": "/sectors/",
+      "/healthcare-accounting": "/healthcare-accountants/",
+      "/healthcare-services": "/healthcare-accountants/",
+      "/services/medical-accountants-for-doctors": "/medical-accountants/",
+      "/services/dental-accountants": "/dental-accountants/"
+    },
+    "Medical sector": {
+      "/services/gp-partners": "/sector/gp-partners/",
+      "/services/gp-practices": "/sector/gp-practices/",
+      "/services/salaried-gps": "/sector/salaried-gps/",
+      "/services/accountants-for-locum-doctors": "/sector/accountants-for-locum-doctors/",
+      "/services/salaried-gps-and-locums": "/sector/accountants-for-locum-doctors/",
+      "/services/accountant-for-hospital-consultants": "/sector/accountant-for-hospital-consultants/",
+      "/services/private-consultants": "/sector/private-consultants/",
+      "/services/accountants-for-trainee-doctors": "/sector/accountants-for-trainee-doctors/",
+      "/services/primary-care-networks": "/sector/primary-care-networks/",
+      "/services/tax-returns-for-medical-doctors": "/services/tax-returns/",
+      "/gp-partners": "/sector/gp-partners/",
+      "/gp-practices": "/sector/gp-practices/",
+      "/g-practice-accounts": "/sector/gp-practices/",
+      "/salaried-gps": "/sector/salaried-gps/",
+      "/locum-gps": "/sector/accountants-for-locum-doctors/",
+      "/nhs-consultants": "/sector/accountant-for-hospital-consultants/",
+      "/private-consultants": "/sector/private-consultants/",
+      "/medical-registrars": "/sector/accountants-for-trainee-doctors/",
+      "/primary-care-networks": "/sector/primary-care-networks/",
+      "/superannuation-pensions": "/services/nhs-pension-services/",
+      "/mccloud-remedy": "/services/mccloud-remedy/",
+      "/hmrc-vat-changes-locum-doctors": "/hmrc-locum-doctors-vat-2026/"
+    },
+    "Dental sector": {
+      "/services/dental-practices": "/sector/dental-practices/",
+      "/services/dental-associates": "/sector/dental-associates/",
+      "/services/salaried-dentists": "/sector/salaried-dentists/",
+      "/services/locum-dentists": "/sector/locum-dentists/",
+      "/services/dental-hygienists": "/sector/dental-hygienists/",
+      "/services/dental-groups": "/sector/dental-groups/",
+      "/services/accountants-for-dental-practices": "/sector/dental-practices/",
+      "/services/accountants-for-dental-associates": "/sector/dental-associates/",
+      "/services/salaried-dentist-accountants": "/sector/salaried-dentists/",
+      "/services/locum-dentist-accountants": "/sector/locum-dentists/",
+      "/services/dental-hygienists-accountants": "/sector/dental-hygienists/",
+      "/services/accountants-for-dental-groups": "/sector/dental-groups/",
+      "/dentists": "/sector/dental-practices/",
+      "/dental-associates": "/sector/dental-associates/",
+      "/salaried-dentists": "/sector/salaried-dentists/",
+      "/locum-dentists": "/sector/locum-dentists/",
+      "/dental-hygienists": "/sector/dental-hygienists/",
+      "/dental-groups": "/sector/dental-groups/",
+      "/vat-for-dental-practices": "/vat-for-dentists/",
+      "/self-employed-dentist-tax-return-guide": "/self-assessment-tax-returns-for-dentists/",
+      "/dental-updates": "/insights/"
+    },
+    "Pharmacy sector": {
+      "/services/pharmacists": "/sector/pharmacists/",
+      "/services/locum-pharmacist": "/sector/locum-pharmacist/",
+      "/pharmacists": "/sector/pharmacists/",
+      "/locum-pharmacists": "/sector/locum-pharmacist/"
+    },
+    "Optical sector": {
+      "/services/accountants-for-opticians": "/sector/accountants-for-opticians/",
+      "/services/locum-optom": "/sector/locum-optom/",
+      "/opticians": "/sector/accountants-for-opticians/",
+      "/locum-optometrists": "/sector/locum-optom/",
+      "/vat": "/services/vat-for-opticians/"
+    },
+    "Business sector": {
+      "/services/small-and-growing-business": "/sector/small-and-growing-business/",
+      "/services/property-business": "/sector/property-business/",
+      "/small-business": "/sector/small-and-growing-business/",
+      "/property-business": "/sector/property-business/"
+    },
+    "Accounting services": {
+      "/tax-returns": "/services/tax-returns/",
+      "/bookkeeping": "/services/bookkeeping/"
+    },
+    "Removed or merged articles": {
+      "/happy-new-year-2025": "/insights/",
+      "/visual-or-text": "/"
+    },
+    "Articles moved off /blog/": {
+      "/blog/2024-autumn-budget-for-healthcare-professionals": "/2024-autumn-budget-for-healthcare-professionals/",
+      "/blog/a-guide-to-the-autumn-statement-2023": "/a-guide-to-the-autumn-statement-2023/",
+      "/blog/autumn-budget-2026-dentists": "/autumn-budget-2026-dentists/",
+      "/blog/autumn-budget-2026-gps-nhs-doctors": "/autumn-budget-2026-gps-nhs-doctors/",
+      "/blog/autumn-budget-2026-opticians-optometrists": "/autumn-budget-2026-opticians-optometrists/",
+      "/blog/autumn-budget-2026-pharmacists": "/autumn-budget-2026-pharmacists/",
+      "/blog/business-coaching-for-independent-optical-practices": "/business-coaching-for-independent-optical-practices/",
+      "/blog/companies-house-identity-verification-for-healthcare-professionals": "/companies-house-identity-verification-for-healthcare-professionals/",
+      "/blog/comprehensive-accounting-services-for-pharmacies": "/comprehensive-accounting-services-for-pharmacies/",
+      "/blog/financial-expertise-for-dentists": "/financial-expertise-for-dentists/",
+      "/blog/financial-wellbeing-for-doctors": "/financial-wellbeing-for-doctors/",
+      "/blog/gp-practice-accounts": "/gp-practice-accounts/",
+      "/blog/hmrc-locum-doctors-vat-2026": "/hmrc-locum-doctors-vat-2026/",
+      "/blog/how-to-start-and-run-a-successful-optical-practice": "/how-to-start-and-run-a-successful-optical-practice/",
+      "/blog/self-assessment-tax-returns-for-dental-associates": "/self-assessment-tax-returns-for-dental-associates/",
+      "/blog/self-assessment-tax-returns-for-dentists": "/self-assessment-tax-returns-for-dentists/",
+      "/blog/self-assessment-tax-returns-for-doctors": "/self-assessment-tax-returns-for-doctors/",
+      "/blog/self-assessment-tax-returns-for-opticians": "/self-assessment-tax-returns-for-opticians/",
+      "/blog/self-assessment-tax-returns-for-pharmacists": "/self-assessment-tax-returns-for-pharmacists/",
+      "/blog/sial-accountants-wins-prestigious-avn-award-for-practice-differentiation": "/sial-accountants-wins-prestigious-avn-award-for-practice-differentiation/",
+      "/blog/tax-and-accounting-services-for-opticians": "/tax-and-accounting-services-for-opticians/",
+      "/blog/tax-solutions-for-locum-opticians": "/tax-solutions-for-locum-opticians/",
+      "/blog/tax-solutions-for-pharmacists": "/tax-solutions-for-pharmacists/",
+      "/blog/taxation-for-locum-doctors": "/taxation-for-locum-doctors/",
+      "/blog/taxation-services-for-dentists": "/taxation-services-for-dentists/",
+      "/blog/type-1-pension-certificate": "/type-1-pension-certificate/",
+      "/blog/type-2-self-assessment-for-gps": "/type-2-self-assessment-for-gps/",
+      "/blog/type-2-self-assessment-nhs-pension-gps": "/type-2-self-assessment-nhs-pension-gps/",
+      "/blog/vat-for-dentists": "/vat-for-dentists/",
+      "/blog/vat-locum-doctors-hmrc-update-2025": "/vat-locum-doctors-hmrc-update-2025/",
+      "/blog/vat-services-for-opticians": "/vat-services-for-opticians/"
+    }
+  },
+  "temporary": {
+    "/get-a-quote": "/contact/"
+  }
+}

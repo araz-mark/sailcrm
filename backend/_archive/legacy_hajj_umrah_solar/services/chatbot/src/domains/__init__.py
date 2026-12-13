@@ -1,0 +1,1 @@
+"""Lead-type workflow registration."""

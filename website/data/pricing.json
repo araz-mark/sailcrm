@@ -1,0 +1,84 @@
+{
+  "_comment": [
+    "The published fee schedule, in one place. This is the only file a fee change touches.",
+    "build_site.py renders these numbers into the visible page AND into the markup that",
+    "quote.js reads, so the browser never downloads a second copy and can never disagree",
+    "with the page. Nothing here is duplicated in JavaScript or in the templates.",
+    "Figures below are the placeholder schedule from the design mock-up: replace the",
+    "amounts with the signed-off published prices before go-live, then raise 'version'",
+    "so an estimate can always be traced back to the fee list it was built from.",
+    "A package's 'includes' array names the add-ons bundled into its price: the page",
+    "ticks those rows, locks them and adds nothing for them. This mapping is",
+    "illustrative and has to be settled alongside the real fee schedule."
+  ],
+  "version": "2026.12.1",
+  "effective_from": "2026-12-11",
+  "currency": "GBP",
+  "vat_rate": 20,
+  "vat_note": "All prices exclude VAT. VAT is added at 20% where it applies.",
+  "estimate_note": "This is an estimate based on our published prices. Your exact fee is confirmed in writing before any work begins.",
+  "default_group": "medical",
+  "default_profession": "gp-practice",
+  "default_package": "silver",
+  "packages": [
+    {
+      "id": "basic",
+      "name": "Basic",
+      "price": 350,
+      "summary": "Essential accounting support",
+      "includes": []
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "price": 550,
+      "summary": "Extended support for your practice",
+      "includes": ["nhs-pension-certificate", "self-assessment"]
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "price": 750,
+      "summary": "Comprehensive support and insights",
+      "includes": ["nhs-pension-certificate", "self-assessment", "vat-returns"]
+    }
+  ],
+  "addons": [
+    {
+      "id": "nhs-pension-certificate",
+      "name": "NHS Pension Certificates (Type 1)",
+      "price": 95,
+      "groups": ["medical"]
+    },
+    {
+      "id": "mccloud-remedy",
+      "name": "McCloud Remedy Review",
+      "price": 180,
+      "groups": ["medical"]
+    },
+    {
+      "id": "pcse-liaison",
+      "name": "PCSE / NHSE Liaison",
+      "price": 100,
+      "groups": ["medical", "dental"]
+    },
+    {
+      "id": "payroll",
+      "name": "Payroll and pension administration",
+      "price": 200,
+      "groups": ["medical", "dental", "opticians", "pharmacists", "sme"]
+    },
+    {
+      "id": "self-assessment",
+      "name": "Self Assessment tax return",
+      "price": 150,
+      "groups": ["medical", "dental", "opticians", "pharmacists", "sme"]
+    },
+    {
+      "id": "vat-returns",
+      "name": "VAT returns",
+      "price": 250,
+      "groups": ["medical", "dental", "opticians", "pharmacists", "sme"]
+    }
+  ]
+}

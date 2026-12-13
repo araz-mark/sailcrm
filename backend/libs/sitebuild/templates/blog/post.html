@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <!-- Article --------------------------------------------------------- -->
+    <article>
+{% if post.toc %}
+      <section class="post-hero" aria-labelledby="post-title">
+        <div class="wrap">
+          <div class="post-hero__inner">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="/">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="/insights/">Insights</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{{ post.category or 'Article' }}</span>
+            </nav>
+{% if post.category %}
+            <p class="post-hero__pill">{{ post.category }}</p>
+{% endif %}
+            <h1 id="post-title">{{ post.title }}</h1>
+
+            <div class="post-hero__foot">
+              <p class="post-hero__meta">
+                <span>{{ post.date|human_date }}</span>
+{% if post.reading_time %}
+                <i aria-hidden="true"></i>
+                <span>{{ post.reading_time }} min read</span>
+{% endif %}
+{% if post.author %}
+                <i aria-hidden="true"></i>
+                <span>Written by {{ post.author }}</span>
+{% endif %}
+              </p>
+
+              <div class="post-share">
+                <span class="post-share__label">Share this article</span>
+                <div class="post-share__links">
+                  <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.canonical|urlencode }}" rel="noopener">Facebook</a>
+                  <a href="https://x.com/intent/post?url={{ page.canonical|urlencode }}" rel="noopener">X</a>
+                  <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.canonical|urlencode }}" rel="noopener">LinkedIn</a>
+                  <a href="mailto:?subject={{ post.title|urlencode }}&amp;body={{ page.canonical|urlencode }}">Email</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="post-toc-title">
+        <div class="wrap post-layout">
+          <nav class="post-toc" aria-label="In this article">
+            <p class="post-toc__label" id="post-toc-title">In this article</p>
+            <ol>
+{% for item in post.toc %}
+              <li><a href="#{{ item.id }}">{{ item.label }}</a></li>
+{% endfor %}
+            </ol>
+          </nav>
+
+          <div class="post-body">
+{{ post.content_html|safe }}
+          </div>
+        </div>
+      </section>
+{% if post.related %}
+      <section class="section section--mist post-related" aria-labelledby="related-title">
+        <div class="wrap">
+          <div class="post-related__head">
+            <h2 class="h2 h2--sm" id="related-title">Related articles</h2>
+          </div>
+
+          <div class="art-cards">
+{% for item in post.related %}
+            <article class="art-card post-card">
+              <div class="art-card__art{% if item.teal %} post-card__art--teal{% endif %}">
+                <svg viewBox="0 0 300 160" fill="none" aria-hidden="true">
+                  <circle cx="72" cy="80" r="34" stroke="{% if item.teal %}#ffffff{% else %}#38c2cb{% endif %}" stroke-width="6"/>
+                  <circle cx="72" cy="80" r="13" fill="{% if item.teal %}#ffffff{% else %}#38c2cb{% endif %}"/>
+                  <path d="M150 68h92M150 92h64" stroke="{% if item.teal %}#005f6b{% else %}#5b7591{% endif %}" stroke-width="8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="art-card__body">
+                <p class="post-card__meta{% if item.teal %} post-card__meta--stack{% endif %}"><span>{{ item.sector }}</span>{{ item.date|human_date }}</p>
+                <h3><a href="{{ item.href }}">{{ item.title }}</a></h3>
+                <a class="arrow-link" href="{{ item.href }}">Read article <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+{% endfor %}
+          </div>
+
+          <p class="mt-36"><a class="arrow-link" href="/insights/">All insights <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+      </section>
+{% endif %}
+{% else %}
+      <section class="page-hero" aria-labelledby="post-title">
+        <div class="wrap page-hero__inner">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="/">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="/insights/">Insights</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{{ post.title }}</span>
+            </nav>
+            <h1 class="page-hero__title" id="post-title">{% if post.category %}<span class="page-hero__eyebrow">{{ post.category }}</span>{% endif %}{{ post.title }}</h1>
+{% if post.summary %}
+            <p class="page-hero__sub">{{ post.summary }}</p>
+{% endif %}
+            <p class="post-meta">
+              <span>{{ post.date|human_date }}</span>
+{% if post.author %}
+              <span>By {{ post.author }}</span>
+{% endif %}
+{% if post.reading_time %}
+              <span>{{ post.reading_time }} min read</span>
+{% endif %}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="copy prose">
+{{ post.content_html|safe }}
+          </div>
+        </div>
+      </section>
+{% endif %}
+
+      <section class="section section--mist" aria-labelledby="post-cta-title">
+        <div class="wrap intro-split">
+          <p class="eyebrow">Next step</p>
+          <h2 class="h2" id="post-cta-title">Questions about your own position?</h2>
+          <div class="intro-split__body">
+            <p>Discuss your query online with a specialist accountant who already understands how
+              healthcare income is paid, taxed and pensioned.</p>
+            <div class="page-hero__actions">
+              <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query</a>
+              <a class="btn btn--outline" href="/contact/">Send an enquiry</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <a class="arrow-link" href="/insights/">All insights <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </section>
+    </article>
+{% endblock %}

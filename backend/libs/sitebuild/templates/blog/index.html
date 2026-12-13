@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <!-- Insights index -------------------------------------------------- -->
+    <section class="page-hero" aria-labelledby="blog-title">
+      <div class="wrap page-hero__inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Insights</span>
+          </nav>
+          <h1 class="page-hero__title" id="blog-title"><span class="page-hero__eyebrow">Insights</span>Guides for healthcare finances</h1>
+          <p class="page-hero__sub">Practical guides on tax, NHS pensions, VAT and the deadlines that catch people out.</p>
+          <div class="page-hero__actions">
+            <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query</a>
+            <a class="btn btn--outline" href="/contact/">Ask a question</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="latest-title">
+      <div class="wrap">
+{% if posts %}
+        <div class="section-head">
+          <div class="section-head__text">
+            <p class="eyebrow">Latest</p>
+            <h2 class="h2" id="latest-title">All guides</h2>
+          </div>
+        </div>
+        <ul class="article-list">
+{% for post in posts %}
+          <li>
+            <a href="/{{ post.slug }}/">
+              <span class="article-list__title">{% if post.category %}<span class="pill">{{ post.category }}</span>{% endif %}{{ post.title }}</span>
+              <span class="article-list__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+{% endfor %}
+        </ul>
+{% else %}
+        <div class="section-head">
+          <div class="section-head__text">
+            <p class="eyebrow">Coming soon</p>
+            <h2 class="h2" id="latest-title">Our guides are on the way</h2>
+          </div>
+        </div>
+        <p>We are moving our tax and NHS pension guides onto the new site. In the meantime,
+          <a href="/contact/">send us a question</a> or call <a href="{{ site.phone.href }}">{{ site.phone.display }}</a>.</p>
+{% endif %}
+      </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/sectors/">Sectors</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Small &amp; Growing Business</span>
+      </nav>
+      <p class="page-hero__eyebrow">Small &amp; growing business</p>
+      <h1 class="page-hero__title" id="page-title">Accountants for Small and Growing Businesses</h1>
+      <p class="page-hero__lede">From your first set of accounts to your first employees, we handle the tax, VAT, payroll and bookkeeping and give you clear figures to plan with, so you can spend your time growing the business.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Introduction ---------------------------------------------------- -->
+<section class="section" aria-labelledby="intro-title">
+  <div class="wrap two-col two-col--intro">
+    <figure class="media-quote">
+      <img src="/assets/img/small-business.webp" width="790" height="638" alt="The owner of a small retail business standing behind his desk with a laptop and stock on the shelves" loading="lazy" decoding="async">
+      <figcaption class="media-quote__card media-quote__card--foot">
+        <p>Sole traders, limited companies, partnerships and LLPs.</p>
+        <span>Every business structure</span>
+      </figcaption>
+    </figure>
+
+    <div>
+      <h2 class="h2" id="intro-title">Focus on <span class="accent">growth, not paperwork</span></h2>
+      <div class="copy">
+        <p class="lead">We act for sole traders, partnerships and limited companies. We file your accounts and returns on time, set up cloud software so your books stay current, and meet with you regularly to look at cash flow, pricing and the next step for the business.</p>
+      </div>
+      <div class="page-hero__actions">
+        <a class="btn btn--ink" href="{{ site.booking.url }}" data-booking-open>Discuss your query</a>
+        <a class="btn btn--light" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our services ---------------------------------------------------- -->
+<section class="section section--mist" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Our services</p>
+        <h2 class="h2" id="services-title">What we do for <span class="accent">small businesses</span></h2>
+      </div>
+    </div>
+
+    <div class="service-grid service-grid--three">
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+        </span>
+        <h3>Accounts and tax returns</h3>
+        <p>Statutory and Companies House accounts, Corporation Tax returns, director remuneration, dividend planning and directors&rsquo; Self Assessment.</p>
+      </article>
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M5 19L19 5"/></svg>
+        </span>
+        <h3>VAT</h3>
+        <p>We monitor your taxable turnover to identify when compulsory registration may be required, whether voluntary registration could help, and which scheme and Making Tax Digital returns apply.</p>
+      </article>
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M17 8h4M19 6v4"/></svg>
+        </span>
+        <h3>Payroll</h3>
+        <p>Monthly payroll, pension auto-enrolment and RTI for your team.</p>
+      </article>
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a3.5 3.5 0 0 0 .3-6.99A5.5 5.5 0 0 0 6.6 10.1 4 4 0 0 0 7 18z"/></svg>
+        </span>
+        <h3>Cloud bookkeeping</h3>
+        <p>Xero, QuickBooks or Sage set up and kept up to date.</p>
+      </article>
+      <article class="svc-card">
+        <span class="svc-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg>
+        </span>
+        <h3>Growth advice</h3>
+        <p>Company formation, management accounts, cash flow forecasting and the right structure as you grow.</p>
+      </article>
+    </div>
+
+    <p class="copy mt-20">Related services: <a href="/services/bookkeeping/">Bookkeeping</a> &middot; <a href="/services/tax-returns/">Tax returns</a> &middot; <a href="/sector/property-business/">Property business</a></p>
+
+    <div class="chip-bar">
+      <span class="chip-bar__label">Software we work with</span>
+      <a class="chip" href="#enquiry">QuickBooks</a>
+      <a class="chip" href="#enquiry">Xero</a>
+      <a class="chip" href="#enquiry">Sage</a>
+      <span class="chip-bar__note">We&rsquo;ll recommend the right fit for you.</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Answers from our specialist accountants for small &amp; growing business</p>
+      <h2 class="h2" id="faq-title">Small business accounting questions</h2>
+      <p>Choosing the right, specialised accountant for your business is an important task. Here are the questions business owners ask us most.</p>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>What accounting services does a small business need?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>At a minimum, annual accounts and tax returns. Most growing businesses also need bookkeeping, VAT returns once registered, and payroll when they take on staff.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How can an accountant help with business growth strategy?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>By turning your figures into forecasts, showing which products or clients are most profitable, and planning cash and tax before you invest or hire.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What financial documents should small businesses maintain?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Sales and purchase invoices, bank statements, receipts, payroll records and VAT records, kept for at least six years.</p>
+        <p>Record-keeping requirements depend on your business structure and tax obligations. Limited companies, sole traders, VAT-registered businesses and employers may be subject to different statutory record retention periods. We help you understand which requirements apply to your business.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How often should small businesses review their financials?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Monthly is ideal; quarterly at the least. Regular reviews show problems early and make year-end quicker.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What are the benefits of cloud accounting for small businesses?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Up-to-date figures at any time, bank feeds that save data entry, and easy sharing with your accountant.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How can an accountant assist with cash flow management?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>By forecasting cash in and out, planning tax payments, and advising on invoicing, credit terms and funding.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What accounting software do SIAL Accountants work with?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>We work with leading accounting software, including Xero, QuickBooks and Sage, and can help you select an appropriate solution for your business.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section section--mist" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to a small business accountant" %}
+    {% set form_intro = "Tell us about your business and we will suggest the right package and a fixed monthly fee." %}
+    {% set practice_label = "Business name" %}
+    {% set services = [
+      ("bookkeeping-and-vat", "Bookkeeping and VAT"),
+      ("payroll-and-pensions", "Payroll and pensions"),
+      ("annual-accounts", "Annual accounts"),
+      ("tax-returns-and-planning", "Tax returns and planning"),
+      ("management-accounts-and-forecasting", "Management accounts and forecasting"),
+      ("starting-a-business", "Starting a business"),
+      ("other", "Other")
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <a class="contact-card__mapimg" href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF" aria-label="Open our Wanstead office in Google Maps">
+        <img src="/assets/img/contact-map.webp" width="806" height="452" alt="Map showing the SIAL Accountants office at 8 Station Parade, Wanstead, London E11 1QF" loading="lazy" decoding="async">
+      </a>
+      <p class="copy contact-card__map"><a href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">8 Station Parade, Wanstead &mdash; open in Google Maps &rarr;</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

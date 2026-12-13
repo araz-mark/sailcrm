@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/medical-accountants/">Medical Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Primary Care Networks</span>
+      </nav>
+      <p class="page-hero__eyebrow">Medical accountants</p>
+      <h1 class="page-hero__title" id="page-title">Accountants for Primary Care Networks</h1>
+      <p class="page-hero__lede">Managing the finances of a Primary Care Network requires specialist knowledge of NHS funding, financial reporting, shared staffing arrangements and the responsibilities of member practices. Our experienced medical accounting team helps PCNs, GP federations and member practices manage their financial arrangements, maintain transparency and make informed decisions about the resources available to them.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- Credentials ----------------------------------------------------- -->
+{% include "partials/_proof.html" %}
+
+<!-- Introduction ---------------------------------------------------- -->
+<section class="section" aria-labelledby="intro-title">
+  <div class="wrap two-col two-col--intro">
+    <div>
+      <p class="eyebrow">Primary care networks</p>
+      <h2 class="h2" id="intro-title">Specialist accounting for PCNs, their practices and PCN companies</h2>
+      <p class="copy mt-20">PCN funding may be received through a nominated payee, lead practice, federation or other appropriate organisational arrangement. Funds are used to deliver contracted services, support eligible staffing costs and meet other network commitments.</p>
+      <p class="copy mt-20">The treatment of remaining funds depends on the relevant funding conditions, contractual obligations and agreements between member practices.</p>
+    </div>
+
+    <figure class="pen-art">
+      <svg viewBox="0 0 420 300" role="img" aria-label="A central PCN hub connected to five member practices">
+        <g stroke="rgba(255,255,255,0.38)" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round">
+          <line x1="210" y1="150" x2="210" y2="54"/>
+          <line x1="210" y1="150" x2="98" y2="106"/>
+          <line x1="210" y1="150" x2="322" y2="106"/>
+          <line x1="210" y1="150" x2="122" y2="238"/>
+          <line x1="210" y1="150" x2="298" y2="238"/>
+        </g>
+        <circle cx="210" cy="150" r="38" fill="#38c2cb"/>
+        <text x="210" y="156" text-anchor="middle" font-family="Poppins, Inter, sans-serif" font-size="16" font-weight="600" fill="#002352">PCN</text>
+        <g fill="#ffffff">
+          <circle cx="210" cy="54" r="20"/>
+          <circle cx="98" cy="106" r="20"/>
+          <circle cx="322" cy="106" r="20"/>
+          <circle cx="122" cy="238" r="20"/>
+          <circle cx="298" cy="238" r="20"/>
+        </g>
+        <g stroke="#002352" stroke-width="2" stroke-linecap="round">
+          <path d="M210 46v16M202 54h16"/>
+          <path d="M98 98v16M90 106h16"/>
+          <path d="M322 98v16M314 106h16"/>
+          <path d="M122 230v16M114 238h16"/>
+          <path d="M298 230v16M290 238h16"/>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- Our services ---------------------------------------------------- -->
+<section class="section section--mist" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Our services</p>
+        <h2 class="h2" id="services-title">Our services for Primary Care Networks (PCNs)</h2>
+      </div>
+    </div>
+
+    <div class="pcn-cards">
+      <article class="pcn-card pcn-card--wide">
+        <span class="pcn-card__icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg>
+        </span>
+        <h3>Pooled Budget Management</h3>
+        <p>Income and expenditure records for PCN funding, ARRS claims and network costs, with reports the clinical director and member practices can follow.</p>
+      </article>
+
+      <article class="pcn-card">
+        <span class="pcn-card__icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+        </span>
+        <h3>Tax Planning and Compliance</h3>
+        <p>A review of VAT where staff or services are shared between practices or supplied through a PCN company, one of the most common PCN risks, plus company accounts and tax for PCN companies and federations.</p>
+      </article>
+
+      <article class="pcn-card">
+        <span class="pcn-card__icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.2"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16.5 4.2a3.2 3.2 0 0 1 0 5.6"/></svg>
+        </span>
+        <h3>Payroll and Staff Cost Management</h3>
+        <p>Payroll for ARRS and other network staff, and clear recharges between the employing practice or company and the other member practices.</p>
+      </article>
+
+      <article class="pcn-card">
+        <span class="pcn-card__icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </span>
+        <h3>Financial Benchmarking for PCNs</h3>
+        <p>A consistent treatment of PCN income and costs in each member practice&rsquo;s accounts, based on the underlying agreements, so partners&rsquo; profits and superannuation are recorded correctly and practices can be compared fairly. <a href="/sector/gp-practices/">GP practice accountants &rarr;</a></p>
+      </article>
+
+      <article class="pcn-card">
+        <span class="pcn-card__icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+        </span>
+        <h3>Strategic Planning and Advisory</h3>
+        <p>Under the Network Contract Directed Enhanced Service (DES), funding is paid to the PCN&rsquo;s nominated payee. Whether staff such as clinical pharmacists, physician associates and social prescribers are employed by one practice, a PCN company or a federation affects VAT, payroll and recharges. We help you choose a model and record it consistently.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Why SIAL --------------------------------------------------------- -->
+<section class="section section--navy" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Why SIAL</p>
+        <h2 class="h2" id="why-title">Why PCNs choose SIAL Accountants</h2>
+      </div>
+    </div>
+    <p class="copy pcn-measure">We also prepare practice accounts, partnership returns and partner pension certificates for GP practices. Where appropriate, we can support both the PCN and its member practices, subject to professional independence, confidentiality and conflict-of-interest considerations.</p>
+    <p class="mt-36"><a class="btn btn--primary" href="/sector/gp-practices/">GP practice accountants</a></p>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">Primary care networks</p>
+      <h2 class="h2" id="faq-title">PCN accounting questions</h2>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>Does a Primary Care Network need its own accounts?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>A PCN itself is usually not a separate legal entity, but its income and spending still need clear records. If the PCN operates through a company or federation, that entity must prepare its own statutory accounts.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How is PCN income shown in a practice&rsquo;s accounts?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>The accounting treatment of PCN income depends on the contractual arrangements and whether the nominated payee acts as principal or agent. We review the relevant agreements and transactions to establish how income, expenditure and outstanding balances should be recognised within each organisation&rsquo;s accounts.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do PCNs have VAT issues?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>They can. VAT treatment depends on the contractual arrangements between member practices, the identity of the employer, the nature of the services supplied and the relevant exemption conditions.</p>
+        <p>Recharging staff costs at cost does not automatically make a transaction VAT-exempt. We review your arrangements to establish the appropriate treatment and identify potential VAT risks.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What is ARRS?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>The Additional Roles Reimbursement Scheme supports eligible staffing costs under the applicable Network Contract DES arrangements. Eligibility, reimbursable costs and funding conditions depend on the relevant contract year and current NHS guidance.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can you act for the PCN and its member practices?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>We can support PCNs and their member practices where appropriate, subject to professional independence, confidentiality and conflict-of-interest considerations. This can help improve financial reporting and reconciliation between organisations while respecting the responsibilities owed to each client.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section section--mist" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to an accountant for your PCN" %}
+    {% set form_intro = "Tell us how your PCN is set up and who holds the funds, and we will suggest the next steps." %}
+    {% set services = [
+      ("pcn-accounts-and-pooled-budgets", "PCN accounts and pooled budgets"),
+      ("tax-and-vat-for-a-pcn", "Tax and VAT for a PCN"),
+      ("pcn-payroll-and-shared-staff", "PCN payroll and shared staff"),
+      ("pcn-benchmarking-and-planning", "PCN benchmarking and planning"),
+      ("other", "Other"),
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <a class="contact-card__mapimg" href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF" aria-label="Open our Wanstead office in Google Maps">
+        <img src="/assets/img/contact-map.webp" width="806" height="452" alt="Map showing the SIAL Accountants office at 8 Station Parade, Wanstead, London E11 1QF" loading="lazy" decoding="async">
+      </a>
+      <p class="copy contact-card__map"><a href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">8 Station Parade, Wanstead &mdash; open in Google Maps &rarr;</a></p>
+      <p class="copy mt-20"><a href="/medical-accountants/">&larr; Back to medical accountants</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

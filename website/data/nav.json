@@ -1,0 +1,217 @@
+{
+  "primary": [
+    {
+      "id": "mm-about",
+      "key": "about",
+      "label": "About Us",
+      "href": "/about/",
+      "section": "about",
+      "panel": {
+        "intro": {
+          "label": "About SIAL",
+          "text": "Award-winning specialist accountants providing accounting, tax and business advisory services to healthcare professionals across the UK.",
+          "links": [{ "label": "About us", "href": "/about/" }]
+        },
+        "columns": [
+          [
+            { "title": "About Us", "desc": "Who we are and how we work.", "href": "/about/" },
+            { "title": "Core Values", "desc": "What guides how we work with clients.", "href": "/core-values/" }
+          ],
+          [
+            { "title": "Meet The Team", "desc": "The people behind your accounts.", "href": "/team/" },
+            { "title": "Our Awards", "desc": "AVN Practice Differentiation Award 2024/25.", "href": "/awards/" }
+          ]
+        ],
+        "cta": {
+          "title": "Not sure where to start?",
+          "text": "Discuss your query online and we&rsquo;ll talk through what you need.",
+          "button": { "label": "Discuss your query online" },
+          "tel": { "label": "or call 0208 532 9999" }
+        }
+      }
+    },
+    {
+      "id": "mm-sectors",
+      "key": "sectors",
+      "label": "Sectors",
+      "href": "/sectors/",
+      "section": "sectors",
+      "panel": {
+        "intro": {
+          "label": "Sectors",
+          "text": "Specialist accounting for doctors, dentists, opticians, pharmacists and growing businesses.",
+          "links": [
+            { "label": "Medical accountants", "href": "/medical-accountants/" },
+            { "label": "Dental accountants", "href": "/dental-accountants/", "block": true },
+            { "label": "Healthcare services", "href": "/healthcare-accountants/", "block": true }
+          ]
+        },
+        "columns": [
+          [
+            {
+              "icon": "medical",
+              "title": "Medical",
+              "links": [
+                { "title": "GP Partners", "desc": "Partnership tax and Self Assessment.", "href": "/sector/gp-partners/" },
+                { "title": "GP Practices", "desc": "Practice accounts and partnership tax.", "href": "/sector/gp-practices/" },
+                { "title": "Salaried GPs", "desc": "Self Assessment and Type 2 pension forms.", "href": "/sector/salaried-gps/" },
+                { "title": "Locum GPs", "desc": "Self Assessment and locum expenses.", "href": "/sector/accountants-for-locum-doctors/" },
+                { "title": "NHS Consultants", "desc": "NHS and private income, tax and pensions.", "href": "/sector/accountant-for-hospital-consultants/" },
+                { "title": "Private Consultants", "desc": "Private practice income and tax.", "href": "/sector/private-consultants/" },
+                { "title": "Medical Registrars", "desc": "Tax returns and tax code reviews.", "href": "/sector/accountants-for-trainee-doctors/" },
+                { "title": "Primary Care Networks", "desc": "PCN funding, ARRS staff and PCN company accounts.", "href": "/sector/primary-care-networks/" },
+                { "title": "Superannuation &amp; Pensions", "desc": "NHS pension certificates, annual allowance and retirement.", "href": "/services/nhs-pension-services/" },
+                { "title": "McCloud Remedy", "desc": "Remediable service statements and your retirement choice.", "href": "/services/mccloud-remedy/" }
+              ]
+            }
+          ],
+          [
+            {
+              "icon": "dental",
+              "title": "Dental",
+              "links": [
+                { "title": "Dental Practices", "desc": "Practice accounts, payroll and benchmarking.", "href": "/sector/dental-practices/" },
+                { "title": "Dental Associates", "desc": "Tax returns and expenses for associates.", "href": "/sector/dental-associates/" },
+                { "title": "Salaried Dentists", "desc": "PAYE reviews, tax relief and pension tax.", "href": "/sector/salaried-dentists/" },
+                { "title": "Locum Dentists", "desc": "Self Assessment and expenses for locums.", "href": "/sector/locum-dentists/" },
+                { "title": "Dental Hygienists", "desc": "Employed, self-employed or both.", "href": "/sector/dental-hygienists/" },
+                { "title": "Dental Groups", "desc": "Group accounts, payroll and site reporting.", "href": "/sector/dental-groups/" }
+              ]
+            }
+          ],
+          [
+            {
+              "icon": "optical",
+              "title": "Opticians",
+              "links": [
+                { "title": "Opticians Practice", "desc": "Accounts, payroll and VAT for optical practices.", "href": "/sector/accountants-for-opticians/" },
+                { "title": "VAT for Opticians", "desc": "Taxable goods and exempt dispensing, split correctly.", "href": "/services/vat-for-opticians/" },
+                { "title": "Locum Optometrists", "desc": "Self Assessment and expenses for locum optometrists.", "href": "/sector/locum-optom/" }
+              ]
+            },
+            {
+              "icon": "pharmacy",
+              "title": "Pharmacists",
+              "links": [
+                { "title": "Pharmacy", "desc": "Accounts, VAT and payroll for pharmacies.", "href": "/sector/pharmacists/" },
+                { "title": "Locum Pharmacists", "desc": "Tax returns and expenses for locums.", "href": "/sector/locum-pharmacist/" }
+              ]
+            },
+            {
+              "icon": "sme",
+              "title": "SME",
+              "links": [
+                { "title": "Small &amp; Growing Business", "desc": "Accounts, payroll and bookkeeping.", "href": "/sector/small-and-growing-business/" },
+                { "title": "Property Business", "desc": "Rental income and property tax.", "href": "/sector/property-business/" },
+                { "title": "Tax Returns", "desc": "Personal tax returns, filed on time.", "href": "/services/tax-returns/" }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mm-resources",
+      "key": "resources",
+      "label": "Resources",
+      "href": "/insights/",
+      "section": "resources",
+      "panel": {
+        "intro": {
+          "label": "Resources",
+          "text": "Guides, updates and tools for healthcare professionals.",
+          "links": [{ "label": "All guides", "href": "/insights/" }]
+        },
+        "links": [
+          { "title": "Get a Quote", "desc": "Tell us about your practice and get a price.", "href": "/#start" },
+          { "title": "Insights", "desc": "Guides on tax, NHS pensions, VAT and deadlines.", "href": "/insights/" }
+        ],
+        "feature": {
+          "href": "/hmrc-locum-doctors-vat-2026/",
+          "label": "Latest guide",
+          "title": "HMRC: locum doctors VAT changes 2026",
+          "more": "Read the guide"
+        }
+      }
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "section": "contact"
+    }
+  ],
+  "footer": {
+    "contact": { "title": "Get in touch" },
+    "newsletter": {
+      "heading": "Stay up to date with our latest news",
+      "legend": "Sectors",
+      "submit": "Subscribe",
+      "sectors": [
+        { "value": "medical-gp", "label": "Medical" },
+        { "value": "opticians", "label": "Opticians" },
+        { "value": "pharmacists", "label": "Pharmacists" },
+        { "value": "dental", "label": "Dental" },
+        { "value": "other", "label": "SME" }
+      ]
+    },
+    "blurb": "SIAL Accountants is an award-winning firm of specialist Medical &amp; healthcare accountants, supporting doctors, dentists, opticians, pharmacists and healthcare practices across the UK.",
+    "columns": [
+      {
+        "aria": "Who we help",
+        "title": "Who we help",
+        "links": [
+          { "label": "Sectors", "href": "/sectors/" },
+          { "label": "GPs &amp; practices", "href": "/sector/gp-practices/" },
+          { "label": "Dentists", "href": "/sector/dental-practices/" },
+          { "label": "Opticians", "href": "/sector/accountants-for-opticians/" },
+          { "label": "Pharmacists", "href": "/sector/pharmacists/" },
+          { "label": "Consultants", "href": "/sector/accountant-for-hospital-consultants/" }
+        ]
+      },
+      {
+        "aria": "Services",
+        "title": "Services",
+        "links": [
+          { "label": "Accounts &amp; bookkeeping", "href": "/services/bookkeeping/" },
+          { "label": "Tax returns", "href": "/services/tax-returns/" },
+          { "label": "NHS pensions", "href": "/services/nhs-pension-services/" },
+          { "label": "Type 1 pension certificates", "href": "/services/type-1-pension-certificate/" },
+          { "label": "Type 2 self assessment", "href": "/services/type-2-self-assessment-nhs-pension-gps/" },
+          { "label": "McCloud remedy", "href": "/services/mccloud-remedy/" },
+          { "label": "VAT for opticians", "href": "/services/vat-for-opticians/" }
+        ]
+      },
+      {
+        "aria": "Company",
+        "title": "Company",
+        "links": [
+          { "label": "About us", "href": "/about/" },
+          { "label": "Meet the team", "href": "/team/" },
+          { "label": "Core values", "href": "/core-values/" },
+          { "label": "Awards", "href": "/awards/" },
+          { "label": "Insights", "href": "/insights/" },
+          { "label": "Contact", "href": "/contact/" }
+        ]
+      }
+    ],
+    "accreditations": {
+      "award": {
+        "image": "/assets/img/avn-award.png",
+        "alt": "AVN Practice Differentiation Award 2024/25",
+        "text": "AVN Award<br>winner 2024/25",
+        "href": "/awards/"
+      }
+    },
+    "socials": [
+      { "label": "LinkedIn", "icon": "linkedin", "href": "https://www.linkedin.com/company/sialaccountants/" },
+      { "label": "Facebook", "icon": "facebook", "href": "https://www.facebook.com/SIALAccountants" },
+      { "label": "Instagram", "icon": "instagram", "href": "https://www.instagram.com/SIALAccountants/" },
+      { "label": "X", "icon": "x", "href": "https://www.twitter.com/SIALAccountants/" }
+    ],
+    "legal": [
+      { "label": "Privacy", "href": "/privacy/" },
+      { "label": "Cookies", "href": "/cookies/" },
+      { "label": "Terms", "href": "#" }
+    ]
+  }
+}

@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page hero ------------------------------------------------------- -->
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__decor" width="620" height="620" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="420" cy="150" r="280" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+    <circle cx="420" cy="150" r="190" stroke="rgba(56,194,203,0.16)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap page-hero__inner page-hero__inner--form">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/medical-accountants/">Medical Accountants</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">NHS Pension Services</span>
+      </nav>
+      <p class="page-hero__eyebrow">Medical accountants</p>
+      <h1 class="page-hero__title" id="page-title">NHS Pension Services for Doctors and Healthcare Professionals</h1>
+      <p class="page-hero__lede">Understanding your NHS pension can be challenging, particularly when you have multiple roles, changing income, annual allowance tax charges or outstanding pension records.</p>
+      <p class="page-hero__lede">Our specialist NHS pension accountants help doctors, dentists and healthcare professionals manage their pension reporting obligations, review pension contributions and understand the tax implications of their NHS pension benefits.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--outline" href="/contact/">Get a quote</a>
+      </div>
+    </div>
+
+    <aside class="page-hero__aside">
+      {% include "partials/_consult_form.html" %}
+    </aside>
+  </div>
+</section>
+
+<!-- On this page ---------------------------------------------------- -->
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap section-nav__inner">
+    <span class="section-nav__label">On this page</span>
+    <a href="#forms">Forms and checks</a>
+    <a href="#services">Our services</a>
+    <a href="#why">Why SIAL</a>
+    <a href="#faqs">FAQs</a>
+    <a class="section-nav__cta" href="/contact/">Get a quote &rarr;</a>
+  </div>
+</nav>
+
+<!-- Why it matters --------------------------------------------------- -->
+<section class="section" id="paperwork" aria-labelledby="paperwork-title">
+  <div class="wrap split split--top">
+    <div>
+      <p class="eyebrow">Compliance and deadlines</p>
+      <h2 class="h2" id="paperwork-title">Why NHS pension paperwork matters</h2>
+      <div class="copy">
+        <p class="lead">Mistakes in pension certificates can mean the wrong contributions, an incorrect pension record or a tax charge you didn&rsquo;t expect.</p>
+        <p>NHS pension reporting and tax deadlines depend on your role, the relevant pension scheme administrator and HMRC requirements. We help you identify the applicable deadlines and prepare the necessary documentation.</p>
+      </div>
+    </div>
+
+    <figure class="pen-art">
+      <svg viewBox="0 0 420 300" fill="none" role="img" aria-label="Illustration of a Type 1 annual certificate and a Type 2 self-assessment form">
+        <rect x="40" y="46" width="196" height="228" rx="16" fill="#0a2f57" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+        <path d="M62 96h96M62 122h132M62 148h108M62 174h120M62 200h84" stroke="rgba(255,255,255,.42)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="196" cy="222" r="20" fill="none" stroke="#38c2cb" stroke-width="4"/>
+        <path d="m188 222 6 7 12-14" stroke="#38c2cb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="64" y="76" fill="#38c2cb" font-family="Poppins, Inter, sans-serif" font-size="15" font-weight="600" letter-spacing="2">TYPE 1</text>
+
+        <rect x="188" y="24" width="196" height="228" rx="16" fill="#07365f" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+        <path d="M210 74h96M210 100h132M210 126h108M210 152h120" stroke="rgba(255,255,255,.5)" stroke-width="6" stroke-linecap="round"/>
+        <rect x="210" y="180" width="152" height="44" rx="10" fill="rgba(56,194,203,.18)" stroke="#38c2cb" stroke-width="2"/>
+        <path d="M226 202h44" stroke="#38c2cb" stroke-width="6" stroke-linecap="round"/>
+        <text x="212" y="54" fill="#38c2cb" font-family="Poppins, Inter, sans-serif" font-size="15" font-weight="600" letter-spacing="2">TYPE 2</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- Forms and checks ------------------------------------------------- -->
+<section class="section section--mist" id="forms" aria-labelledby="forms-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight section-head--top">
+      <div class="section-head__text">
+        <p class="eyebrow">Forms and checks</p>
+        <h2 class="h2" id="forms-title">Which NHS pension form or check do you need?</h2>
+      </div>
+    </div>
+
+    <div class="compliance-tabs" data-tabs>
+      <div class="ctab-list" role="tablist" aria-label="NHS pension compliance areas">
+        <button class="ctab" type="button" role="tab" data-tab="type-1" aria-selected="true" aria-controls="panel-type-1">Type 1 Certificates<span class="ctab__num" aria-hidden="true">01</span></button>
+        <button class="ctab" type="button" role="tab" data-tab="type-2" aria-selected="false" tabindex="-1" aria-controls="panel-type-2">Type 2 Forms<span class="ctab__num" aria-hidden="true">02</span></button>
+        <button class="ctab" type="button" role="tab" data-tab="locum-forms" aria-selected="false" tabindex="-1" aria-controls="panel-locum-forms">Locum Forms A and B<span class="ctab__num" aria-hidden="true">03</span></button>
+        <button class="ctab" type="button" role="tab" data-tab="annual-allowance" aria-selected="false" tabindex="-1" aria-controls="panel-annual-allowance">Annual Allowance<span class="ctab__num" aria-hidden="true">04</span></button>
+        <button class="ctab" type="button" role="tab" data-tab="contributions" aria-selected="false" tabindex="-1" aria-controls="panel-contributions">Pension Contribution Reconciliation<span class="ctab__num" aria-hidden="true">05</span></button>
+        <button class="ctab" type="button" role="tab" data-tab="remedy" aria-selected="false" tabindex="-1" aria-controls="panel-remedy">McCloud Remedy<span class="ctab__num" aria-hidden="true">06</span></button>
+      </div>
+
+      <div>
+        <div class="ctab-panel" role="tabpanel" id="panel-type-1" data-panel="type-1">
+          <h3>Type 1 pension certificates</h3>
+          <p>Generally required for GP partners and other eligible Type 1 medical practitioners to establish their annual pensionable earnings.</p>
+          <a class="arrow-link" href="/services/type-1-pension-certificate/">Type 1 pension certificate (guide) <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="ctab-panel" role="tabpanel" id="panel-type-2" data-panel="type-2" hidden>
+          <h3>Type 2 pension forms</h3>
+          <p>Required for eligible medical practitioners, including salaried and assistant GPs, depending on their pensionable roles.</p>
+          <a class="arrow-link" href="/services/type-2-self-assessment-nhs-pension-gps/">Type 2 self-assessment (guide) <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="ctab-panel" role="tabpanel" id="panel-locum-forms" data-panel="locum-forms" hidden>
+          <h3>Locum Forms A and B</h3>
+          <p>Used by eligible self-employed GP locums to record pensionable locum earnings and contributions.</p>
+          <a class="arrow-link" href="/sector/accountants-for-locum-doctors/">Support for locum doctors <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="ctab-panel" role="tabpanel" id="panel-annual-allowance" data-panel="annual-allowance" hidden>
+          <h3>Annual allowance</h3>
+          <p>Reviewing pension input amounts across relevant pension schemes, available annual allowance and carry-forward entitlement.</p>
+        </div>
+        <div class="ctab-panel" role="tabpanel" id="panel-contributions" data-panel="contributions" hidden>
+          <h3>Pension contribution reconciliation</h3>
+          <p>Reviewing pensionable earnings, contribution deductions and potential underpayments or overpayments.</p>
+        </div>
+        <div class="ctab-panel" role="tabpanel" id="panel-remedy" data-panel="remedy" hidden>
+          <h3>McCloud remedy</h3>
+          <p>Reviewing revised pension input amounts and the potential tax implications for eligible members.</p>
+          <a class="arrow-link" href="/services/mccloud-remedy/">McCloud remedy support <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -------------------------------------------------------- -->
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="wrap two-col two-col--aside">
+    <div>
+      <p class="eyebrow">What we do</p>
+      <h2 class="h2" id="services-title">Our NHS pension services</h2>
+    </div>
+
+    <div>
+      <div class="num-list">
+        <div class="num-list__item">
+          <span class="num-list__num">01</span>
+          <div>
+            <h3>Pension certificates</h3>
+            <p>Type 1 certificates, Type 2 forms and Locum A and B forms, prepared from your accounts and payslips.</p>
+          </div>
+        </div>
+        <div class="num-list__item">
+          <span class="num-list__num">02</span>
+          <div>
+            <h3>Annual allowance checks</h3>
+            <p>Pension input amounts across your schemes, your available annual allowance and any carry-forward.</p>
+          </div>
+        </div>
+        <div class="num-list__item">
+          <span class="num-list__num">03</span>
+          <div>
+            <h3>Scheme Pays</h3>
+            <p>If you incur an annual allowance tax charge, you may be eligible to use Scheme Pays. This allows the NHS Pension Scheme to pay an eligible amount of the charge in return for an adjustment to your future pension benefits. We help you calculate your tax liability, understand the applicable election requirements and prepare the relevant documentation.</p>
+          </div>
+        </div>
+        <div class="num-list__item">
+          <span class="num-list__num">04</span>
+          <div>
+            <h3>Tax Support for Retirement and NHS Pension Decisions</h3>
+            <p>We help you understand the accounting and tax implications of retirement, partial retirement, retire-and-return arrangements, pension income and lump sums. Where personalised financial advice is required regarding pension benefit choices or retirement decisions, we recommend consulting an appropriately authorised financial adviser.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="copy mt-20">
+        <a href="/services/type-1-pension-certificate/">Type 1 annual certificates</a> &middot;
+        <a href="/services/type-2-self-assessment-nhs-pension-gps/">Type 2 self assessment</a>
+      </p>
+
+      <p class="copy mt-20">
+        <a href="/sector/gp-partners/">GP partners</a> &middot;
+        <a href="/sector/salaried-gps/">Salaried GPs</a> &middot;
+        <a href="/sector/accountants-for-locum-doctors/">Locum doctors</a> &middot;
+        <a href="/sector/accountant-for-hospital-consultants/">NHS consultants</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Why SIAL -------------------------------------------------------- -->
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="section-head section-head--tight">
+      <div class="section-head__text">
+        <p class="eyebrow">Why choose us</p>
+        <h2 class="h2" id="why-title">An Experienced NHS Pension Accounting Team</h2>
+        <p class="copy">Benefit from the collective expertise of a specialist medical accounting team experienced in NHS pension reporting, contribution reconciliations and pension taxation.</p>
+      </div>
+    </div>
+
+    <div class="rule-cols rule-cols--three">
+      <div>
+        <h3>Specialist Medical Accountants</h3>
+        <p>NHS pensions are part of our work for GPs, consultants and dentists every week.</p>
+      </div>
+      <div>
+        <h3>Compliance-Driven Support</h3>
+        <p>We identify the deadlines that apply to your role and prepare the documentation on time.</p>
+      </div>
+      <div>
+        <h3>Collaborative Approach</h3>
+        <p>We work with your practice manager and payroll team so every figure agrees.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -------------------------------------------------------------- -->
+<section class="section section--mist" id="faqs" aria-labelledby="faq-title">
+  <div class="wrap faqs__grid">
+    <div class="faqs__aside">
+      <p class="eyebrow">NHS pensions and superannuation</p>
+      <h2 class="h2" id="faq-title">NHS pension questions</h2>
+      <p>The pension questions doctors and dentists ask us most.</p>
+    </div>
+
+    <div class="faq-set faq-set--cards">
+      <details class="faq" open>
+        <summary>
+          <h3>What is the NHS pension annual allowance?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>The pension annual allowance determines the amount of pension saving you can build up during a tax year before a potential tax charge arises. For defined benefit schemes such as the NHS Pension Scheme, pension saving is calculated using statutory valuation rules rather than simply the contributions you have paid.</p>
+        <p>Your available annual allowance may be affected by your income, pension savings in other schemes and unused allowance carried forward from previous tax years.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>How do I know if I have an annual allowance charge?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Compare your pension growth for the year, shown on your NHS pension savings statement, with your available allowance, including any unused allowance from the last three years. We do this calculation for you.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>What is Scheme Pays?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>If you incur an annual allowance tax charge, you may be eligible to use Scheme Pays. This allows the NHS Pension Scheme to pay an eligible amount of the charge in return for an adjustment to your future pension benefits.</p>
+        <p>We help you calculate your tax liability, understand the applicable election requirements and prepare the relevant documentation.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Who completes a Type 1 or Type 2 certificate?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>GP partners complete a Type 1 certificate; salaried and other non-partner GPs complete a Type 2 form. Both report pensionable earnings for the year.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Do you help with retirement and NHS pension decisions?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We help you understand the accounting and tax implications of retirement, partial retirement, retire-and-return arrangements, pension income and lump sums.</p>
+        <p>Where personalised financial advice is required regarding pension benefit choices or retirement decisions, we recommend consulting an appropriately authorised financial adviser.</p>
+      </details>
+      <details class="faq">
+        <summary>
+          <h3>Can you help dentists with NHS pensions?</h3>
+          <span class="faq__marker" aria-hidden="true"></span>
+        </summary>
+        <p>Yes. We help dental associates and practice owners with their NHS pension figures and annual allowance.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry ---------------------------------------------------------- -->
+<section class="section" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap enquiry-layout">
+    {% set form_title = "Speak to our specialist team" %}
+    {% set form_intro = "Talk to us about your NHS pension concerns. Where pension statements or other confidential documents are required, we will provide a secure method for sharing them." %}
+    {% set services = [
+      ("type-1-annual-certificate", "Type 1 annual certificate"),
+      ("type-2-self-assessment-form", "Type 2 self-assessment form"),
+      ("locum-forms-a-and-b", "Locum forms A and B"),
+      ("annual-allowance-and-scheme-pays", "Annual allowance and Scheme Pays"),
+      ("pension-contributions-reconciliation", "Pension contributions reconciliation"),
+      ("remediable-pension-savings-statement", "Remediable pension savings statement"),
+      ("other", "Other"),
+    ] %}
+    {% include "partials/_enquiry_form.html" %}
+
+    <div class="contact-card">
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__value" href="tel:+442085329999">0208 532 9999</a>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Address</span>
+          <span class="contact-card__value">8 Station Parade, High Street,<br>Wanstead, London E11 1QF</span>
+        </span>
+      </div>
+      <div class="contact-card__row">
+        <span class="contact-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span>
+          <span class="contact-card__label">Email</span>
+          <a class="contact-card__value" href="mailto:info@sial-accountants.co.uk">info@sial-accountants.co.uk</a>
+        </span>
+      </div>
+      <a class="contact-card__mapimg" href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF" aria-label="Open our Wanstead office in Google Maps">
+        <img src="/assets/img/contact-map.webp" width="806" height="452" alt="Map showing the SIAL Accountants office at 8 Station Parade, Wanstead, London E11 1QF" loading="lazy" decoding="async">
+      </a>
+      <p class="copy contact-card__map"><a href="https://maps.google.com/?q=8+Station+Parade+Wanstead+London+E11+1QF">8 Station Parade, Wanstead &mdash; open in Google Maps &rarr;</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

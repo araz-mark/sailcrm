@@ -1,0 +1,229 @@
+/*
+ * Article preview styles. Mirrors the classes the marketing site uses
+ * (post-hero, post-note, post-table, post-quote) so the preview in the CRM
+ * matches the published page instead of being a generic HTML dump.
+ * The public page is always light, so this block is intentionally light too.
+ */
+.blog-preview {
+  --bp-ink: #002352;
+  --bp-teal: #0b7a85;
+  --bp-body: #344054;
+  --bp-muted: #667085;
+  --bp-border: #eaecf0;
+  background: #ffffff;
+  color: var(--bp-body);
+  font-family:
+    'Inter Variable',
+    Inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+
+.blog-preview__hero {
+  background: var(--bp-ink);
+  color: #ffffff;
+  padding: 40px 32px 36px;
+}
+
+.blog-preview__breadcrumb {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.blog-preview__pill {
+  display: inline-flex;
+  margin: 20px 0 14px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.blog-preview__hero h1 {
+  margin: 0;
+  max-width: 780px;
+  font-size: 34px;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.blog-preview__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.blog-preview__meta i {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.blog-preview__body {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 32px 32px 48px;
+}
+
+.blog-preview__body p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.blog-preview__body h2,
+.blog-preview__body h3,
+.blog-preview__body h4,
+.blog-preview__body h5 {
+  color: var(--bp-ink);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 30px 0 12px;
+}
+
+.blog-preview__body h2 {
+  font-size: 25px;
+}
+
+.blog-preview__body h3 {
+  font-size: 20px;
+}
+
+.blog-preview__body h4 {
+  font-size: 17px;
+}
+
+.blog-preview__body h5 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.blog-preview__body a {
+  color: var(--bp-teal);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.blog-preview__figure {
+  margin: 0 0 26px;
+}
+
+.blog-preview__figure img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.blog-preview__body .post-note {
+  margin: 22px 0;
+  padding: 16px 18px;
+  border-left: 3px solid #38c2cb;
+  border-radius: 0 10px 10px 0;
+  background: #e6f8fa;
+}
+
+.blog-preview__body .post-note__label {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bp-teal);
+}
+
+.blog-preview__body .post-note p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.blog-preview__body .post-note--quiet {
+  border-left-color: #98a2b3;
+  background: #f7f8fa;
+}
+
+.blog-preview__body .post-note--quiet .post-note__label {
+  color: #475467;
+}
+
+.blog-preview__body .post-tablewrap {
+  margin: 24px 0;
+  overflow-x: auto;
+}
+
+.blog-preview__body .post-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.blog-preview__body .post-table th {
+  padding: 10px 14px;
+  text-align: left;
+  background: var(--bp-ink);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.blog-preview__body .post-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--bp-border);
+}
+
+.blog-preview__body .post-table tbody tr:nth-child(even) td {
+  background: #f9fafb;
+}
+
+.blog-preview__body .post-quote {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border-left: 3px solid #38c2cb;
+  background: #f7f8fa;
+  color: var(--bp-ink);
+  font-size: 16px;
+}
+
+.blog-preview__body .post-quote p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.blog-preview__body .post-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-style: normal;
+  color: var(--bp-muted);
+}
+
+.blog-preview__body .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.blog-preview__empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--bp-muted);
+}

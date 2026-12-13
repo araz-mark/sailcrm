@@ -1,0 +1,20 @@
+# Development dependencies
+-r requirements.txt
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+
+# Code Quality
+black==23.11.0
+isort==5.12.0
+flake8==6.1.0
+mypy==1.7.1
+
+# Development Tools
+pre-commit==3.6.0
+ipython==8.17.2
+
+# Database Testing
+pytest-postgresql==5.0.0

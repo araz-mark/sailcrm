@@ -1,0 +1,71 @@
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta name="robots" content="{{ page.robots }}">
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  <meta name="author" content="{{ site.name }}">
+  {# Identifies the render behind this page: compare it with the stamp
+     build_site.py prints, or with the container's, to tell a stale cache from a
+     stale deployment. #}
+  <meta name="site-build" content="{{ build_stamp }}">
+
+  <meta property="og:type" content="{{ page.og_type }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:locale" content="{{ page.og_locale }}">
+  <meta property="og:title" content="{{ page.og_title }}">
+  <meta property="og:description" content="{{ page.og_description }}">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <meta property="og:image" content="{{ page.og_image }}">
+  <meta property="og:image:alt" content="{{ page.og_image_alt }}">
+  <meta name="twitter:card" content="{{ site.twitter_card }}">
+  <meta name="twitter:title" content="{{ page.og_title }}">
+  <meta name="twitter:description" content="{{ page.og_description }}">
+  <meta name="twitter:image" content="{{ page.og_image }}">
+{% if site.gtm_id %}
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+{% endif %}
+
+{% include "partials/_consent_bootstrap.html" %}
+{% if site.gtm_id %}
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0];
+      var j = d.createElement(s);
+      var dl = l !== 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    }(window, document, 'script', 'dataLayer', '{{ site.gtm_id }}'));
+  </script>
+{% endif %}
+
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/og-image.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {# Web fonts are the only cross-origin stylesheet on the critical path.
+     `preload` + `onload` swap keeps it from blocking the first paint, and
+     `display=swap` already paints the fallback face first, so nothing shifts
+     here that the font itself would not have shifted anyway. #}
+  <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap"
+        onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap">
+  </noscript>
+  <link rel="stylesheet" href="/assets/css/styles.min.css?v={{ asset_version }}">
+{# reCAPTCHA v3 scores the lead forms in the background, no user challenge.
+   It is NOT loaded here: a synchronous third-party script in <head> blocks
+   paint on every page, including the ones with no form. forms.js injects it
+   on first interaction with a form instead (see loadCaptcha there). #}
+{% for block in page.jsonld %}
+  <script type="application/ld+json">
+{{ block | ldjson | indent(2, true) }}
+  </script>
+{% endfor %}

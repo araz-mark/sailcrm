@@ -1,0 +1,65 @@
+/* Editor surface for the block contenteditable. Scoped to the blog editor. */
+.blog-inline-editor {
+  border: 1px solid var(--sial-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--sial-surface);
+  color: var(--sial-text);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.blog-inline-editor:focus {
+  outline: none;
+  border-color: var(--sial-brand);
+  box-shadow: 0 0 0 3px var(--sial-brand-soft);
+}
+
+.blog-inline-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--sial-text-muted);
+  pointer-events: none;
+}
+
+.blog-inline-editor p {
+  margin: 0 0 8px;
+}
+
+.blog-inline-editor p:last-child {
+  margin-bottom: 0;
+}
+
+.blog-inline-editor a {
+  color: var(--sial-brand-text);
+  text-decoration: underline;
+}
+
+.blog-inline-editor:empty {
+  min-height: inherit;
+}
+
+/* Chips summarising the formatting commands in the editor toolbar. */
+.blog-color-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1px solid var(--sial-border);
+  cursor: pointer;
+  padding: 0;
+}
+
+.blog-color-swatch:hover {
+  transform: scale(1.08);
+}
+
+.blog-editor-block {
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.blog-editor-block--active {
+  border-color: var(--sial-brand) !important;
+  box-shadow: 0 0 0 3px var(--sial-brand-soft);
+}

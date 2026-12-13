@@ -1,0 +1,85 @@
+{% from "partials/_icons.html" import icon %}
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header__inner">
+      <a class="brand" href="/" aria-label="{{ site.name }} home"><img class="brand__img" src="/assets/img/logo-sial.png" alt="{{ site.legal_name }}" width="150" height="50"></a>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main">
+        <ul class="mega-nav">
+{% for item in nav.primary %}
+{% if item.panel %}
+          <li class="mega-nav__item">
+            <a class="mega-nav__link" href="{{ item.href }}"{% if item.section == page.nav_section %} aria-current="page"{% endif %} aria-haspopup="true">{{ item.label }}{{ icon('chevron') }}</a>
+            <button class="mega-nav__toggle" type="button" aria-expanded="false" aria-controls="{{ item.id }}" aria-label="Show {{ item.label }} menu">{{ icon('chevron-sm') }}</button>
+            <div class="mega-panel mega-panel--{{ item.key }}" id="{{ item.id }}">
+              <div class="mega-panel__inner">
+                <div class="mega-panel__intro">
+                  <p class="mega-panel__label">{{ item.panel.intro.label }}</p>
+                  <p>{{ item.panel.intro.text }}</p>
+{% for link in item.panel.intro.links %}
+                  <a class="mega-panel__intro-link{% if link.block %} mega-panel__intro-link--block{% endif %}" href="{{ link.href }}">{{ link.label }} &rarr;</a>
+{% endfor %}
+                </div>
+{% for column in item.panel.columns %}
+{% if column[0].icon is defined %}
+                <div class="mega-column">
+{% for group in column %}
+                  <div class="mega-group">
+                    <p class="mega-group__title">{{ icon(group.icon) }}{{ group.title }}</p>
+{% for link in group.links %}
+                    <a class="mega-link" href="{{ link.href }}"><b>{{ link.title }}</b><span>{{ link.desc }}</span></a>
+{% endfor %}
+                  </div>
+{% endfor %}
+                </div>
+{% else %}
+                <div class="mega-links mega-links--stack">
+{% for link in column %}
+                  <a class="mega-link" href="{{ link.href }}"><b>{{ link.title }}</b><span>{{ link.desc }}</span></a>
+{% endfor %}
+                </div>
+{% endif %}
+{% endfor %}
+{% if item.panel.links %}
+                <div class="mega-links mega-links--stack">
+{% for link in item.panel.links %}
+                  <a class="mega-link" href="{{ link.href }}"><b>{{ link.title }}</b><span>{{ link.desc }}</span></a>
+{% endfor %}
+                </div>
+{% endif %}
+{% if item.panel.cta %}
+                <div class="mega-cta">
+                  <p class="mega-cta__title">{{ item.panel.cta.title }}</p>
+                  <p>{{ item.panel.cta.text }}</p>
+                  <a class="btn btn--primary btn--sm" href="{{ site.booking.url }}" data-booking-open>{{ item.panel.cta.button.label }}</a>
+                  <a class="mega-cta__tel" href="{{ site.phone.href }}">{{ item.panel.cta.tel.label }}</a>
+                </div>
+{% endif %}
+{% if item.panel.feature %}
+                <a class="mega-feature" href="{{ item.panel.feature.href }}">
+                  <span class="mega-feature__icon">{{ icon('feature') }}</span>
+                  <span>
+                    <span class="mega-panel__label mega-feature__label">{{ item.panel.feature.label }}</span>
+                    <b>{{ item.panel.feature.title }}</b>
+                    <span class="mega-feature__more">{{ item.panel.feature.more }} &rarr;</span>
+                  </span>
+                </a>
+{% endif %}
+              </div>
+            </div>
+          </li>
+{% else %}
+          <li class="mega-nav__item"><a class="mega-nav__link" href="{{ item.href }}"{% if item.section == page.nav_section %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+{% endif %}
+{% endfor %}
+        </ul>
+        <div class="nav-extras">
+          <a class="nav-extras__link" href="{{ site.portal }}">Client portal</a>
+          <a class="btn btn--ink" href="{{ site.booking.url }}" data-booking-open>Discuss your query</a>
+        </div>
+      </nav>
+      <div class="header__actions">
+        <a class="header__portal" href="{{ site.portal }}">Client portal</a>
+        <a class="btn btn--ink btn--sm" href="{{ site.booking.url }}" data-booking-open>Discuss your query</a>
+        <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><span class="nav-toggle__bars"></span></button>
+      </div>
+    </div>
+  </header>

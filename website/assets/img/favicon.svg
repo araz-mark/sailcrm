@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SIAL">
+  <rect width="64" height="64" rx="13" fill="#002352"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7ed9e1"/>
+      <stop offset="1" stop-color="#3ab9c4"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(16.5 10.5) scale(0.9)">
+    <rect x="16.5" y="0" width="17.5" height="14.5" fill="url(#g)"/>
+    <polygon points="16.5,0 16.5,14.5 0,14.5" fill="#ffffff"/>
+    <rect x="0" y="16" width="16.5" height="7" fill="url(#g)"/>
+    <rect x="16.5" y="25.5" width="17.5" height="7" fill="url(#g)"/>
+    <rect x="0" y="34.5" width="16.5" height="13.5" fill="url(#g)"/>
+    <polygon points="16.5,34.5 34,34.5 16.5,48" fill="#ffffff"/>
+  </g>
+</svg>

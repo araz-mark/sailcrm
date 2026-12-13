@@ -1,0 +1,149 @@
+---
+alwaysApply: true
+---
+# === backend.mdc ===
+# Backend-specific rules for the Python + FastAPI backend and shared libraries
+# (single company, modular monolith, PostgreSQL via Supabase).
+# These rules override project-level rules when working inside /backend/.
+
+backend_structure:
+  microservices_path: backend/services
+  shared_libs_path: backend/libs
+  api_gateway_path: backend/api_gateway
+
+rules:
+
+  - 🧱 General backend principles:
+      - **FastAPI**, **async**, **PEP8**; type-hint parameters and returns; use `TypeAlias` for repeated complex types.
+      - **Docstrings** on public functions and classes; include `Field(..., description="...")` and `Config.schema_extra` examples on Pydantic models used in OpenAPI.
+      - Write **only** what the instruction asks; no extra routes, models, or helpers unless needed.
+      - Meaningful names; prefer composition; one function → one reason to change.
+
+  - 📁 Service layout (each microservice — extend with optional folders as needed):
+
+      ```
+      service_name/
+        src/
+          api/          → routers.py, schemas.py   (HTTP only)
+          domain/       → models.py               (ORM / domain entities; value objects)
+          services/     → <feature>_services.py   (business logic, transactions)
+          adapters/     → external integrations   (optional; wrap every third-party SDK)
+          events/       → producers / consumers   (optional)
+          sagas/        → cross-service workflows (optional)
+          utils/        → pure helpers only       (optional; stateless — if I/O/config needed, use adapters/services)
+          main.py       → app wiring / entry
+      ```
+
+  - 🧱 Layer isolation (no leaks):
+      - **routers.py**: Parse requests, auth via dependencies, call a service, return a response. No DB queries, no business rules, no `HTTPException` for domain cases, no catch-all try/except — use a **global exception handler**; let typed domain exceptions bubble.
+      - **schemas.py**: Pydantic I/O only. **Do not** import from `domain/models.py`. Use `model_config = ConfigDict(from_attributes=True)` for ORM → response mapping; deduplicate with bases (e.g. `UserBase` → create/update/response).
+      - **domain/models.py**: ORM models and value objects. No HTTP, FastAPI `Request`, or service imports.
+      - **services/**: All business logic, orchestration, and **transaction boundaries** (`async with session.begin():`). Accept primitives or domain objects — never `Request`, never API-layer Pydantic (convert at the boundary). Raise **typed domain exceptions** (`NotFoundError`, `PermissionDeniedError`, `ValidationError`, `ConflictError`, etc.) — **not** `HTTPException`. Inject dependencies via `__init__` (session, adapters, logger); no module-level singletons.
+      - **adapters/**: Every third-party API/SDK (including **Supabase client**) behind an interface; services depend on the interface.
+      - **main.py**: App construction and router inclusion only — no business logic.
+
+  - 🏢 Single company (non-negotiable):
+      - The backend serves **one company**. There is no `tenant_id` column, JWT claim or query filter anywhere — do not add them back.
+      - Identity is `users` (roles `admin` / `editor` / `viewer`); authorise with `require_role(...)` from `libs/auth/permissions.py`.
+      - The access token carries `user_id`, `email`, `role`. `get_current_user` re-reads the row on every request so a deactivated account is rejected immediately — keep it that way instead of trusting claims alone.
+      - Accounts are created by an administrator; there is no public signup and no email delivery (no verification or reset tokens).
+
+  - 🧩 DRY without premature abstraction:
+      - Before new helpers, search the service and `backend/libs/common/` (and shared `utils/`). Extract on the **third** similar use, not the second.
+      - Repeated CRUD → a typed `BaseRepository[Model]` (`get`, `list`, `create`, `update`, `delete`).
+      - Repeated validation → Pydantic validators or a single `validators.py`.
+      - Repeated try/except patterns → decorator or context manager (never swallow `Exception`).
+
+  - ✍️ Design habits:
+      - Prefer **dataclasses / Pydantic** for objects with more than two fields; avoid raw dicts as public API parameters.
+      - Replace long conditionals with dict dispatch or strategy when there are **≥3** branches.
+      - Use `@cached_property`, `functools.lru_cache`, generators only when they save real work.
+      - **Idempotency** where it matters (creates, webhooks). **Fail fast** on invariants at the top; keep main logic flat.
+
+  - 🐘 PostgreSQL + Supabase:
+
+      **Client / connection**
+      - Primary data access: **SQLAlchemy async + asyncpg** from `backend/libs/db/connection.py` (transactional CRUD, joins). Use **Supabase Python client** only where it fits: Auth, Storage, Realtime, Edge Functions — not mixed with ORM for the same operation.
+      - Wrap Supabase in an adapter (e.g. `adapters/supabase_client.py`); **services never `import supabase` directly**.
+      - **Service-role key**: server-only, inside adapters; never expose. Anon key is for client SDKs, not backend business DB paths that can use user JWT + RLS.
+      - Pooling: **transaction mode (PgBouncer)** for short-lived workloads; **session / direct** for long workers and migrations. With transaction-mode pooling, configure asyncpg `statement_cache_size=0`.
+      - Load `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY` via a Pydantic **Settings** class — never hardcode.
+
+      **Schema & migrations**
+      - **Alembic** under `backend/libs/db/migrations/` (or service-specific per repo convention) is the source of truth; production schema via PRs, not ad-hoc dashboard edits (except local/dev experiments).
+      - PKs: `uuid` default `gen_random_uuid()`. Times: **`timestamptz`**; **`created_at` / `updated_at`**, kept current by the shared `set_updated_at()` trigger created in `0001_baseline`.
+      - Every column the raw-SQL services omit must have a **server default** — the ORM model and the migration must agree.
+      - **RLS is deny-by-default, never tenant-scoped**: every table in `public` runs `ENABLE ROW LEVEL SECURITY` with **no** policy for `anon` / `authenticated` (Supabase exposes `public` to PostgREST with the publishable key and lints tables that leave RLS off). The API connects as the table owner and authorises with application-level role guards. Never add a permissive policy for `anon` / `authenticated` and never add a tenant discriminator.
+      - Prefer Postgres features over app code where appropriate: `CHECK`, partial `UNIQUE`, `GENERATED`, `jsonb` + GIN, `citext`, `CREATE TYPE` enums.
+
+      **Queries & transactions**
+      - **Services** own the unit of work / transaction boundary, not routers (and usually not bare repositories exposing multiple commits per use case unless intentionally split).
+      - **Upserts**: `INSERT ... ON CONFLICT`; prefer **`RETURNING`** over extra round-trips.
+      - Avoid **N+1**: `selectinload` / `joinedload` for list responses.
+      - Bulk: `bulk_insert_mappings`, `executemany`, or `INSERT ... SELECT`; large reads: server-side cursors / `yield_per`.
+      - **Pagination**: **keyset (cursor)** by default for unbounded lists — not offset-heavy pages.
+      - Map **`IntegrityError` / unique / FK / serialization** failures to **typed domain exceptions** at the repository layer — routers must not see raw driver errors.
+
+      **Supabase features**
+      - **Storage**: adapter; signed URLs with minimal TTL; avoid proxying bytes through API unless transforming.
+      - **Realtime / Edge Functions**: adapter with timeouts and retries.
+      - **Inbound Supabase webhooks**: verify signing secret before handlers run.
+
+  - 🚫 Do not generate or commit:
+      - Boilerplate comments that restate code; bare `except` / `except Exception: pass`.
+      - Duplicate near-identical schemas without inheritance from shared bases.
+      - Hardcoded magic strings/numbers — use enums or `constants.py`.
+      - Raw SQL sprinkled in services — use SQLAlchemy; if SQL is unavoidable, isolate in a named repository function with a short docstring explaining why ORM insufficient.
+      - Bypassing the Supabase adapter from services.
+
+  - 📋 When generating a new service (workflow):
+      - Confirm the layer you are writing in.
+      - List public functions/classes one line each, then minimal typed code (no filler comments).
+      - End with a short checklist: migrations, env vars, tests, etc.
+      - If a request would violate these rules, **stop and ask** instead of weakening them.
+
+  - 🔐 One deployable, in-process routers:
+      - The API gateway mounts each domain's router directly (`health`, `auth`, `users`, then the website domains); there is no service-to-service HTTP, no internal tokens and no `AUTH_INTERNAL_SERVICE_SECRET`.
+      - Do not trust `X-User-ID` / `X-Role` headers: authorisation comes from the bearer token via `get_current_user` / `require_role`.
+      - If a domain is ever split into its own deployable, revisit this section before adding service auth; the legacy rules doc lives at `backend/_archive/legacy_hajj_umrah_solar/docs/must_follow_rules.md` for reference only.
+
+  - 🔒 Sensitive data & logging:
+      - Columns storing **encrypted secrets** (`*_enc`, credential blobs, etc.) must **never** be returned from APIs — omit or map to DTOs that exclude them; never log decrypted values.
+      - Do **not** log **raw chat message bodies**, passwords, tokens, or full **PII** — use structured metadata (e.g. `user_id`, request id, latency, error codes). Redact or hash identifiers when logs must correlate.
+
+  - 🪝 Webhooks:
+      - **Verify** the provider’s **signature** (or shared secret) **before** parsing body or mutating state; reject on failure.
+      - Handlers remain **idempotent** (safe replays / duplicate delivery).
+
+  - 🧠 LLM / chatbot integration (when adding AI features):
+      - **Never** call vendor SDKs directly from routers — use **`adapters/` + a factory or provider registry** (one place to swap models/providers).
+      - Use a **fast, cheap path** (e.g. small model) for **classification / routing** where it fits; use **streaming generation** for user-visible replies.
+      - Apply a **per-turn output token budget** (e.g. ~300 tokens default unless product requires more) to control cost and latency.
+      - Inject **company/site context** (services, published pricing, policies) into the system prompt as a **hallucination / scope guard**; do not invent policies or pricing outside that context.
+      - **Minimize PII in prompts** — collect and store PII in application logic; prefer structured **actions / tags** over pasting secrets or full identity into model text.
+
+  - 🔄 API gateway (`backend/api_gateway`):
+      - Routing, validation, auth, aggregation — **no domain/business logic**.
+      - Each domain router is mounted in-process (no HTTP hop); keep the `/api/v1/<domain>` prefix and the shared error envelope.
+      - Version paths: `/api/v1/<service>`; tracing and logging middleware.
+
+  - 📚 Shared libraries (`backend/libs`):
+      - `auth/`: JWT, RBAC, current-user dependencies.
+      - `common/`: exceptions, validators, utilities (reuse before duplicating).
+      - `contracts/`: cross-service DTOs — stable and versioned.
+      - `db/`: engines, sessions, migrations — **no** ad-hoc engine creation in services.
+      - `events/`: Redis/SQS abstractions.
+      - `observability/`: logging, tracing, metrics.
+
+  - 🧪 Testing:
+      - Unit tests without real I/O; mock adapters.
+      - Integration tests with real DB/container where needed; mirror folder layout under `/tests`.
+
+  - 📦 Performance & scale:
+      - Async I/O end-to-end; no blocking work in handlers.
+      - Indexes for hot filters; horizontal scale mindset (stateless services).
+      - Stateless services — ephemeral state in Redis/DB, not process memory.
+
+notes:
+  - Each microservice is independently deployable and testable.
+  - Never commit secrets; use env vars or a secret manager.

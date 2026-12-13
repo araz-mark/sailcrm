@@ -1,0 +1,745 @@
+{
+  "version": 1,
+  "quote": {
+    "enabled": false,
+    "url": "/get-quote/",
+    "label": "Get a quote"
+  },
+  "universal": [
+    {
+      "id": "current_accountant_status",
+      "label": "Do you currently have an accountant?",
+      "type": "single",
+      "options": [
+        { "value": "yes-considering-change", "label": "Yes \u2013 I am considering changing accountants" },
+        { "value": "yes-more-support", "label": "Yes \u2013 but I need additional specialist support" },
+        { "value": "no-self-managed", "label": "No \u2013 I currently manage my own tax and accounting affairs" },
+        { "value": "no-first-time", "label": "No \u2013 this is my first time looking for an accountant" }
+      ]
+    },
+    {
+      "id": "enquiry_motivation",
+      "label": "What has prompted you to get in touch with us?",
+      "type": "multi",
+      "options": [
+        { "value": "medical-specialist", "label": "I am looking for an accountant who specialises in medical professionals" },
+        {
+          "value": "not-enough-advice",
+          "label": "I am not receiving enough advice or support from my current accountant",
+          "hide_if": { "question": "current_accountant_status", "in": ["no-self-managed", "no-first-time"] }
+        },
+        { "value": "circumstances-changed", "label": "My financial or professional circumstances have changed" },
+        { "value": "tax-efficiency", "label": "I want to ensure I am managing my tax affairs efficiently" },
+        { "value": "specific-issue", "label": "I need help with a specific tax, accounting or NHS pension issue" },
+        { "value": "starting-out", "label": "I am starting private practice, locum work or a new business" },
+        { "value": "comparing", "label": "I am comparing accountants and their services" },
+        { "value": "other", "label": "Other \u2013 please specify", "other": true }
+      ]
+    },
+    {
+      "id": "pricing_review_status",
+      "label": "Have you reviewed our pricing or obtained a quote through our website?",
+      "type": "single",
+      "quote": true,
+      "quote_help": "If you already know which services you require, you can obtain a tailored quote through our website without booking a call.",
+      "options": [
+        { "value": "quote-received", "label": "Yes \u2013 I have received a quote and would like to discuss the next steps" },
+        { "value": "pricing-reviewed", "label": "Yes \u2013 I have reviewed the pricing but have some questions" },
+        { "value": "will-review", "label": "Not yet \u2013 I will review the pricing before our meeting" },
+        { "value": "unsure-services", "label": "No \u2013 I am unsure which services I need and would appreciate some guidance" }
+      ]
+    },
+    {
+      "id": "meeting_objective",
+      "label": "What are you hoping to achieve from our initial meeting?",
+      "type": "single",
+      "options": [
+        { "value": "appoint", "label": "Discuss appointing SIAL Accountants as my accountant" },
+        { "value": "switch", "label": "Discuss switching from my current accountant" },
+        { "value": "specific-work", "label": "Discuss engaging you for a specific piece of work" },
+        { "value": "understand-services", "label": "Understand which accounting or tax services I need" },
+        {
+          "value": "fees",
+          "label": "Obtain an idea of your fees and compare my options",
+          "quote": true,
+          "note": "If your main objective is to obtain an idea of our fees, you can use our Get a Quote facility to receive a tailored fee proposal based on the services you require."
+        },
+        {
+          "value": "technical-advice",
+          "label": "Receive advice on a specific tax or NHS pension question",
+          "note": "Our free discovery calls are designed to understand your requirements and discuss how we can support you. If you require personalised technical advice on a specific tax or NHS pension matter, we can arrange a dedicated specialist consultation. Our team will confirm the scope and applicable fee before proceeding."
+        }
+      ]
+    },
+    {
+      "id": "engagement_timeframe",
+      "label": "If we are a good fit, when would you ideally like to get started?",
+      "type": "single",
+      "options": [
+        { "value": "asap", "label": "As soon as possible" },
+        { "value": "next-week", "label": "Within the next week" },
+        { "value": "next-month", "label": "Within the next month" },
+        { "value": "next-three-months", "label": "Within the next three months" },
+        { "value": "later", "label": "At a later date \u2013 I am currently exploring my options" }
+      ]
+    },
+    {
+      "id": "additional_circumstances",
+      "label": "Please briefly tell us about your circumstances and anything you would particularly like to discuss.",
+      "type": "textarea",
+      "placeholder": "For example, I am a salaried GP at two practices and I would like help with my Type 2 pension forms."
+    },
+    {
+      "id": "decision_factors",
+      "label": "What matters most to you when choosing an accountant?",
+      "type": "multi",
+      "options": [
+        { "value": "specialist-knowledge", "label": "Specialist knowledge of the medical profession" },
+        { "value": "proactive-planning", "label": "Proactive tax planning and advice" },
+        { "value": "nhs-pension-experience", "label": "Experience with NHS pensions" },
+        { "value": "communication", "label": "Clear communication and responsiveness" },
+        { "value": "full-service", "label": "Taking care of all my accounting requirements" },
+        { "value": "transparent-fees", "label": "Transparent and predictable fees" },
+        { "value": "competitive-pricing", "label": "Competitive pricing" },
+        { "value": "other", "label": "Other \u2013 please specify", "other": true }
+      ]
+    }
+  ],
+  "sections": {
+    "nhs-consultant": {
+      "title": "Your NHS and private work",
+      "circumstances_example": "For example, I am an NHS consultant starting private practice, and I would like help deciding whether to operate through a limited company.",
+      "questions": [
+        {
+          "id": "income_sources",
+          "label": "Which of the following income sources apply to you?",
+          "type": "multi",
+          "options": [
+            { "value": "nhs-employment", "label": "NHS employment" },
+            { "value": "private-clinical", "label": "Private clinical practice" },
+            { "value": "medico-legal", "label": "Medico-legal work" },
+            { "value": "teaching", "label": "Teaching, training or consultancy" },
+            { "value": "locum-waiting-list", "label": "Additional locum or waiting-list work" },
+            { "value": "limited-company", "label": "Limited company income" },
+            { "value": "rental", "label": "Rental property income" },
+            { "value": "other", "label": "Other income \u2013 please specify", "other": true }
+          ]
+        },
+        {
+          "id": "private_practice",
+          "label": "Do you currently undertake private medical work?",
+          "type": "single",
+          "options": [
+            { "value": "self-employed", "label": "Yes \u2013 as a self-employed individual" },
+            { "value": "limited-company", "label": "Yes \u2013 through a limited company" },
+            { "value": "other-arrangement", "label": "Yes \u2013 through another arrangement" },
+            { "value": "planning", "label": "Not yet, but I am planning to start" },
+            { "value": "nhs-only", "label": "No \u2013 I currently undertake NHS work only" }
+          ]
+        },
+        {
+          "id": "company_name",
+          "label": "What is the name of your limited company?",
+          "type": "text",
+          "show_if": { "question": "private_practice", "in": ["limited-company"] }
+        },
+        {
+          "id": "services_required",
+          "label": "What would you like our help with?",
+          "type": "multi",
+          "options": [
+            { "value": "self-assessment", "label": "Personal Self Assessment tax returns" },
+            { "value": "setting-up-practice", "label": "Setting up a private medical practice" },
+            { "value": "self-employed-vs-limited", "label": "Choosing between self-employment and a limited company" },
+            { "value": "company-accounts", "label": "Existing limited company accounts and tax returns" },
+            { "value": "profit-extraction", "label": "Tax-efficient extraction of company profits" },
+            { "value": "family-planning", "label": "Family and household tax planning" },
+            { "value": "annual-allowance", "label": "NHS pension annual allowance and tapered annual allowance" },
+            { "value": "mccloud", "label": "McCloud remedy and pension tax calculations" },
+            { "value": "scheme-pays", "label": "Scheme Pays applications" },
+            { "value": "income-threshold", "label": "Managing the \u00a3100,000 income threshold and childcare eligibility" },
+            { "value": "retirement", "label": "Tax implications of retirement or retire-and-return" },
+            { "value": "rental-additional", "label": "Rental property and additional income" },
+            { "value": "hmrc-enquiries", "label": "HMRC enquiries or outstanding tax returns" },
+            { "value": "proactive-advice", "label": "Ongoing proactive tax and accounting advice" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true },
+            { "value": "unsure", "label": "Unsure \u2013 I would appreciate some guidance", "exclusive": true }
+          ]
+        },
+        {
+          "id": "private_practice_stage",
+          "label": "Have you recently started or are you planning to start private practice?",
+          "type": "single",
+          "options": [
+            { "value": "recently-started", "label": "Yes \u2013 I have recently started private practice" },
+            { "value": "planning", "label": "Yes \u2013 I am planning to start private practice" },
+            { "value": "established", "label": "I already have an established private practice" },
+            { "value": "no-plans", "label": "No \u2013 I have no current plans to undertake private practice" },
+            { "value": "exploring", "label": "I am currently exploring my options" }
+          ]
+        },
+        {
+          "id": "pension_concerns",
+          "label": "Do you have any concerns about your NHS pension tax position?",
+          "type": "multi",
+          "options": [
+            { "value": "annual-allowance-charges", "label": "Annual allowance tax charges" },
+            { "value": "tapered-allowance", "label": "Tapered annual allowance" },
+            { "value": "mccloud", "label": "McCloud remedy" },
+            { "value": "scheme-pays", "label": "Scheme Pays" },
+            { "value": "savings-statements", "label": "Pension savings statements" },
+            { "value": "retirement", "label": "Retirement or retire-and-return" },
+            { "value": "outstanding-calculations", "label": "Outstanding pension tax calculations" },
+            { "value": "unsure", "label": "I am unsure whether I have any pension tax issues" },
+            { "value": "no-concerns", "label": "No current concerns", "exclusive": true },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true }
+          ]
+        },
+        {
+          "id": "company_support",
+          "label": "Do you have an existing limited company that requires accounting support?",
+          "type": "single",
+          "options": [
+            { "value": "ongoing-support", "label": "Yes \u2013 I require ongoing accounting and tax support" },
+            { "value": "has-accountant", "label": "Yes \u2013 but I already have an accountant for the company" },
+            { "value": "specific-matter", "label": "Yes \u2013 I require advice on a specific company matter" },
+            { "value": "considering", "label": "No \u2013 but I am considering setting up a limited company" },
+            { "value": "not-applicable", "label": "No \u2013 not applicable" }
+          ]
+        },
+        {
+          "id": "restructuring_advice",
+          "label": "Are you looking for advice on restructuring your existing business?",
+          "type": "single",
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "possibly", "label": "Possibly \u2013 I would like to understand my options" },
+            { "value": "not-applicable", "label": "Not applicable" }
+          ]
+        },
+        {
+          "id": "medical_specialty",
+          "label": "What is your medical specialty?",
+          "type": "text",
+          "placeholder": "For example, cardiology, dermatology, radiology, anaesthetics or orthopaedics."
+        }
+      ]
+    },
+    "salaried-gp": {
+      "title": "Your GP working arrangements",
+      "circumstances_example": "For example, I am a salaried GP at two practices and my Type 2 pension forms are behind.",
+      "questions": [
+        {
+          "id": "working_arrangements",
+          "label": "Which of the following best describes your current working arrangements?",
+          "type": "multi",
+          "options": [
+            { "value": "one-practice", "label": "Salaried GP at one practice" },
+            { "value": "multiple-practices", "label": "Salaried GP at multiple practices" },
+            { "value": "with-locum", "label": "Salaried GP with additional locum work" },
+            { "value": "out-of-hours", "label": "Out-of-hours or extended-access work" },
+            { "value": "private-gp", "label": "Private GP work" },
+            { "value": "recently-qualified", "label": "Recently qualified GP" },
+            { "value": "planning-partner", "label": "Planning to become a GP partner" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true }
+          ]
+        },
+        {
+          "id": "type2_pension_forms",
+          "label": "Are your NHS Type 2 pension forms up to date?",
+          "type": "single",
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "outstanding-years", "label": "No \u2013 I have outstanding years" },
+            { "value": "unsure", "label": "I am unsure" },
+            { "value": "never-submitted", "label": "I have never submitted a Type 2 form" },
+            { "value": "not-applicable", "label": "Not applicable to my circumstances" }
+          ]
+        },
+        {
+          "id": "pension_years_outstanding",
+          "label": "Which pension years are outstanding, if known?",
+          "type": "text",
+          "show_if": { "question": "type2_pension_forms", "in": ["outstanding-years"] }
+        },
+        {
+          "id": "services_required",
+          "label": "What would you like our help with?",
+          "type": "multi",
+          "options": [
+            { "value": "personal-tax-returns", "label": "Personal tax returns" },
+            { "value": "type2-forms", "label": "NHS Type 2 pension forms" },
+            { "value": "missing-records", "label": "Outstanding pension forms or missing pension records" },
+            { "value": "pcse-discrepancies", "label": "PCSE pension contribution discrepancies" },
+            { "value": "locum-income", "label": "Locum and additional income" },
+            { "value": "tax-codes", "label": "Tax codes and PAYE overpayments" },
+            { "value": "professional-expenses", "label": "Claiming professional expenses" },
+            { "value": "annual-allowance-mccloud", "label": "NHS pension annual allowance and McCloud remedy" },
+            { "value": "limited-company", "label": "Limited company or private practice advice" },
+            { "value": "childcare", "label": "Tax-Free Childcare and family tax planning" },
+            { "value": "rental", "label": "Rental property income" },
+            { "value": "general-support", "label": "General tax planning and ongoing accounting support" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true },
+            { "value": "unsure", "label": "Unsure \u2013 I would appreciate some guidance", "exclusive": true }
+          ]
+        }
+      ]
+    },
+    "locum-gp": {
+      "title": "Your locum GP work",
+      "circumstances_example": "For example, I locum two days a week through a limited company and need help with my Self Assessment.",
+      "questions": [
+        {
+          "id": "locum_arrangement",
+          "label": "How do you currently undertake your locum work?",
+          "type": "multi",
+          "options": [
+            { "value": "self-employed", "label": "Self-employed \u2013 invoicing GP practices directly" },
+            { "value": "limited-company", "label": "Through a limited company" },
+            { "value": "agency", "label": "Through a locum agency" },
+            { "value": "paye-umbrella", "label": "Through PAYE or an umbrella company" },
+            { "value": "alongside-salaried", "label": "Alongside a salaried GP role" },
+            { "value": "planning", "label": "I am planning to start locum work" },
+            { "value": "other", "label": "Other arrangements \u2013 please specify", "other": true }
+          ]
+        },
+        {
+          "id": "company_name",
+          "label": "What is the name of your limited company?",
+          "type": "text",
+          "show_if": { "question": "locum_arrangement", "in": ["limited-company"] }
+        },
+        {
+          "id": "nhs_pension_locum",
+          "label": "Do you contribute to the NHS pension scheme through your locum work?",
+          "type": "single",
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "unsure", "label": "I am unsure about my eligibility" },
+            { "value": "need-help", "label": "I need help with my pension records or forms" },
+            { "value": "not-applicable", "label": "Not applicable" }
+          ]
+        },
+        {
+          "id": "services_required",
+          "label": "What would you like our help with?",
+          "type": "multi",
+          "options": [
+            { "value": "self-assessment", "label": "Self Assessment tax returns" },
+            { "value": "starting-self-employment", "label": "Starting self-employment as a locum GP" },
+            { "value": "limited-vs-self-employed", "label": "Limited company versus self-employment" },
+            { "value": "expenses-mileage", "label": "Claiming locum expenses and mileage" },
+            { "value": "locum-forms", "label": "NHS Locum Forms A and B" },
+            { "value": "type2-forms", "label": "Type 2 pension forms, where applicable" },
+            { "value": "missing-records", "label": "Outstanding NHS pension records" },
+            { "value": "ir35", "label": "IR35 and employment status" },
+            { "value": "mtd", "label": "Making Tax Digital and bookkeeping" },
+            { "value": "payments-on-account", "label": "Tax planning and managing payments on account" },
+            { "value": "additional-income", "label": "Additional private or rental income" },
+            { "value": "ongoing-support", "label": "Ongoing accounting and tax support" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true },
+            { "value": "unsure", "label": "Unsure \u2013 I would appreciate some guidance", "exclusive": true }
+          ]
+        }
+      ]
+    },
+    "gp-partner": {
+      "title": "Your personal tax and pension affairs",
+      "circumstances_example": "For example, I am a GP partner in one practice and my Type 1 pension certificate needs checking.",
+      "questions": [
+        {
+          "id": "partner_circumstances",
+          "label": "Which best describes your current circumstances?",
+          "type": "multi",
+          "options": [
+            { "value": "existing-partner", "label": "Existing GP partner" },
+            { "value": "recently-joined", "label": "Recently joined a GP partnership" },
+            { "value": "considering", "label": "Considering becoming a GP partner" },
+            { "value": "leaving", "label": "Planning to leave a GP partnership" },
+            { "value": "retirement", "label": "Planning retirement" },
+            { "value": "multi-practice", "label": "Partner in more than one practice" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true }
+          ]
+        },
+        {
+          "id": "tax_return_preparer",
+          "label": "Who currently prepares your personal tax return and pension certificates?",
+          "type": "single",
+          "options": [
+            { "value": "practice-accountant", "label": "My practice's accountant" },
+            { "value": "own-accountant", "label": "My own separate accountant" },
+            { "value": "self", "label": "I prepare them myself" },
+            { "value": "none", "label": "I do not currently have arrangements in place" },
+            { "value": "unsure", "label": "I am unsure" }
+          ]
+        },
+        {
+          "id": "services_required",
+          "label": "What would you like our help with?",
+          "type": "multi",
+          "options": [
+            { "value": "self-assessment", "label": "Personal Self Assessment tax returns" },
+            { "value": "partnership-income", "label": "GP partnership income and personal tax planning" },
+            { "value": "type1-certificates", "label": "Type 1 NHS pension certificates" },
+            { "value": "outstanding-certificates", "label": "Outstanding pension certificates" },
+            { "value": "annual-allowance", "label": "NHS pension annual allowance" },
+            { "value": "mccloud", "label": "McCloud remedy" },
+            { "value": "scheme-pays", "label": "Scheme Pays applications" },
+            { "value": "joining-leaving", "label": "Joining or leaving a GP partnership" },
+            { "value": "premises", "label": "Surgery premises ownership and related tax matters" },
+            { "value": "additional-income", "label": "Additional private or locum income" },
+            { "value": "family-planning", "label": "Family tax planning" },
+            { "value": "retirement", "label": "Retirement-related tax planning" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true },
+            { "value": "unsure", "label": "Unsure \u2013 I would appreciate some guidance", "exclusive": true }
+          ]
+        }
+      ]
+    },
+    "gp-practice": {
+      "title": "About your practice",
+      "replaces": ["enquiry_motivation"],
+      "circumstances_example": "For example, we are a six-partner GMS practice looking for a specialist medical accountant.",
+      "questions": [
+        {
+          "id": "practice_role",
+          "label": "What is your role within the practice?",
+          "type": "single",
+          "options": [
+            { "value": "gp-partner", "label": "GP partner" },
+            { "value": "senior-partner", "label": "Managing or senior partner" },
+            { "value": "practice-manager", "label": "Practice manager" },
+            { "value": "finance-manager", "label": "Finance manager" },
+            { "value": "other-representative", "label": "Other authorised representative" }
+          ]
+        },
+        {
+          "id": "practice_name",
+          "label": "Practice name",
+          "type": "text"
+        },
+        {
+          "id": "practice_partner_count",
+          "label": "Number of GP partners",
+          "type": "number",
+          "help": "Zero is allowed for non-partnership practice structures."
+        },
+        {
+          "id": "practice_site_count",
+          "label": "Number of practice sites",
+          "type": "number"
+        },
+        {
+          "id": "practice_list_size",
+          "label": "Approximate patient list size",
+          "type": "number"
+        },
+        {
+          "id": "practice_contract_type",
+          "label": "Which type of NHS contract does your practice hold?",
+          "type": "single",
+          "options": [
+            { "value": "gms", "label": "General Medical Services (GMS)" },
+            { "value": "pms", "label": "Personal Medical Services (PMS)" },
+            { "value": "apms", "label": "Alternative Provider Medical Services (APMS)" },
+            { "value": "other", "label": "Other contract arrangement" },
+            { "value": "unsure", "label": "Unsure" }
+          ]
+        },
+        {
+          "id": "practice_services",
+          "label": "What services are you looking for?",
+          "type": "multi",
+          "options": [
+            { "value": "annual-accounts", "label": "Annual practice accounts and partnership tax returns" },
+            { "value": "partners-tax-returns", "label": "Partners' personal tax returns" },
+            { "value": "type1-certificates", "label": "Type 1 NHS pension certificates" },
+            { "value": "pension-estimates", "label": "Annual pension estimates and contribution reconciliations" },
+            { "value": "bookkeeping", "label": "Bookkeeping and cloud accounting" },
+            { "value": "payroll", "label": "Payroll and workplace pensions" },
+            { "value": "management-accounts", "label": "Management accounts and financial reporting" },
+            { "value": "benchmarking", "label": "Practice benchmarking and profitability reviews" },
+            { "value": "drawings", "label": "Partners' drawings and profit allocations" },
+            { "value": "nhs-reconciliations", "label": "NHS income and funding reconciliations" },
+            { "value": "joining-leaving", "label": "Joining or leaving partners" },
+            { "value": "premises", "label": "Surgery premises and property matters" },
+            { "value": "pcn-accounting", "label": "PCN accounting and financial support" },
+            { "value": "review-arrangements", "label": "Review of existing accounting arrangements" },
+            { "value": "outsourced", "label": "Full outsourced accounting service" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true },
+            { "value": "unsure", "label": "Unsure \u2013 we would appreciate some guidance", "exclusive": true }
+          ]
+        },
+        {
+          "id": "practice_software",
+          "label": "Which accounting software does your practice currently use?",
+          "type": "single",
+          "options": [
+            { "value": "xero", "label": "Xero" },
+            { "value": "quickbooks", "label": "QuickBooks" },
+            { "value": "sage", "label": "Sage" },
+            { "value": "spreadsheets", "label": "Excel or spreadsheets" },
+            { "value": "other", "label": "Other software \u2013 please specify", "other": true },
+            { "value": "unsure", "label": "Unsure", "exclusive": true }
+          ]
+        },
+        {
+          "id": "practice_motivation",
+          "label": "What is the main reason you are considering a new accountant?",
+          "type": "multi",
+          "options": [
+            { "value": "specialist", "label": "We need a specialist medical accountant" },
+            { "value": "proactive-advice", "label": "We are not receiving sufficient proactive advice" },
+            { "value": "accuracy", "label": "We have concerns about the accuracy or timeliness of our accounts" },
+            { "value": "nhs-pensions", "label": "We need more support with NHS pensions" },
+            { "value": "reporting", "label": "We want to improve our financial reporting and profitability" },
+            { "value": "current-retiring", "label": "Our current accountant is retiring or withdrawing their services" },
+            { "value": "costs", "label": "We are reviewing our accounting costs" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true }
+          ]
+        }
+      ]
+    },
+    "hospital-doctor": {
+      "title": "Your hospital income",
+      "circumstances_example": "For example, I am a specialty doctor with bank shifts and rental income, and I need help with my tax return.",
+      "questions": [
+        {
+          "id": "income_sources",
+          "label": "Which income sources currently apply to you?",
+          "type": "multi",
+          "options": [
+            { "value": "nhs-employment", "label": "NHS employment" },
+            { "value": "multi-employer", "label": "Employment with more than one hospital or organisation" },
+            { "value": "locum-bank", "label": "Additional locum or bank shifts" },
+            { "value": "private-work", "label": "Private medical work" },
+            { "value": "self-employed", "label": "Self-employed income" },
+            { "value": "rental", "label": "Rental property income" },
+            { "value": "other", "label": "Other income \u2013 please specify", "other": true }
+          ]
+        },
+        {
+          "id": "services_required",
+          "label": "What would you like our help with?",
+          "type": "multi",
+          "options": [
+            { "value": "personal-tax-returns", "label": "Personal tax returns" },
+            { "value": "tax-codes", "label": "Tax code reviews and PAYE overpayments" },
+            { "value": "professional-expenses", "label": "Claiming professional subscriptions and expenses" },
+            { "value": "locum-income", "label": "Additional locum income" },
+            { "value": "annual-allowance", "label": "NHS pension annual allowance" },
+            { "value": "mccloud", "label": "McCloud remedy" },
+            { "value": "limited-company", "label": "Limited company advice" },
+            { "value": "student-loan", "label": "Student loan repayment and tax issues" },
+            { "value": "childcare", "label": "Tax-Free Childcare eligibility" },
+            { "value": "rental-income", "label": "Rental income" },
+            { "value": "general-planning", "label": "General tax planning" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true },
+            { "value": "unsure", "label": "Unsure \u2013 I would appreciate some guidance", "exclusive": true }
+          ]
+        }
+      ]
+    },
+    "trainee-doctor": {
+      "title": "Where you are in your career",
+      "circumstances_example": "For example, I am an FY2 doctor with bank shifts and I am not sure whether I need to file a tax return.",
+      "questions": [
+        {
+          "id": "career_stage",
+          "label": "What stage of your medical career are you currently at?",
+          "type": "single",
+          "options": [
+            { "value": "foundation", "label": "Foundation doctor \u2013 FY1 or FY2" },
+            { "value": "core-trainee", "label": "Core trainee" },
+            { "value": "registrar", "label": "Specialty registrar" },
+            { "value": "gp-trainee", "label": "GP trainee" },
+            { "value": "clinical-fellow", "label": "Clinical fellow" },
+            { "value": "recently-qualified", "label": "Recently qualified GP or consultant" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true }
+          ]
+        },
+        {
+          "id": "services_required",
+          "label": "What would you like our help with?",
+          "type": "multi",
+          "options": [
+            { "value": "need-return", "label": "Understanding whether I need to submit a tax return" },
+            { "value": "first-return", "label": "Preparing my first tax return" },
+            { "value": "professional-fees", "label": "Claiming tax relief on professional fees" },
+            { "value": "exam-expenses", "label": "Claiming eligible examination and training expenses" },
+            { "value": "tax-codes", "label": "Tax codes and PAYE refunds" },
+            { "value": "locum-bank", "label": "Additional locum or bank work" },
+            { "value": "student-loan", "label": "Student loan repayment issues" },
+            { "value": "self-employment", "label": "Starting self-employment" },
+            { "value": "overseas", "label": "Moving overseas or returning to the UK" },
+            { "value": "rental", "label": "Rental property income" },
+            { "value": "general-support", "label": "General tax and accounting support" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true },
+            { "value": "unsure", "label": "Unsure \u2013 I would appreciate some guidance", "exclusive": true }
+          ]
+        }
+      ]
+    },
+    "hospital-locum": {
+      "title": "Your locum work",
+      "circumstances_example": "For example, I locum through an agency on PAYE and I am unsure about my employment status.",
+      "questions": [
+        {
+          "id": "locum_pay",
+          "label": "How are you currently paid for your locum work?",
+          "type": "multi",
+          "options": [
+            { "value": "nhs-payroll", "label": "Directly through NHS payroll or staff bank" },
+            { "value": "agency-paye", "label": "Through an agency using PAYE" },
+            { "value": "umbrella", "label": "Through an umbrella company" },
+            { "value": "limited-company", "label": "Through my own limited company" },
+            { "value": "self-employed", "label": "As a self-employed individual" },
+            { "value": "combination", "label": "A combination of the above" },
+            { "value": "planning", "label": "I am planning to start locum work" }
+          ]
+        },
+        {
+          "id": "company_name",
+          "label": "What is the name of your limited company?",
+          "type": "text",
+          "show_if": { "question": "locum_pay", "in": ["limited-company"] }
+        },
+        {
+          "id": "services_required",
+          "label": "What would you like our help with?",
+          "type": "multi",
+          "options": [
+            { "value": "personal-tax-returns", "label": "Personal tax returns" },
+            { "value": "company-accounts", "label": "Limited company accounts" },
+            { "value": "employment-status", "label": "Understanding my employment status" },
+            { "value": "ir35", "label": "IR35 and off-payroll working" },
+            { "value": "expenses", "label": "Claiming eligible travel and professional expenses" },
+            { "value": "tax-codes", "label": "Multiple employment tax codes" },
+            { "value": "nhs-pension", "label": "NHS pension taxation" },
+            { "value": "mtd", "label": "Bookkeeping and Making Tax Digital" },
+            { "value": "tax-planning", "label": "Tax planning for locum income" },
+            { "value": "private-work", "label": "Starting private medical work" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true },
+            { "value": "unsure", "label": "Unsure \u2013 I would appreciate some guidance", "exclusive": true }
+          ]
+        }
+      ]
+    },
+    "private-consultant": {
+      "title": "Your private practice",
+      "circumstances_example": "For example, I run a private clinic through a limited company and need help with VAT and profit extraction.",
+      "questions": [
+        {
+          "id": "practice_structure",
+          "label": "How is your private medical practice currently structured?",
+          "type": "single",
+          "options": [
+            { "value": "sole-trader", "label": "Sole trader" },
+            { "value": "limited-company", "label": "Limited company" },
+            { "value": "partnership", "label": "Partnership or LLP" },
+            { "value": "group", "label": "Group of companies" },
+            { "value": "not-established", "label": "Not yet established" },
+            { "value": "unsure", "label": "Unsure" }
+          ]
+        },
+        {
+          "id": "business_name",
+          "label": "What is the name of your business or company?",
+          "type": "text",
+          "show_if": { "question": "practice_structure", "in": ["limited-company", "partnership", "group"] }
+        },
+        {
+          "id": "business_stage",
+          "label": "What stage is your business currently at?",
+          "type": "single",
+          "options": [
+            { "value": "planning", "label": "Planning to start private practice" },
+            { "value": "recently-established", "label": "Recently established" },
+            { "value": "growing", "label": "Established and growing" },
+            { "value": "expanding", "label": "Expanding into additional clinics or services" },
+            { "value": "restructuring", "label": "Considering restructuring" },
+            { "value": "exit", "label": "Planning to sell or retire" }
+          ]
+        },
+        {
+          "id": "services_required",
+          "label": "What would you like our help with?",
+          "type": "multi",
+          "options": [
+            { "value": "setting-up", "label": "Setting up a private medical business" },
+            { "value": "company-formation", "label": "Limited company formation" },
+            { "value": "accounts-corporation-tax", "label": "Annual accounts and Corporation Tax" },
+            { "value": "personal-tax-returns", "label": "Personal tax returns" },
+            { "value": "bookkeeping", "label": "Bookkeeping and management accounts" },
+            { "value": "payroll", "label": "Payroll and staff pensions" },
+            { "value": "vat", "label": "VAT treatment of medical and non-medical services" },
+            { "value": "profit-extraction", "label": "Salary, dividends and profit extraction" },
+            { "value": "family-shareholding", "label": "Family shareholding and tax planning" },
+            { "value": "restructuring", "label": "Business restructuring or holding company arrangements" },
+            { "value": "growth", "label": "Business growth and financial planning" },
+            { "value": "changing-accountants", "label": "Changing accountants" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true },
+            { "value": "unsure", "label": "Unsure \u2013 I would appreciate some guidance", "exclusive": true }
+          ]
+        }
+      ]
+    },
+    "pcn": {
+      "title": "Your organisation",
+      "circumstances_example": "For example, I manage an incorporated PCN and we need help with NHS funding reconciliations.",
+      "questions": [
+        {
+          "id": "organisation_type",
+          "label": "Which type of organisation do you represent?",
+          "type": "single",
+          "options": [
+            { "value": "pcn", "label": "Primary Care Network" },
+            { "value": "incorporated-pcn", "label": "Incorporated PCN" },
+            { "value": "federation", "label": "GP federation" },
+            { "value": "other", "label": "Other primary care organisation" }
+          ]
+        },
+        {
+          "id": "organisation_name",
+          "label": "What is the name of your organisation?",
+          "type": "text"
+        },
+        {
+          "id": "organisation_role",
+          "label": "What is your role?",
+          "type": "single",
+          "options": [
+            { "value": "clinical-director", "label": "Clinical director" },
+            { "value": "pcn-manager", "label": "PCN manager" },
+            { "value": "finance-manager", "label": "Finance manager" },
+            { "value": "director", "label": "Director" },
+            { "value": "gp-partner", "label": "GP partner" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true }
+          ]
+        },
+        {
+          "id": "services_required",
+          "label": "What would you like our help with?",
+          "type": "multi",
+          "options": [
+            { "value": "accounts-tax", "label": "Annual accounts and tax compliance" },
+            { "value": "incorporation", "label": "PCN incorporation and business structure" },
+            { "value": "nhs-funding", "label": "NHS funding and expenditure reconciliations" },
+            { "value": "arrs", "label": "ARRS funding and financial reporting" },
+            { "value": "management-accounts", "label": "Management accounts" },
+            { "value": "bookkeeping", "label": "Bookkeeping" },
+            { "value": "payroll", "label": "Payroll and pensions" },
+            { "value": "vat", "label": "VAT and tax compliance" },
+            { "value": "reporting", "label": "Financial reporting to member practices" },
+            { "value": "budgeting", "label": "Budgeting and forecasting" },
+            { "value": "outsourced", "label": "Full outsourced finance function" },
+            { "value": "other", "label": "Other \u2013 please specify", "other": true },
+            { "value": "unsure", "label": "Unsure \u2013 we would appreciate some guidance", "exclusive": true }
+          ]
+        }
+      ]
+    }
+  }
+}
