@@ -26,40 +26,12 @@ export default defineConfig(({ mode }) => ({
     allowedHosts: ['crm.sial-accountants.co.uk', '.up.railway.app'],
   },
   build: {
-    // Ant Design is isolated in its own long-lived chunk, so its size is expected.
+    // Chunking is left to Vite/Rolldown. The hand-written manualChunks groups
+    // this project used to declare produced a circular chunk graph: the antd
+    // chunk imported Rolldown's CommonJS helper from the app chunk, so the very
+    // first statement threw "e is not a function" in production and the page
+    // rendered blank. The automatic splitter keeps execution order correct and
+    // already isolates antd per route (table, date-picker, form, tokens).
     chunkSizeWarningLimit: 1200,
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          const moduleId = id.replace(/\\/g, '/')
-          if (!moduleId.includes('node_modules')) {
-            return undefined
-          }
-          if (
-            moduleId.includes('node_modules/antd') ||
-            moduleId.includes('node_modules/@ant-design')
-          ) {
-            return 'antd'
-          }
-          if (moduleId.includes('node_modules/@tanstack')) {
-            return 'query'
-          }
-          if (moduleId.includes('node_modules/zustand')) {
-            return 'state'
-          }
-          if (moduleId.includes('node_modules/axios')) {
-            return 'http'
-          }
-          if (
-            /node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(
-              moduleId,
-            )
-          ) {
-            return 'react'
-          }
-          return undefined
-        },
-      },
-    },
   },
 }))
