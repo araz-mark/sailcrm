@@ -228,48 +228,17 @@ logger.info(f"Trusted hosts (Host header): {config.security.trusted_hosts}")
 # ===========================================
 # SECURITY MIDDLEWARE (Order matters!)
 # ===========================================
+# Starlette wraps middleware so the LAST one added runs FIRST (outermost).
+# Inbound order, outermost to innermost:
+#   request trace -> CORS -> security headers -> error envelope ->
+#   beacon body -> CSRF -> rate limit -> request limits -> trusted host -> app
+#
+# CORSMiddleware must wrap every middleware that can answer on its own (rate
+# limit 429, request limits 413/414/431, trusted host 400, CSRF 403). A
+# rejection rendered outside CORS carries no Access-Control-Allow-Origin, and
+# the browser then reports "blocked by CORS policy" instead of the real 4xx.
 
-# 1. Security Headers - Add security headers to all responses
-app.add_middleware(SecurityHeadersMiddleware)
-
-# 1b. Error envelope - a crash must answer INSIDE the CORS layer. Middleware
-# added later wraps earlier ones, so this sits under CORSMiddleware deliberately:
-# an unhandled exception that escapes to ServerErrorMiddleware comes back with
-# no Access-Control-Allow-Origin, and the browser then reports a CORS failure,
-# which hides the real 500 from both the visitor and whoever is debugging it.
-async def _error_envelope_middleware(request: Request, call_next):
-    try:
-        return await call_next(request)
-    except Exception as exc:  # noqa: BLE001 - last-resort guard, logged below
-        logger.error(
-            "Unhandled error on %s %s: %s",
-            request.method,
-            request.url.path,
-            exc,
-            exc_info=True,
-        )
-        return JSONResponse(
-            status_code=500,
-            content={
-                "error": "Internal server error",
-                "error_code": "1000",
-                "message": "An unexpected error occurred",
-            },
-        )
-
-
-app.middleware("http")(_error_envelope_middleware)
-
-# 2. CORS - Configure cross-origin resource sharing
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=config.security.cors_origins,
-    allow_credentials=config.security.cors_allow_credentials,
-    allow_methods=config.security.cors_allow_methods,
-    allow_headers=config.security.cors_allow_headers,
-)
-
-# 3. Trusted Host — validate Host header (SECURITY_TRUSTED_HOSTS; see env.template)
+# 1. Trusted Host — validate Host header (SECURITY_TRUSTED_HOSTS; see env.template)
 # Also auto-allow the hostnames Railway uses for health probes and domains.
 _allowed_hosts = _trusted_hosts_with_railway_probe(list(config.security.trusted_hosts))
 logger.info("Trusted hosts (effective): %s", _allowed_hosts)
@@ -278,10 +247,10 @@ app.add_middleware(
     allowed_hosts=_allowed_hosts,
 )
 
-# 4. Request Limits - Prevent DoS attacks by limiting request size
+# 2. Request Limits - Prevent DoS attacks by limiting request size
 app.add_middleware(RequestLimitsMiddleware)
 
-# 5. Rate Limiting - Protect against brute force and API abuse
+# 3. Rate Limiting - Protect against brute force and API abuse
 # Stricter limits for the credential endpoints; every other route uses the
 # global limit from SecurityConfig. Development triples the allowance.
 _dev = config.is_development()
@@ -330,15 +299,59 @@ app.add_middleware(
     strict_paths=auth_limits
 )
 
-# 6. CSRF Protection - Protect against cross-site request forgery
+# 4. CSRF Protection - Protect against cross-site request forgery
 # Note: For JWT-based auth, CSRF is less critical but still recommended
 app.add_middleware(CSRFProtectionMiddleware, enable_csrf=config.security.enable_csrf)
 
-# 7. Beacon Body — let the tracking endpoints accept the un-preflighted
+# 5. Beacon Body — let the tracking endpoints accept the un-preflighted
 # text/plain body that navigator.sendBeacon is limited to (see track.js).
 app.add_middleware(BeaconBodyMiddleware)
 
-# 8. Request Trace — MUST be added last so it wraps all other middleware
+# 6. Error envelope - a crash must answer INSIDE the CORS layer. Middleware
+# added later wraps earlier ones, so this sits under CORSMiddleware deliberately;
+# it is registered after the security middlewares above so a crash in any of
+# them is also converted into the JSON envelope. An unhandled exception that
+# escapes to ServerErrorMiddleware comes back with no Access-Control-Allow-Origin,
+# and the browser then reports a CORS failure, hiding the real 500.
+async def _error_envelope_middleware(request: Request, call_next):
+    try:
+        return await call_next(request)
+    except Exception as exc:  # noqa: BLE001 - last-resort guard, logged below
+        logger.error(
+            "Unhandled error on %s %s: %s",
+            request.method,
+            request.url.path,
+            exc,
+            exc_info=True,
+        )
+        return JSONResponse(
+            status_code=500,
+            content={
+                "error": "Internal server error",
+                "error_code": "1000",
+                "message": "An unexpected error occurred",
+            },
+        )
+
+
+app.middleware("http")(_error_envelope_middleware)
+
+# 7. Security Headers - Add security headers to all responses
+app.add_middleware(SecurityHeadersMiddleware)
+
+# 8. CORS - Configure cross-origin resource sharing
+# Registered after the middlewares that can short-circuit a request so every
+# response — including 429/413/431/400 rejections and crash envelopes — is
+# decorated with Access-Control-Allow-Origin before it leaves the app.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=config.security.cors_origins,
+    allow_credentials=config.security.cors_allow_credentials,
+    allow_methods=config.security.cors_allow_methods,
+    allow_headers=config.security.cors_allow_headers,
+)
+
+# 9. Request Trace — MUST be added last so it wraps all other middleware
 # and therefore executes first on every inbound request.
 app.middleware("http")(_request_trace_middleware)
 

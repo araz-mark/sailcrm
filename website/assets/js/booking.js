@@ -1515,6 +1515,13 @@
       return;
     }
 
+    /* Confirm is limited to 5 attempts a minute per visitor; now that the 429
+       carries CORS headers the wizard can say so instead of a generic failure. */
+    if (error && error.status === 429) {
+      notifyWithWays('Too many booking attempts just now. Wait a minute and try again, or');
+      return;
+    }
+
     /* Validation names the field the API refused; step 3 owns all of them. */
     if (error && error.status === 400) {
       var field = error.details && error.details.field ? String(error.details.field) : '';

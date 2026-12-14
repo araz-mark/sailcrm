@@ -180,7 +180,11 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         self._cleanup_old_entries()
 
         max_requests, window = self._limits_for_path(path)
-        history = self.request_history[identifier]
+        # History is per (client, path), mirroring the Redis key. Keying only by
+        # client made every earlier call from the IP count against a strict
+        # path's budget: a wizard's availability GETs and draft POSTs ate the
+        # 5/min confirm allowance before the visitor even pressed Book.
+        history = self.request_history[f"{identifier}:{path}"]
 
         cutoff_time = now - timedelta(seconds=window)
         history[:] = [ts for ts in history if ts > cutoff_time]
