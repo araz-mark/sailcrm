@@ -209,7 +209,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="SIAL Accountants API",
     description="API for the SIAL Accountants website (CMS, forms, pricing, analytics, consent, marketing)",
-    version="1.0.0",
+    version="1.0.1",
     docs_url="/docs",
     redoc_url="/redoc",
     lifespan=lifespan,
@@ -416,7 +416,7 @@ async def root():
     """Root endpoint."""
     return {
         "message": "SIAL Accountants API",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "status": "healthy"
     }
 
