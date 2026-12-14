@@ -1355,7 +1355,10 @@
 
   function loadCaptcha(key) {
     if (!key || !captchaApplies()) return Promise.resolve();
-    if (window.grecaptcha && typeof window.grecaptcha.execute === 'function') {
+    /* api.js is a stub: it defines ready() and fetches the real release from
+       gstatic, and only that release defines execute(). Guarding on execute()
+       here appended a second script tag on every call. */
+    if (window.grecaptcha && typeof window.grecaptcha.ready === 'function') {
       return Promise.resolve();
     }
     if (!captchaLoading) {
@@ -1370,7 +1373,7 @@
           resolve();
         };
         document.head.appendChild(script);
-        setTimeout(resolve, 4000);
+        setTimeout(resolve, 10000);
       });
     }
     return captchaLoading;
@@ -1380,20 +1383,32 @@
     return new Promise(function (resolve) {
       if (!key || !captchaApplies()) { resolve(''); return; }
       /* One answer, delivered once: a key Google refuses can leave ready()
-         never firing, and a stuck token must not strand the wizard. */
+         never firing, and a stuck token must not strand the wizard. The
+         ceiling has to cover a cold cache, where api.js only queues ready()
+         and the release script still has to arrive from gstatic. */
       var settled = false;
       function done(token) {
         if (settled) return;
         settled = true;
         resolve(token || '');
       }
-      setTimeout(function () { done(''); }, 5000);
+      setTimeout(function () {
+        if (window.console && console.warn) console.warn('booking: reCAPTCHA token timed out');
+        done('');
+      }, 20000);
       loadCaptcha(key).then(function () {
-        if (!window.grecaptcha || typeof window.grecaptcha.execute !== 'function') {
+        if (!window.grecaptcha || typeof window.grecaptcha.ready !== 'function') {
+          if (window.console && console.warn) console.warn('booking: reCAPTCHA script unavailable');
           done('');
           return;
         }
+        /* Testing execute() before ready() races the gstatic boot and gave up
+           in the same tick, so every cold visit sent an empty token. */
         window.grecaptcha.ready(function () {
+          if (typeof window.grecaptcha.execute !== 'function') {
+            done('');
+            return;
+          }
           window.grecaptcha.execute(key, { action: actionName }).then(
             function (token) { done(token); },
             function (error) {

@@ -73,19 +73,7 @@
 </div>
 
 {% if consult_modal %}
-<dialog class="profile-modal consult-modal" id="consultModal" aria-labelledby="consult-modal-title">
-  <div class="profile-modal__panel enquiry-panel consult-modal__panel">
-    <button class="profile-modal__close" type="button" data-consult-close aria-label="Close the question form">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-    <h2 class="enquiry-panel__title" id="consult-modal-title">Submit your question</h2>
-    <p class="enquiry-panel__note">Tell us a little about you and what you need. It only takes a minute.</p>
-
-    {% set contact_form_key = "free_consultation" %}
-    {% set contact_form_labelledby = "consult-modal-title" %}
-    {% include "partials/_contact_form.html" %}
-  </div>
-</dialog>
+{% include "partials/_contact_modal.html" %}
 {% endif %}
 
 {% if consult_video_src %}

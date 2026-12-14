@@ -1,0 +1,23 @@
+{# Contact query popup. One dialog per page, opened by any [data-consult-open]
+   element; handler: website/assets/js/forms.js (its last IIFE). The form it
+   holds is the shared contact form (partials/_contact_form.html), in the DOM at
+   load, so the same lead-submit block above owns submission.
+
+   Used by the tax-returns hero card (button + dialog) and the homepage
+   "Switching takes one email" tile. Set before including:
+     contact_modal_title    - dialog heading, default "Submit your question"
+     contact_modal_note     - supporting line under the heading
+     contact_modal_form_key - data-form-key, default "free_consultation" #}
+<dialog class="profile-modal consult-modal" id="consultModal" aria-labelledby="consult-modal-title">
+  <div class="profile-modal__panel enquiry-panel consult-modal__panel">
+    <button class="profile-modal__close" type="button" data-consult-close aria-label="Close the question form">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h2 class="enquiry-panel__title" id="consult-modal-title">{{ contact_modal_title|default('Submit your question') }}</h2>
+    <p class="enquiry-panel__note">{{ contact_modal_note|default('Tell us a little about you and what you need. It only takes a minute.') }}</p>
+
+    {% set contact_form_key = contact_modal_form_key|default('free_consultation') %}
+    {% set contact_form_labelledby = "consult-modal-title" %}
+    {% include "partials/_contact_form.html" %}
+  </div>
+</dialog>

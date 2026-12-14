@@ -210,8 +210,7 @@
     ],
     "legal": [
       { "label": "Privacy", "href": "/privacy/" },
-      { "label": "Cookies", "href": "/cookies/" },
-      { "label": "Terms", "href": "#" }
+      { "label": "Cookies", "href": "/cookies/" }
     ]
   }
 }

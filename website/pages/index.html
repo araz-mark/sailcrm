@@ -298,7 +298,7 @@
         <p>Specialist accounting, budgeting, financial reporting and support with PCN funding arrangements.</p>
       </a>
 
-      <a class="tile tile--teal" href="#start">
+      <a class="tile tile--teal" href="/contact/" data-consult-open aria-haspopup="dialog" aria-controls="consultModal">
         <span class="tile__text">
           <h3>Switching takes one email</h3>
           <p>Talk through your query, sign our engagement letter online, and we contact your current accountant for your records and take over from there, at any point in the tax year.</p>
@@ -601,4 +601,9 @@
     </div>
   </div>
 </section>
+
+{# The "Switching takes one email" tile opens the contact query popup. Without
+   JavaScript the tile is a plain link to /contact/. #}
+{% set contact_modal_title = "Switching takes one email" %}
+{% include "partials/_contact_modal.html" %}
 {% endblock %}

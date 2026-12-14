@@ -205,7 +205,9 @@
 
   function loadCaptcha(siteKey) {
     if (!siteKey || !captchaApplies()) return Promise.resolve();
-    if (window.grecaptcha && typeof window.grecaptcha.execute === 'function') {
+    /* api.js is a stub: it defines ready() and fetches the real release from
+       gstatic, and only that release defines execute(). */
+    if (window.grecaptcha && typeof window.grecaptcha.ready === 'function') {
       return Promise.resolve();
     }
     if (!captchaLoading) {
@@ -217,7 +219,7 @@
         script.onerror = function () { resolve(); };
         document.head.appendChild(script);
         /* A blocked or slow request must never hold up the submit. */
-        setTimeout(resolve, 4000);
+        setTimeout(resolve, 10000);
       });
     }
     return captchaLoading;
@@ -243,13 +245,20 @@
         settled = true;
         resolve(token || '');
       }
-      setTimeout(function () { done(''); }, 5000);
+      setTimeout(function () { done(''); }, 20000);
       loadCaptcha(siteKey).then(function () {
-        if (!window.grecaptcha || typeof window.grecaptcha.execute !== 'function') {
+        if (!window.grecaptcha || typeof window.grecaptcha.ready !== 'function') {
           done('');
           return;
         }
+        /* ready() fires when the gstatic release boots, which is also when
+           execute() starts existing. Testing execute() before this raced the
+           boot and left every cold submission unscored. */
         window.grecaptcha.ready(function () {
+          if (typeof window.grecaptcha.execute !== 'function') {
+            done('');
+            return;
+          }
           window.grecaptcha.execute(siteKey, { action: actionName }).then(
             function (token) { done(token); },
             function () { done(''); }
