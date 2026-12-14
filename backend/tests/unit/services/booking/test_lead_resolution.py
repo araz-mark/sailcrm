@@ -12,6 +12,7 @@ from uuid import uuid4
 
 import pytest
 
+from backend.libs.integrations.geoip import GeoLocation
 from backend.services.booking.src.domain import refs
 from backend.services.booking.src.services.lead_service import (
     BOOKING_FORM_KEY,
@@ -281,6 +282,49 @@ async def test_the_practice_name_answer_becomes_the_business_name() -> None:
 
     _, params = cur.find("UPDATE leads SET")
     assert "Riverside Surgery" in params
+
+
+async def test_a_new_lead_takes_its_city_from_the_resolved_location() -> None:
+    cur = FakeCursor()
+    location = GeoLocation(
+        city="Manchester", region="England", country_code="GB", source="lookup"
+    )
+
+    await _call(cur, client_location=location)
+
+    _, submission = cur.find("INSERT INTO form_submissions")
+    assert tuple(submission[-4:]) == ("Manchester", "England", "GB", "lookup")
+    _, lead = cur.find("INSERT INTO leads")
+    assert lead[-1] == "Manchester"
+
+
+async def test_a_reused_lead_fills_an_empty_city_without_overwriting_one() -> None:
+    existing = {
+        "submission_id": uuid4(),
+        "lead_id": uuid4(),
+        "stage": "new",
+        "priority": "low",
+        "role": None,
+        "business_name": None,
+        "city": None,
+        "client_city": "Leeds",
+        "tags": [],
+    }
+    cur = FakeCursor(existing=existing)
+
+    await _call(cur, client_location=GeoLocation(city="Manchester"))
+
+    sql, params = cur.find("UPDATE leads SET")
+    assert "city = COALESCE(NULLIF(btrim(city), ''), %s)" in sql
+    # The booking's own answer wins over the older enquiry's.
+    assert "Manchester" in params
+    assert "Leeds" not in params
+
+    existing["client_city"] = "Leeds"
+    cur = FakeCursor(existing=existing)
+    await _call(cur)
+    _, params = cur.find("UPDATE leads SET")
+    assert "Leeds" in params
 
 
 def sql_count(cur: FakeCursor, fragment: str) -> int:

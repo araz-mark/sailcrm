@@ -747,6 +747,69 @@ class GeoIPConfig(BaseSettings):
     )
 
 
+class EmailConfig(BaseSettings):
+    """Outbound staff email (Mailtrap SMTP) for new leads and online bookings.
+
+    Mailtrap's free plan provides 1,000 emails/month and accepts mail over SMTP.
+    ``EMAIL_ENABLED=false`` (the default) makes every send a no-op, so local and
+    test runs never need credentials. Production needs a verified sending domain
+    on Mailtrap and the SMTP token in ``EMAIL_SMTP_PASSWORD``; use the sandbox
+    inbox host/credentials while testing.
+    """
+
+    model_config = SettingsConfigDict(env_prefix="EMAIL_", extra="ignore")
+
+    enabled: bool = Field(default=False, description="Send staff notification emails")
+    smtp_host: Optional[str] = Field(
+        default=None,
+        description="Mailtrap SMTP host (live.smtp.mailtrap.io or sandbox.smtp.mailtrap.io)",
+    )
+    smtp_port: int = Field(default=587, description="587 STARTTLS, 465 TLS, 2525 STARTTLS")
+    smtp_security: str = Field(
+        default="starttls",
+        description="starttls (587/2525) | ssl (465) | none",
+    )
+    smtp_username: Optional[str] = Field(default=None, description="Mailtrap SMTP username (usually 'api')")
+    smtp_password: Optional[str] = Field(default=None, description="Mailtrap SMTP token/password")
+    from_email: Optional[str] = Field(default=None, description="From address on the verified sending domain")
+    from_name: str = Field(default="Sial Accountants", description="Display name on notification emails")
+    crm_base_url: str = Field(
+        default="https://crm.sial-accountants.co.uk",
+        description="CRM origin used for the 'Open in CRM' link",
+    )
+    logo_url: str = Field(
+        default="https://sial-accountants.co.uk/assets/img/logo-sial.png",
+        description="Absolute URL of the Sial logo embedded in the email header",
+    )
+    timeout_seconds: float = Field(default=8.0, description="SMTP connect/send timeout; never slow intake long")
+
+    @field_validator("smtp_host", "smtp_username", "smtp_password", "from_email", mode="before")
+    @classmethod
+    def _clean_optional_text(cls, v: Any) -> Any:
+        if not isinstance(v, str):
+            return v
+        cleaned = v.strip().strip('"').strip("'").strip()
+        return cleaned or None
+
+    @field_validator("smtp_security", mode="before")
+    @classmethod
+    def _normalise_security(cls, v: Any) -> str:
+        value = str(v or "starttls").strip().lower()
+        if value not in ("starttls", "ssl", "none"):
+            raise ValueError("EMAIL_SMTP_SECURITY must be starttls, ssl or none")
+        return value
+
+    @property
+    def is_configured(self) -> bool:
+        """True when a message can actually be handed to the SMTP server."""
+        return bool(
+            (self.smtp_host or "").strip()
+            and (self.smtp_username or "").strip()
+            and (self.smtp_password or "").strip()
+            and (self.from_email or "").strip()
+        )
+
+
 class ApplicationConfig(BaseSettings):
     """Environment and debug flags. FastAPI metadata lives in ``api_gateway/src/main.py``."""
 
@@ -818,6 +881,7 @@ class Config:
         self.calendly = CalendlyConfig()
         self.recaptcha = RecaptchaConfig()
         self.geoip = GeoIPConfig()
+        self.email = EmailConfig()
         self.observability = ObservabilityConfig()
         self.security = SecurityConfig()
         self.application = ApplicationConfig()
@@ -844,6 +908,12 @@ class Config:
             logging.warning(
                 "RECAPTCHA_SECRET_KEY is empty in production - "
                 "/api/v1/public/booking/confirm will answer 503 BOOKING_UNAVAILABLE"
+            )
+        if self.email.enabled and not self.email.is_configured:
+            logging.warning(
+                "EMAIL_ENABLED is true but EMAIL_SMTP_HOST, EMAIL_FROM_EMAIL or "
+                "EMAIL_SMTP_USERNAME/PASSWORD is missing - staff lead and booking "
+                "emails will be skipped"
             )
         
         # TODO: Uncomment when external APIs are needed

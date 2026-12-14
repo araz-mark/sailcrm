@@ -34,9 +34,11 @@ Design notes worth keeping in mind when editing:
   ``domain/site_taxonomy``). Pages that ask the visitor, like contact and about,
   keep the submitted sector and leave the role empty.
 * The forms collect no address, so the visitor's city is resolved from their IP
-  at intake (``libs/integrations/geoip``) and stored on the submission. It is
-  enrichment only: an unresolved address stores NULL and the enquiry is still
-  accepted.
+  at intake (``libs/integrations/geoip``) and stored on the submission. When it
+  resolves, it also seeds ``leads.city`` so the prospect is filed where they are
+  from; an edit that leaves ``city`` untouched fills an empty one from the same
+  answer, and never overwrites a value staff typed. It is enrichment only: an
+  unresolved address stores NULL and the enquiry is still accepted.
 """
 
 import asyncio
@@ -489,8 +491,8 @@ class SubmissionService:
                         """
                         INSERT INTO leads
                             (submission_id, stage, form_key, source_page, role,
-                             source, business_name)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s)
+                             source, business_name, city)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                         RETURNING id, stage
                         """,
                         (
@@ -504,6 +506,9 @@ class SubmissionService:
                             # lead card is about, so the CRM shows it without
                             # staff opening the submission detail.
                             practice_name,
+                            # Seed the lead's editable city from the resolved
+                            # location; NULL when the lookup could not answer.
+                            location.city if location else None,
                         ),
                     )
                     lead = await cur.fetchone()
@@ -977,6 +982,26 @@ class SubmissionService:
                         prior = await cur.fetchone()
                         if prior and prior["owner"]:
                             previous_owner = str(prior["owner"])
+
+                    # When staff did not touch the city, fill an empty one from
+                    # the visitor's geo answer. Machine data seeds a blank field
+                    # only; it never overwrites a typed correction (or a value
+                    # staff deliberately cleared, which arrives as ``None``).
+                    if city is UNSET:
+                        await cur.execute(
+                            """
+                            SELECT NULLIF(btrim(l.city), '') AS city,
+                                   NULLIF(btrim(fs.client_city), '') AS client_city
+                            FROM leads l
+                            JOIN form_submissions fs ON fs.id = l.submission_id
+                            WHERE l.id = %s
+                            """,
+                            (lead_id,),
+                        )
+                        geo = await cur.fetchone()
+                        if geo and not geo["city"] and geo["client_city"]:
+                            lead_fields.append("city = %s")
+                            lead_values.append(geo["client_city"])
 
                     if submission_fields:
                         await cur.execute(

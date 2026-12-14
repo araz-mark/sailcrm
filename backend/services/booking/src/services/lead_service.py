@@ -9,12 +9,12 @@ two, so the confirm step reuses the lead it can find before it creates anything
   people mistype one of the two, and a duplicate lead is worse than a missed
   merge because staff have to reconcile it by hand.
 * **Reuse** never steps on staff work. Only an empty ``role``, an empty
-  ``business_name``, the tag list, the priority (and only while the lead is
-  still in its opening stage) and the stage are touched: a booking *is* a
-  booked meeting, so the lead moves to the stage staff named for it — except
-  out of a settled stage (won/lost/cold), because a client who already signed
-  is not re-opened by booking another call. ``owner``, ``source`` and
-  ``followers`` belong to whoever is working the lead.
+  ``business_name``, an empty ``city``, the tag list, the priority (and only
+  while the lead is still in its opening stage) and the stage are touched: a
+  booking *is* a booked meeting, so the lead moves to the stage staff named for
+  it — except out of a settled stage (won/lost/cold), because a client who
+  already signed is not re-opened by booking another call. ``owner``, ``source``
+  and ``followers`` belong to whoever is working the lead.
 * **Create** writes the submission first, then its lead, in the same
   transaction — the same order intake uses, because ``leads.submission_id`` is
   NOT NULL and unique. The submission carries the draft as ``payload`` and the
@@ -39,6 +39,7 @@ from psycopg.types.json import Jsonb
 from backend.libs.common.logging import get_logger
 from backend.libs.contracts.models.form_submission import FORM_KEYS
 from backend.libs.contracts.models.lead import LeadPriority, LeadStage
+from backend.libs.integrations.geoip import GeoLocation
 from backend.services.booking.src.domain import qualification as qualification_rules
 from backend.services.booking.src.domain.refs import Profession
 from backend.services.forms.src.services.attribution_service import resolve_lead_source_slug
@@ -158,6 +159,7 @@ async def resolve_or_create(
     idempotency_key: str,
     client_ip_hash: Optional[str] = None,
     user_agent: Optional[str] = None,
+    client_location: Optional[GeoLocation] = None,
 ) -> Dict[str, Any]:
     """Return the lead for this booking, creating the enquiry if it is new.
 
@@ -165,6 +167,11 @@ async def resolve_or_create(
     share the confirm transaction. ``stage`` is resolved by the caller because
     ``StageService`` reads on its own connection and must not be called while
     this transaction holds a row lock.
+
+    ``client_location`` is the best-effort city resolved from the booking
+    request's address (see ``libs/integrations/geoip``): it seeds an empty
+    ``leads.city`` and is stored on the new submission beside the rest of the
+    machine context. ``None`` is a normal outcome and changes nothing.
     """
     email = (draft.get("email") or "").strip().lower()
     telephone = (draft.get("telephone") or "").strip()
@@ -173,6 +180,7 @@ async def resolve_or_create(
     business_name = business_name_from(answers)
     tracking = _tracking(draft)
     source_page = tracking["source_page"]
+    geo_city = client_location.city if client_location else None
 
     if email or telephone:
         predicates = []
@@ -188,7 +196,7 @@ async def resolve_or_create(
         await cur.execute(
             f"""
             SELECT fs.id AS submission_id, l.id AS lead_id, l.stage, l.priority,
-                   l.role, l.business_name, l.tags
+                   l.role, l.business_name, l.city, l.tags, fs.client_city
             FROM form_submissions fs
             JOIN leads l ON l.submission_id = fs.id
             WHERE ({" OR ".join(predicates)}) AND l.stage <> %s
@@ -201,6 +209,10 @@ async def resolve_or_create(
 
         if existing is not None:
             new_tags = _merge_tags(existing["tags"], [MEETING_BOOKED_TAG, *tags])
+            # The booking's own address answer fills an empty city, falling back
+            # to the original enquiry's resolved city; a city already typed by
+            # staff (or seeded earlier) is left alone.
+            city = geo_city or ((existing.get("client_city") or "").strip() or None)
             # Only a lead nobody has worked yet may be re-prioritised: once staff
             # have moved it, their judgement outranks our rule table.
             upgrade = existing["stage"] == LeadStage.NEW.value and qualification_rules.outranks(
@@ -211,6 +223,7 @@ async def resolve_or_create(
                 UPDATE leads SET
                     role = COALESCE(role, %s),
                     business_name = COALESCE(business_name, %s),
+                    city = COALESCE(NULLIF(btrim(city), ''), %s),
                     tags = %s,
                     stage = CASE WHEN stage = ANY(%s::text[]) THEN stage ELSE %s END,
                     priority = CASE WHEN %s THEN %s::lead_priority ELSE priority END,
@@ -220,6 +233,7 @@ async def resolve_or_create(
                 (
                     profession.role,
                     business_name,
+                    city,
                     new_tags,
                     _SETTLED_STAGES,
                     stage,
@@ -251,9 +265,10 @@ async def resolve_or_create(
         INSERT INTO form_submissions
             (form_key, source_page, page_url, referrer, first_name, last_name, email,
              telephone, telephone_raw, sector, message, services, extra, payload,
-             honeypot_filled, client_ip_hash, user_agent, idempotency_key)
+             honeypot_filled, client_ip_hash, user_agent, idempotency_key,
+             client_city, client_region, client_country_code, client_geo_source)
         VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NULL, '{}', '{}', %s,
-                false, %s, %s, %s)
+                false, %s, %s, %s, %s, %s, %s, %s)
         RETURNING id
         """,
         (
@@ -271,6 +286,10 @@ async def resolve_or_create(
             client_ip_hash,
             (user_agent or "")[:400] or None,
             idempotency_key,
+            geo_city,
+            client_location.region if client_location else None,
+            client_location.country_code if client_location else None,
+            client_location.source if client_location else None,
         ),
     )
     submission = await cur.fetchone()
@@ -279,8 +298,8 @@ async def resolve_or_create(
         """
         INSERT INTO leads
             (submission_id, stage, form_key, source_page, role, priority, tags,
-             source, website)
-        VALUES (%s, %s, %s, %s, %s, %s::lead_priority, %s, %s, %s)
+             source, website, city)
+        VALUES (%s, %s, %s, %s, %s, %s::lead_priority, %s, %s, %s, %s)
         RETURNING id
         """,
         (
@@ -293,6 +312,7 @@ async def resolve_or_create(
             tags,
             source,
             site_of(tracking["page_url"]),
+            geo_city,
         ),
     )
     lead = await cur.fetchone()

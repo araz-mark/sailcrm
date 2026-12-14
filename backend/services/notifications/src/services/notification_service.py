@@ -27,6 +27,10 @@ from backend.libs.contracts.models.notification import (
 from backend.libs.db.connection import get_db_connection
 from backend.libs.realtime.events import EventType, build_event
 from backend.libs.realtime.publisher import publish_staff_event
+from backend.services.notifications.src.services.email_service import (
+    send_booking_created_emails,
+    send_lead_created_emails,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -168,7 +172,8 @@ async def notify_lead_created(lead_id: str) -> None:
             return
 
         name = _display_name(facts)
-        recipients = await _staff_ids(roles=NOTIFY_ROLES)
+        staff = await _staff_recipients(roles=NOTIFY_ROLES)
+        recipients = [str(member["id"]) for member in staff]
         if not recipients:
             return
 
@@ -210,8 +215,14 @@ async def notify_lead_created(lead_id: str) -> None:
                 target_roles=READER_ROLES,
             )
         )
+        # Email is the second channel for the same audience: admins and
+        # editors who are not watching the bell. Best effort, never fatal.
+        emailed = await send_lead_created_emails(facts, staff)
         logger.info(
-            "Notification: lead created lead=%s recipients=%s", lead_id, len(recipients)
+            "Notification: lead created lead=%s recipients=%s emailed=%s",
+            lead_id,
+            len(recipients),
+            emailed,
         )
     except Exception:  # noqa: BLE001 - never break intake for a notification
         logger.exception("Notification failed: lead created lead=%s", lead_id)
@@ -285,7 +296,8 @@ async def notify_booking_created(booking_id: str) -> None:
         title = "New discovery call booked"
         body = " · ".join(part for part in (name, when, method) if part) or None
 
-        recipients = await _staff_ids(roles=NOTIFY_ROLES)
+        staff = await _staff_recipients(roles=NOTIFY_ROLES)
+        recipients = [str(member["id"]) for member in staff]
         owner = _as_str(facts.get("owner"))
         if owner and owner not in recipients:
             recipients.append(owner)
@@ -326,10 +338,14 @@ async def notify_booking_created(booking_id: str) -> None:
                 target_roles=READER_ROLES,
             )
         )
+        # The booking email mirrors the Meeting section (no questionnaire
+        # answers) and goes to active admins and editors only.
+        emailed = await send_booking_created_emails(facts, staff)
         logger.info(
-            "Notification: booking created booking=%s recipients=%s",
+            "Notification: booking created booking=%s recipients=%s emailed=%s",
             booking_id,
             len(recipients),
+            emailed,
         )
     except Exception:  # noqa: BLE001
         logger.exception("Notification failed: booking created booking=%s", booking_id)
@@ -366,10 +382,8 @@ async def publish_lead_changed(
 # -------------------------------------------------------------- internals ---
 
 
-async def _staff_ids(
-    *, roles: Iterable[str], exclude: Iterable[str] = ()
-) -> List[str]:
-    """Active staff in ``roles``, minus anyone in ``exclude``."""
+async def _staff_recipients(*, roles: Iterable[str]) -> List[Dict[str, Any]]:
+    """Active staff in ``roles`` with the fields the bell and email need."""
     wanted = [str(role) for role in roles]
     if not wanted:
         return []
@@ -378,7 +392,7 @@ async def _staff_ids(
         async with conn.cursor() as cur:
             await cur.execute(
                 """
-                SELECT id
+                SELECT id, name, email
                 FROM users
                 WHERE status = 'active' AND role::text = ANY(%s)
                 ORDER BY created_at, id
@@ -387,8 +401,7 @@ async def _staff_ids(
             )
             rows = await cur.fetchall()
 
-    excluded = {str(item) for item in exclude if item}
-    return [str(row["id"]) for row in rows if str(row["id"]) not in excluded]
+    return [dict(row) for row in rows]
 
 
 async def _store(
@@ -435,15 +448,21 @@ async def _store(
 
 
 async def _lead_facts(lead_id: str) -> Optional[Dict[str, Any]]:
-    """The handful of facts a lead notification quotes."""
+    """The facts a lead notification (bell and email) quotes."""
     async with get_db_connection() as conn:
         async with conn.cursor() as cur:
             await cur.execute(
                 """
                 SELECT l.id, l.submission_id, l.stage, l.owner, l.source_page,
-                       l.business_name, fs.first_name, fs.last_name, fs.practice_name
+                       l.source, l.business_name,
+                       src.name AS source_name,
+                       fs.first_name, fs.last_name, fs.practice_name,
+                       fs.email, fs.telephone, fs.telephone_raw, fs.sector,
+                       fs.message, fs.services,
+                       fs.source_page AS submission_source_page
                 FROM leads l
                 JOIN form_submissions fs ON fs.id = l.submission_id
+                LEFT JOIN lead_sources src ON src.slug = l.source
                 WHERE l.id = %s
                 """,
                 (lead_id,),
@@ -452,17 +471,26 @@ async def _lead_facts(lead_id: str) -> Optional[Dict[str, Any]]:
 
 
 async def _booking_facts(booking_id: str) -> Optional[Dict[str, Any]]:
-    """The facts a booking notification quotes, in one query."""
+    """The facts a booking notification quotes, in one query.
+
+    Questionnaire answers are deliberately not selected: staff read them in
+    the CRM, not in the notification email.
+    """
     async with get_db_connection() as conn:
         async with conn.cursor() as cur:
             await cur.execute(
                 """
-                SELECT b.id, b.booking_ref, b.lead_id, b.start_utc,
-                       b.meeting_method, l.owner, l.business_name,
-                       fs.first_name, fs.last_name, fs.practice_name
+                SELECT b.id, b.booking_ref, b.lead_id, b.start_utc, b.end_utc,
+                       b.meeting_method, b.profession, b.status, b.join_url,
+                       b.created_at AS booked_at,
+                       l.owner, l.business_name, l.source_page, l.source,
+                       src.name AS source_name,
+                       fs.first_name, fs.last_name, fs.practice_name,
+                       fs.email, fs.telephone, fs.telephone_raw, fs.sector
                 FROM bookings b
                 JOIN leads l ON l.id = b.lead_id
                 JOIN form_submissions fs ON fs.id = l.submission_id
+                LEFT JOIN lead_sources src ON src.slug = l.source
                 WHERE b.id = %s
                 """,
                 (booking_id,),

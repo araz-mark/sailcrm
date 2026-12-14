@@ -28,6 +28,7 @@ know, ``503`` a calendar or verifier we cannot reach.
 
 from __future__ import annotations
 
+import asyncio
 import math
 import secrets
 from datetime import datetime, timedelta, timezone
@@ -51,6 +52,7 @@ from backend.libs.integrations.calendly.client import (
     CalendlyValidationError,
     location_for_method,
 )
+from backend.libs.integrations.geoip import GeoLocation, resolve_client_location
 from backend.libs.security import recaptcha as recaptcha_verifier
 from backend.services.booking.src.domain import qualification as qualification_rules
 from backend.services.booking.src.domain import questionnaire, refs
@@ -335,8 +337,14 @@ class BookingService:
         token: str,
         client_ip: Optional[str] = None,
         user_agent: Optional[str] = None,
+        request_headers: Optional[Mapping[str, str]] = None,
     ) -> Dict[str, Any]:
-        """Book the draft behind ``token``. Raises a typed exception on failure."""
+        """Book the draft behind ``token``. Raises a typed exception on failure.
+
+        ``request_headers`` feeds the best-effort city lookup (Cloudflare's
+        headers first, an HTTPS provider otherwise), exactly as website intake
+        does; an unresolved address changes nothing.
+        """
         if not payload.consent:
             raise ValidationException(
                 "Please accept how we use your details to book the call",
@@ -370,9 +378,12 @@ class BookingService:
             else questionnaire.validate(profession.id, draft["answers"] or {})
         )
 
-        verdict = await self._verify_recaptcha(
-            payload.recaptcha_token,
-            client_ip=client_ip,
+        verdict, location = await asyncio.gather(
+            self._verify_recaptcha(
+                payload.recaptcha_token,
+                client_ip=client_ip,
+            ),
+            resolve_client_location(client_ip, headers=request_headers),
         )
         if not verdict.verified:
             raise ValidationException(
@@ -419,6 +430,7 @@ class BookingService:
                 questions_skipped=bool(payload.skip_questions),
                 client_ip=client_ip,
                 user_agent=user_agent,
+                client_location=location,
             )
         except _UncertainBooking:
             raise _uncertain(draft["id"])
@@ -658,6 +670,7 @@ class BookingService:
         questions_skipped: bool,
         client_ip: Optional[str],
         user_agent: Optional[str],
+        client_location: Optional[GeoLocation] = None,
     ) -> Dict[str, Any]:
         """Write the booking, its answers and its lead, then close the draft.
 
@@ -689,6 +702,7 @@ class BookingService:
                     questions_skipped=questions_skipped,
                     client_ip=client_ip,
                     user_agent=user_agent,
+                    client_location=client_location,
                     reference=reference,
                     idempotency_key=idempotency_key,
                     location_kind=location_kind,
@@ -729,6 +743,7 @@ class BookingService:
         idempotency_key: str,
         location_kind: Optional[str],
         location_value: Optional[str],
+        client_location: Optional[GeoLocation] = None,
     ) -> Dict[str, Any]:
         event_uri = inquiry.get("event")
         join_url = (event.get("location") or {}).get("join_url")
@@ -746,6 +761,7 @@ class BookingService:
                     idempotency_key=idempotency_key,
                     client_ip_hash=hash_client_ip(client_ip),
                     user_agent=user_agent,
+                    client_location=client_location,
                 )
 
                 await cur.execute(

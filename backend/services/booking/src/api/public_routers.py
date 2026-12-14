@@ -162,6 +162,9 @@ async def confirm_booking(
         token=_token(x_booking_draft, payload.token),
         client_ip=_client_ip(request),
         user_agent=request.headers.get("user-agent"),
+        # Cloudflare's city headers answer directly when proxied; the resolver
+        # falls back to one HTTPS lookup for the address.
+        request_headers=request.headers,
     )
     if result.get("replay"):
         response.status_code = http_status.HTTP_200_OK
