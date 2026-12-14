@@ -690,6 +690,21 @@ class RecaptchaConfig(BaseSettings):
     )
     timeout_seconds: float = Field(default=3.0, description="Siteverify timeout; never slow a booking down")
 
+    @field_validator("secret_key", mode="before")
+    @classmethod
+    def _clean_secret(cls, v: Any) -> Optional[str]:
+        """Drop surrounding quotes and whitespace from a pasted secret.
+
+        A secret copied out of the Google console, a password manager or a
+        chat message often arrives quoted or with a trailing newline; Google
+        then answers ``invalid-input-secret`` and every booking is refused
+        even though the operator believes the value is set.
+        """
+        if not isinstance(v, str):
+            return v
+        cleaned = v.strip().strip('"').strip("'").strip()
+        return cleaned or None
+
     @property
     def is_configured(self) -> bool:
         """True when a token can be verified (a secret is present)."""

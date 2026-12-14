@@ -45,6 +45,12 @@ logger = get_logger(__name__)
 # asked to wait rather than shown a dead end.
 RETRY_AFTER_SECONDS = "60"
 
+# Google error-codes that describe our own configuration, not the visitor's
+# token. They mean the secret and the page's site key do not belong together.
+_SECRET_ERROR_CODES = frozenset(
+    {"invalid-input-secret", "missing-input-secret", "invalid-keys"}
+)
+
 
 @dataclass(frozen=True)
 class RecaptchaVerdict:
@@ -186,6 +192,7 @@ async def verify(
 
     candidate = (token or "").strip()
     if not candidate:
+        logger.warning("recaptcha.missing_token: confirm arrived without a token")
         return RecaptchaVerdict(verified=False, reason="missing-token")
 
     try:
@@ -197,6 +204,18 @@ async def verify(
 
     rejected = _rejected(payload)
     if rejected:
+        codes = {code.strip() for code in rejected.reason.split(",") if code.strip()}
+        if codes & _SECRET_ERROR_CODES:
+            # Google refused OUR credentials, not the visitor's token: the secret
+            # does not belong to the site key the page shipped. That is an
+            # operator error, so answer the visitor honestly and log it loudly
+            # instead of asking them to reload and try again.
+            logger.error(
+                "recaptcha.misconfigured: siteverify refused the secret (%s)",
+                rejected.reason,
+            )
+            raise _unavailable("Online booking is temporarily unavailable. Please call us instead.")
+        logger.warning("recaptcha.rejected: visitor token refused (%s)", rejected.reason)
         return rejected
 
     score, action, hostname = _answer(payload)

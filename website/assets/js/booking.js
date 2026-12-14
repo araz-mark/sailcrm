@@ -1364,7 +1364,11 @@
         script.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(key);
         script.async = true;
         script.onload = function () { resolve(); };
-        script.onerror = function () { resolve(); };
+        script.onerror = function () {
+          /* Google's script itself did not load: a blocker, or a CSP. */
+          if (window.console && console.warn) console.warn('booking: reCAPTCHA script failed to load');
+          resolve();
+        };
         document.head.appendChild(script);
         setTimeout(resolve, 4000);
       });
@@ -1392,7 +1396,12 @@
         window.grecaptcha.ready(function () {
           window.grecaptcha.execute(key, { action: actionName }).then(
             function (token) { done(token); },
-            function () { done(''); }
+            function (error) {
+              /* Domain/key mismatch lands here; Google states the reason in the
+                 console, which is what makes a "missing token" diagnosable. */
+              if (window.console && console.warn) console.warn('booking: reCAPTCHA execute failed', error);
+              done('');
+            }
           );
         });
       });
@@ -1437,6 +1446,14 @@
       }
       return captchaToken(siteKey, 'booking_confirm');
     }).then(function (token) {
+      /* A page that ships the key but cannot mint a token (ad blocker, Google
+         rejecting the key's domain) would otherwise spend a confirm attempt on
+         a request the API must refuse. Say what to do instead. */
+      if (!token && siteKey && captchaApplies()) {
+        var blocked = new Error('We could not load the security check. Turn off any ad blocker, reload the page and try again.');
+        blocked.code = 'CAPTCHA_EMPTY';
+        throw blocked;
+      }
       return request('POST', '/public/booking/confirm', {
         token: draftToken,
         consent: true,
@@ -1515,10 +1532,23 @@
       return;
     }
 
+    if (code === 'CAPTCHA_EMPTY') {
+      notifyWithWays(error.message);
+      return;
+    }
+
     /* Confirm is limited to 5 attempts a minute per visitor; now that the 429
        carries CORS headers the wizard can say so instead of a generic failure. */
     if (error && error.status === 429) {
       notifyWithWays('Too many booking attempts just now. Wait a minute and try again, or');
+      return;
+    }
+
+    /* A 503 is the API saying it cannot safely take a booking (verifier or
+       calendar unavailable). Show its own wording instead of a generic line. */
+    if (error && (error.status === 503 || code === 'BOOKING_UNAVAILABLE'
+      || code === 'CALENDAR_UNAVAILABLE')) {
+      notifyWithWays(error.message || 'Online booking is temporarily unavailable.');
       return;
     }
 
