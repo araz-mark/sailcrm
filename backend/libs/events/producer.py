@@ -3,6 +3,7 @@ import json
 import logging
 import redis.asyncio as redis
 from backend.libs.common.config import get_config
+from backend.libs.common.redis_endpoint import connection_kwargs, endpoint_url
 
 logger = logging.getLogger(__name__)
 
@@ -15,22 +16,12 @@ async def publish_event(channel: str, message: dict) -> None:
         message: The message dictionary/object to publish.
     """
     config = get_config()
-    redis_url = config.redis.redis_url
+    redis_url = endpoint_url(config.redis)
     
     try:
-        # Prepare connection arguments
-        redis_kwargs = {
-            "encoding": "utf-8", 
-            "decode_responses": True,
-        }
-        
-        # Only pass SSL options if SSL is enabled
-        if config.redis.ssl:
-            redis_kwargs["ssl_cert_reqs"] = config.redis.ssl_cert_reqs
-            
         client = redis.from_url(
             redis_url, 
-            **redis_kwargs
+            **connection_kwargs(config.redis)
         )
         
         payload = json.dumps(message)

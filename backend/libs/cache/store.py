@@ -29,6 +29,7 @@ import redis.asyncio as redis_async
 
 from backend.libs.common.config import get_config
 from backend.libs.common.logging import get_logger
+from backend.libs.common.redis_endpoint import connection_kwargs, endpoint_url
 
 logger = get_logger(__name__)
 
@@ -48,16 +49,6 @@ def key(*parts: object) -> str:
     return ":".join([KEY_PREFIX, *[str(part) for part in parts]])
 
 
-def _connection_kwargs() -> dict:
-    cfg = get_config()
-    kwargs: dict = {"encoding": "utf-8", "decode_responses": True}
-    # ``rediss://`` already negotiates TLS; the cert argument only has an effect
-    # when libssl would otherwise verify Upstash's chain.
-    if cfg.redis.ssl:
-        kwargs["ssl_cert_reqs"] = cfg.redis.ssl_cert_reqs
-    return kwargs
-
-
 async def get_client() -> Optional[redis_async.Redis]:
     """Return a live client, or ``None`` when caching is unusable."""
     global _client, _disabled_until
@@ -70,11 +61,11 @@ async def get_client() -> Optional[redis_async.Redis]:
     cfg = get_config()
     try:
         client = redis_async.from_url(
-            cfg.redis.redis_url,
+            endpoint_url(cfg.redis),
             socket_connect_timeout=cfg.redis.socket_connect_timeout,
             socket_timeout=cfg.redis.socket_timeout,
             max_connections=cfg.redis.max_connections,
-            **_connection_kwargs(),
+            **connection_kwargs(cfg.redis),
         )
         await client.ping()
     except Exception as exc:  # noqa: BLE001 - degradation is the design

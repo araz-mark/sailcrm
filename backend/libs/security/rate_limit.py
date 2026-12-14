@@ -24,6 +24,7 @@ from starlette.responses import JSONResponse
 from starlette.types import ASGIApp
 
 from backend.libs.common.config import get_config
+from backend.libs.common.redis_endpoint import connection_kwargs, endpoint_url
 from backend.libs.common.exceptions import ErrorCode
 from backend.libs.common.logging import get_logger
 
@@ -70,14 +71,11 @@ async def _get_redis_rate_limit_client() -> Optional[redis_async.Redis]:
             _redis_rl_client = None
 
     try:
-        kwargs: Dict[str, object] = {"encoding": "utf-8", "decode_responses": False}
-        if cfg.redis.ssl:
-            kwargs["ssl_cert_reqs"] = cfg.redis.ssl_cert_reqs
         client = redis_async.from_url(
-            cfg.redis.redis_url,
+            endpoint_url(cfg.redis),
             socket_connect_timeout=cfg.redis.socket_connect_timeout,
             socket_timeout=cfg.redis.socket_timeout,
-            **kwargs,
+            **connection_kwargs(cfg.redis, decode_responses=False),
         )
         await client.ping()
         _redis_rl_client = client

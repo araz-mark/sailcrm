@@ -15,11 +15,12 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-from typing import Any, Dict, Optional
+from typing import Optional
 
 import redis.asyncio as redis
 
 from backend.libs.common.config import get_config
+from backend.libs.common.redis_endpoint import connection_kwargs, endpoint_url
 from backend.libs.realtime.events import STAFF_EVENTS_CHANNEL
 from backend.libs.realtime.hub import get_hub
 
@@ -31,14 +32,6 @@ _MAX_BACKOFF_SECONDS = 30.0
 _task: Optional[asyncio.Task] = None
 
 
-def _connection_kwargs() -> Dict[str, Any]:
-    cfg = get_config()
-    kwargs: Dict[str, Any] = {"encoding": "utf-8", "decode_responses": True}
-    if cfg.redis.ssl:
-        kwargs["ssl_cert_reqs"] = cfg.redis.ssl_cert_reqs
-    return kwargs
-
-
 async def _listen_forever() -> None:
     cfg = get_config()
     backoff = _INITIAL_BACKOFF_SECONDS
@@ -47,10 +40,10 @@ async def _listen_forever() -> None:
         client: Optional[redis.Redis] = None
         try:
             client = redis.from_url(
-                cfg.redis.redis_url,
+                endpoint_url(cfg.redis),
                 socket_connect_timeout=cfg.redis.socket_connect_timeout,
                 socket_timeout=None,
-                **_connection_kwargs(),
+                **connection_kwargs(cfg.redis),
             )
             async with client.pubsub() as pubsub:
                 await pubsub.subscribe(STAFF_EVENTS_CHANNEL)

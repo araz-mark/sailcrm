@@ -6,6 +6,7 @@ from typing import Any, Optional, Sequence
 import redis.asyncio as redis
 
 from backend.libs.common.config import get_config
+from backend.libs.common.redis_endpoint import connection_kwargs, endpoint_url
 
 logger = logging.getLogger(__name__)
 
@@ -52,30 +53,17 @@ class RedisClient:
                 return
 
             try:
+                redis_cfg = get_config().redis
+                # One URL for both branches: ``redis.from_url`` is the only
+                # constructor that picks the TLS connection class, so building
+                # a URL here is what keeps ``ssl=`` out of the plain class.
                 common_kwargs: dict[str, Any] = {
-                    "decode_responses": True,
                     "socket_timeout": redis_config.get("socket_timeout", 5),
                     "socket_connect_timeout": redis_config.get("socket_connect_timeout", 5),
                     "max_connections": redis_config.get("max_connections", 10),
+                    **connection_kwargs(redis_cfg),
                 }
-                explicit_url = redis_config.get("url")
-                if explicit_url:
-                    if redis_config.get("ssl", False):
-                        common_kwargs["ssl_cert_reqs"] = redis_config.get(
-                            "ssl_cert_reqs",
-                            "none",
-                        )
-                    self._client = redis.from_url(str(explicit_url), **common_kwargs)
-                else:
-                    self._client = redis.Redis(
-                        host=redis_config.get("host", "localhost"),
-                        port=redis_config.get("port", 6379),
-                        password=redis_config.get("password"),
-                        db=redis_config.get("db", 0),
-                        ssl=redis_config.get("ssl", False),
-                        ssl_cert_reqs=redis_config.get("ssl_cert_reqs", "none"),
-                        **common_kwargs,
-                    )
+                self._client = redis.from_url(endpoint_url(redis_cfg), **common_kwargs)
                 logger.info(f"Redis Client initialized for service: {service_name}")
             except Exception as e:
                 logger.error(f"Failed to initialize Redis Client: {e}")
