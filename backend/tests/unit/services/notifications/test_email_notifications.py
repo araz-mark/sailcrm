@@ -23,14 +23,32 @@ pytestmark = pytest.mark.asyncio
 
 
 def _config(**overrides: Any) -> EmailConfig:
+    """SMTP-shaped config; the transport tests pin ``EMAIL_TRANSPORT=smtp``."""
     values: Dict[str, Any] = {
         "enabled": True,
+        "transport": "smtp",
         "smtp_host": "sandbox.smtp.mailtrap.io",
         "smtp_port": 2525,
         "smtp_security": "starttls",
         "smtp_username": "mailtrap-user",
         "smtp_password": "mailtrap-pass",
         "from_email": "no-reply@sial-accountants.co.uk",
+        "from_name": "Sial Accountants",
+        "crm_base_url": "https://crm.sial-accountants.co.uk",
+        "logo_url": "https://sial-accountants.co.uk/assets/img/logo-sial.png",
+    }
+    values.update(overrides)
+    return EmailConfig(**values)
+
+
+def _api_config(**overrides: Any) -> EmailConfig:
+    """HTTPS API config — only a Mailtrap token and a From address are needed."""
+    values: Dict[str, Any] = {
+        "enabled": True,
+        "transport": "api",
+        "api_url": "https://send.api.mailtrap.io/api/send",
+        "smtp_password": "mailtrap-api-token",
+        "from_email": "no-reply@notify.sial-accountants.co.uk",
         "from_name": "Sial Accountants",
         "crm_base_url": "https://crm.sial-accountants.co.uk",
         "logo_url": "https://sial-accountants.co.uk/assets/img/logo-sial.png",
@@ -115,9 +133,55 @@ class _FakeSMTP:
         self.quit_called = True
 
 
+class _FakeResponse:
+    def __init__(self, status_code: int = 200, body: Any = None) -> None:
+        self.status_code = status_code
+        self._body = body if body is not None else {
+            "success": True,
+            "message_ids": ["msg-1"],
+        }
+
+    @property
+    def is_success(self) -> bool:
+        return 200 <= self.status_code < 300
+
+    def json(self) -> Any:
+        return self._body
+
+
+class _FakeAsyncClient:
+    """Records every Mailtrap API POST made through one client instance."""
+
+    instances: List["_FakeAsyncClient"] = []
+    response: Any = None
+    raise_on_post: Exception | None = None
+
+    def __init__(self, **kwargs: Any) -> None:
+        self.kwargs = kwargs
+        self.posts: List[Dict[str, Any]] = []
+        _FakeAsyncClient.instances.append(self)
+
+    async def __aenter__(self) -> "_FakeAsyncClient":
+        return self
+
+    async def __aexit__(self, *_exc: Any) -> bool:
+        return False
+
+    async def post(
+        self, url: str, *, headers: Any = None, json: Any = None
+    ) -> _FakeResponse:
+        if _FakeAsyncClient.raise_on_post is not None:
+            raise _FakeAsyncClient.raise_on_post
+        self.posts.append({"url": url, "headers": headers, "json": json})
+        return _FakeAsyncClient.response or _FakeResponse()
+
+
 @pytest.fixture(autouse=True)
 def _reset_fake_smtp() -> None:
     _FakeSMTP.instances.clear()
+    _FakeAsyncClient.instances.clear()
+    _FakeAsyncClient.response = None
+    _FakeAsyncClient.raise_on_post = None
 
 
 # ------------------------------------------------------------------ lead -----
@@ -378,6 +442,100 @@ async def test_smtp_failure_never_raises_into_the_caller(
     assert await send_emails(messages, config=_config()) == 0
 
 
+async def test_send_emails_posts_to_mailtrap_api_by_default(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(email_transport.httpx, "AsyncClient", _FakeAsyncClient)
+    messages = [
+        OutgoingEmail(
+            to="ali@sial-accountants.co.uk",
+            subject="New lead: Catriona Munro",
+            text_body="Dear Ali Raza,\n\nPlain body",
+            html_body="<html><body><p>HTML body</p></body></html>",
+        ),
+        OutgoingEmail(
+            to="sam@sial-accountants.co.uk",
+            subject="New lead: Catriona Munro",
+            text_body="Dear Sam Editor,\n\nPlain body",
+            html_body="<html><body><p>HTML body</p></body></html>",
+        ),
+    ]
+
+    sent = await send_emails(messages, config=_api_config())
+
+    assert sent == 2
+    assert len(_FakeAsyncClient.instances) == 1
+    client = _FakeAsyncClient.instances[0]
+    assert client.kwargs["timeout"] == 8.0
+    assert [post["json"]["to"] for post in client.posts] == [
+        [{"email": "ali@sial-accountants.co.uk"}],
+        [{"email": "sam@sial-accountants.co.uk"}],
+    ]
+    for post in client.posts:
+        assert post["url"] == "https://send.api.mailtrap.io/api/send"
+        assert post["headers"]["Authorization"] == "Bearer mailtrap-api-token"
+        payload = post["json"]
+        assert payload["from"] == {
+            "email": "no-reply@notify.sial-accountants.co.uk",
+            "name": "Sial Accountants",
+        }
+        assert payload["subject"] == "New lead: Catriona Munro"
+        assert "Plain body" in payload["text"]
+        assert "HTML body" in payload["html"]
+    # The API path never opens an SMTP connection.
+    assert _FakeSMTP.instances == []
+
+
+async def test_api_transport_is_the_default_and_never_touches_smtp(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def _fail(**_kwargs: Any) -> Any:  # pragma: no cover - must never be called
+        raise AssertionError("SMTP must not be contacted when transport is api")
+
+    monkeypatch.setattr(email_transport.aiosmtplib, "SMTP", _fail)
+    monkeypatch.setattr(email_transport.httpx, "AsyncClient", _FakeAsyncClient)
+    # Only the fields production already sets: token + from email.
+    config = EmailConfig(
+        enabled=True,
+        smtp_password="mailtrap-api-token",
+        from_email="no-reply@notify.sial-accountants.co.uk",
+    )
+    assert config.transport == "api"
+    assert config.is_configured is True
+    messages = [
+        OutgoingEmail(to="a@b.co", subject="Hi", text_body="t", html_body="<p>h</p>")
+    ]
+
+    assert await send_emails(messages, config=config) == 1
+
+
+async def test_api_rejection_returns_zero_without_raising(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(email_transport.httpx, "AsyncClient", _FakeAsyncClient)
+    _FakeAsyncClient.response = _FakeResponse(
+        status_code=401,
+        body={"success": False, "errors": ["Unauthorized"]},
+    )
+    messages = [
+        OutgoingEmail(to="a@b.co", subject="Hi", text_body="t", html_body="<p>h</p>")
+    ]
+
+    assert await send_emails(messages, config=_api_config()) == 0
+
+
+async def test_api_request_failure_never_raises_into_the_caller(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(email_transport.httpx, "AsyncClient", _FakeAsyncClient)
+    _FakeAsyncClient.raise_on_post = RuntimeError("Mailtrap unreachable")
+    messages = [
+        OutgoingEmail(to="a@b.co", subject="Hi", text_body="t", html_body="<p>h</p>")
+    ]
+
+    assert await send_emails(messages, config=_api_config()) == 0
+
+
 async def test_notification_helpers_send_and_return_delivery_count(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -419,10 +577,22 @@ async def test_email_config_defaults_to_disabled_and_requires_full_credentials()
         from_email=None,
     )
     assert defaults.enabled is False
+    assert defaults.transport == "api"
+    assert defaults.api_url == "https://send.api.mailtrap.io/api/send"
     assert defaults.is_configured is False
 
     configured = _config()
     assert configured.is_configured is True
 
+    api_configured = _api_config()
+    assert api_configured.is_configured is True
+
+    # SMTP still needs host + username on top of the token and from address.
+    smtp_missing_host = _config(smtp_host="", smtp_username="")
+    assert smtp_missing_host.is_configured is False
+
     with pytest.raises(ValidationError):
         EmailConfig(smtp_security="tls")
+
+    with pytest.raises(ValidationError):
+        EmailConfig(transport="carrier-pigeon")

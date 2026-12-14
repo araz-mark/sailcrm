@@ -748,29 +748,46 @@ class GeoIPConfig(BaseSettings):
 
 
 class EmailConfig(BaseSettings):
-    """Outbound staff email (Mailtrap SMTP) for new leads and online bookings.
+    """Outbound staff email (Mailtrap) for new leads and online bookings.
 
-    Mailtrap's free plan provides 1,000 emails/month and accepts mail over SMTP.
+    Mailtrap's free plan provides 1,000 emails/month. The default transport is
+    the HTTPS Email Sending API (``EMAIL_TRANSPORT=api``) because Railway
+    disables outbound SMTP on Free, Trial and Hobby plans; the API works on
+    every plan. ``EMAIL_TRANSPORT=smtp`` keeps the optional SMTP path for
+    hosts where SMTP is allowed (local development, Railway Pro).
+
     ``EMAIL_ENABLED=false`` (the default) makes every send a no-op, so local and
     test runs never need credentials. Production needs a verified sending domain
-    on Mailtrap and the SMTP token in ``EMAIL_SMTP_PASSWORD``; use the sandbox
-    inbox host/credentials while testing.
+    on Mailtrap and an API token with sending permission in
+    ``EMAIL_SMTP_PASSWORD`` (the same token doubles as the SMTP password).
     """
 
     model_config = SettingsConfigDict(env_prefix="EMAIL_", extra="ignore")
 
     enabled: bool = Field(default=False, description="Send staff notification emails")
+    transport: str = Field(
+        default="api",
+        description="api (Mailtrap HTTPS Email Sending API, works on every Railway plan) | smtp",
+    )
+    api_url: str = Field(
+        default="https://send.api.mailtrap.io/api/send",
+        description="Mailtrap Email Sending API endpoint (transactional stream)",
+    )
     smtp_host: Optional[str] = Field(
         default=None,
-        description="Mailtrap SMTP host (live.smtp.mailtrap.io or sandbox.smtp.mailtrap.io)",
+        description="Mailtrap SMTP host (live.smtp.mailtrap.io or sandbox.smtp.mailtrap.io); smtp transport only",
     )
-    smtp_port: int = Field(default=587, description="587 STARTTLS, 465 TLS, 2525 STARTTLS")
+    smtp_port: int = Field(default=587, description="587 STARTTLS, 465 TLS, 2525 STARTTLS; smtp transport only")
     smtp_security: str = Field(
         default="starttls",
-        description="starttls (587/2525) | ssl (465) | none",
+        description="starttls (587/2525) | ssl (465) | none; smtp transport only",
     )
-    smtp_username: Optional[str] = Field(default=None, description="Mailtrap SMTP username (usually 'api')")
-    smtp_password: Optional[str] = Field(default=None, description="Mailtrap SMTP token/password")
+    smtp_username: Optional[str] = Field(
+        default=None, description="Mailtrap SMTP username (usually 'api'); smtp transport only"
+    )
+    smtp_password: Optional[str] = Field(
+        default=None, description="Mailtrap API token (Bearer token for api, SMTP password for smtp)"
+    )
     from_email: Optional[str] = Field(default=None, description="From address on the verified sending domain")
     from_name: str = Field(default="Sial Accountants", description="Display name on notification emails")
     crm_base_url: str = Field(
@@ -781,7 +798,7 @@ class EmailConfig(BaseSettings):
         default="https://sial-accountants.co.uk/assets/img/logo-sial.png",
         description="Absolute URL of the Sial logo embedded in the email header",
     )
-    timeout_seconds: float = Field(default=8.0, description="SMTP connect/send timeout; never slow intake long")
+    timeout_seconds: float = Field(default=8.0, description="HTTP/SMTP timeout; never slow intake long")
 
     @field_validator("smtp_host", "smtp_username", "smtp_password", "from_email", mode="before")
     @classmethod
@@ -791,6 +808,12 @@ class EmailConfig(BaseSettings):
         cleaned = v.strip().strip('"').strip("'").strip()
         return cleaned or None
 
+    @field_validator("api_url", mode="before")
+    @classmethod
+    def _normalise_api_url(cls, v: Any) -> str:
+        cleaned = str(v or "").strip().strip('"').strip("'").strip()
+        return cleaned or "https://send.api.mailtrap.io/api/send"
+
     @field_validator("smtp_security", mode="before")
     @classmethod
     def _normalise_security(cls, v: Any) -> str:
@@ -799,15 +822,24 @@ class EmailConfig(BaseSettings):
             raise ValueError("EMAIL_SMTP_SECURITY must be starttls, ssl or none")
         return value
 
+    @field_validator("transport", mode="before")
+    @classmethod
+    def _normalise_transport(cls, v: Any) -> str:
+        value = str(v or "api").strip().lower()
+        if value not in ("api", "smtp"):
+            raise ValueError("EMAIL_TRANSPORT must be api or smtp")
+        return value
+
     @property
     def is_configured(self) -> bool:
-        """True when a message can actually be handed to the SMTP server."""
-        return bool(
-            (self.smtp_host or "").strip()
-            and (self.smtp_username or "").strip()
-            and (self.smtp_password or "").strip()
-            and (self.from_email or "").strip()
-        )
+        """True when a message can be handed to Mailtrap over the chosen transport."""
+        if not ((self.smtp_password or "").strip() and (self.from_email or "").strip()):
+            return False
+        if self.transport == "smtp":
+            return bool(
+                (self.smtp_host or "").strip() and (self.smtp_username or "").strip()
+            )
+        return bool((self.api_url or "").strip())
 
 
 class ApplicationConfig(BaseSettings):
