@@ -32,10 +32,14 @@ export const endpoints = {
     lead: (id: string) => `/forms/leads/${id}`,
   },
   bookings: {
-    // Discovery calls booked through the website wizard, held in our database
-    // and mirrored to Calendly. Read-only: cancelling happens in Calendly.
+    // Discovery calls booked through the website wizard or imported from
+    // Calendly. Times are mirrored from Calendly; cancelling in-app cancels
+    // there too, and `sync` triggers a reconciliation sweep on demand.
     list: '/bookings',
     detail: (id: string) => `/bookings/${id}`,
+    cancel: (id: string) => `/bookings/${id}/cancel`,
+    sync: '/bookings/sync',
+    syncStatus: '/bookings/sync-status',
   },
   leadStages: {
     // Settings → Stages: the ordered pipeline the lead form builds its picker

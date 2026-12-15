@@ -6,7 +6,7 @@ raw psycopg cursors, exactly like ``services/forms``. Column types, defaults and
 index names therefore have to stay identical to ``0010_bookings`` — ``alembic
 check`` is what enforces it.
 
-Three tables, three different lifetimes (BookCallStrategy.md §5):
+Four tables, four different lifetimes (BookCallStrategy.md §5):
 
 * ``booking_drafts`` is scratch work: a row is created at step 1 of the wizard
   and patched on every step, so a reload or a detour to the quote page resumes
@@ -21,6 +21,10 @@ Three tables, three different lifetimes (BookCallStrategy.md §5):
 * ``booking_question_answers`` snapshots the questionnaire against the lead.
   ``question_label`` and ``answer_type`` are copied at confirm time so editing
   the questionnaire later cannot rewrite what a visitor was asked.
+* ``calendly_webhook_events`` is the durable inbox for Calendly webhook
+  deliveries: verified and stored synchronously, applied asynchronously, and
+  deduplicated on ``(event, payload.uri)`` so redeliveries are no-ops
+  (0016_calendly_sync).
 
 Statuses are open strings rather than Postgres enums: adding a state (a new
 provider, a rescheduled flow) is a content change, not a migration, which is the
@@ -169,6 +173,30 @@ class Booking(BaseModel):
     # Invitee + event payloads, the evidence for what Calendly accepted.
     raw_response = Column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
 
+    # website | calendly_sync — where the row came from. A wizard confirm adopts
+    # a row the sync imported first, upgrading it to ``website``.
+    source = Column(Text, nullable=False, server_default=text("'website'"))
+    # Cancellation mirrored from Calendly or written by staff.
+    cancelled_at = Column(DateTime(timezone=True), nullable=True)
+    cancellation_reason = Column(Text, nullable=True)
+    cancelled_by = Column(Text, nullable=True)
+    # When the reconciliation sweep last confirmed this row matches Calendly.
+    last_synced_at = Column(DateTime(timezone=True), nullable=True)
+    # A reschedule is two invitees delivered in either order; both links are
+    # stored so the pair can be joined whichever webhook lands first.
+    previous_invitee_uri = Column(Text, nullable=True)
+    next_invitee_uri = Column(Text, nullable=True)
+    rescheduled_from_id = Column(
+        UUID(as_uuid=True),
+        ForeignKey("bookings.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    rescheduled_to_id = Column(
+        UUID(as_uuid=True),
+        ForeignKey("bookings.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+
     __table_args__ = (
         UniqueConstraint("booking_ref", name="uq_bookings_booking_ref"),
         UniqueConstraint("draft_id", name="uq_bookings_draft_id"),
@@ -180,6 +208,9 @@ class Booking(BaseModel):
         Index("ix_bookings_lead_id_start", "lead_id", "start_utc"),
         Index("ix_bookings_status_start", "status", "start_utc"),
         Index("ix_bookings_meeting_method_start", "meeting_method", "start_utc"),
+        Index("ix_bookings_rescheduled_from_id", "rescheduled_from_id"),
+        Index("ix_bookings_rescheduled_to_id", "rescheduled_to_id"),
+        Index("ix_bookings_event_uri", "event_uri"),
         {"extend_existing": True},
     )
 
@@ -244,3 +275,54 @@ class BookingQuestionAnswer(Base):
 
     def __repr__(self) -> str:  # pragma: no cover - debugging aid
         return f"<BookingQuestionAnswer {self.booking_id} {self.question_id}>"
+
+
+class CalendlyWebhookEvent(Base):
+    """One verified Calendly webhook delivery, stored before it is applied.
+
+    Not a ``BaseModel``: a delivery is append-only evidence (``received_at`` is
+    the only creation timestamp) and processing updates the inbox columns in
+    place rather than editing the payload.
+    """
+
+    __tablename__ = "calendly_webhook_events"
+
+    id = Column(
+        UUID(as_uuid=True),
+        primary_key=True,
+        default=uuid.uuid4,
+        server_default=text("gen_random_uuid()"),
+    )
+    # invitee.created | invitee.canceled
+    event_type = Column(Text, nullable=False)
+    # f"{event}:{payload.uri}" — a redelivery collides instead of replaying.
+    dedupe_key = Column(Text, nullable=False)
+    invitee_uri = Column(Text, nullable=True)
+    event_uri = Column(Text, nullable=True)
+    payload = Column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
+    received_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("now()"),
+    )
+    processed_at = Column(DateTime(timezone=True), nullable=True)
+    attempts = Column(Integer, nullable=False, server_default=text("0"))
+    last_error = Column(Text, nullable=True)
+
+    __table_args__ = (
+        UniqueConstraint(
+            "dedupe_key", name="uq_calendly_webhook_events_dedupe_key"
+        ),
+        # The processor only looks for pending rows; the partial index stays
+        # small as processed deliveries accumulate.
+        Index(
+            "ix_calendly_webhook_events_pending",
+            "received_at",
+            postgresql_where=text("processed_at IS NULL"),
+        ),
+        Index("ix_calendly_webhook_events_received_at", "received_at"),
+        {"extend_existing": True},
+    )
+
+    def __repr__(self) -> str:  # pragma: no cover - debugging aid
+        return f"<CalendlyWebhookEvent {self.event_type} {self.dedupe_key}>"

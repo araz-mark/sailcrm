@@ -151,7 +151,48 @@ class BookingSummary(BaseModel):
     telephone: Optional[str] = None
     sector: Optional[str] = None
     source_page: Optional[str] = None
+    # website | calendly_sync — a meeting imported by the sync, or a wizard booking.
+    source: str = "website"
+    cancelled_at: Optional[datetime] = None
+    cancellation_reason: Optional[str] = None
+    cancelled_by: Optional[str] = None
+    last_synced_at: Optional[datetime] = None
+    rescheduled_from_id: Optional[UUID] = None
+    rescheduled_to_id: Optional[UUID] = None
     created_at: datetime
+
+
+class CancelBookingRequest(BaseModel):
+    """Optional note sent to Calendly when staff cancels an appointment."""
+
+    reason: Optional[str] = Field(None, description="Why the call was cancelled")
+
+
+class BookingSyncResult(BaseModel):
+    """Outcome of one reconciliation sweep (``POST /bookings/sync``)."""
+
+    imported: int = 0
+    updated: int = 0
+    cancelled: int = 0
+    rescheduled: int = 0
+    unchanged: int = 0
+    skipped: int = 0
+    scanned_events: int = 0
+    scanned_invitees: int = 0
+    pending_webhooks: int = 0
+    last_synced_at: datetime
+
+
+class BookingSyncStatus(BaseModel):
+    """What the diary banner needs: configuration, last sweep, inbox depth."""
+
+    configured: bool = False
+    sync_configured: bool = False
+    sync_enabled: bool = False
+    webhook_configured: bool = False
+    last_synced_at: Optional[datetime] = None
+    last_webhook_at: Optional[datetime] = None
+    pending_webhooks: int = 0
 
 
 class BookingAnswer(BaseModel):
@@ -209,6 +250,9 @@ __all__ = [
     "BookingDetail",
     "BookingResponse",
     "BookingSummary",
+    "BookingSyncResult",
+    "BookingSyncStatus",
+    "CancelBookingRequest",
     "ContactState",
     "DraftResponse",
     "DraftStateResponse",

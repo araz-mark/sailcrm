@@ -37,6 +37,36 @@ export function bookingStatusLabel(value: string): string {
   return bookingStatusOptions.find((option) => option.value === value)?.label ?? value
 }
 
+/** `bookings.source`: how the appointment entered the diary. */
+export const bookingSourceOptions: Option[] = [
+  { value: 'website', label: 'Website' },
+  { value: 'calendly_sync', label: 'Calendly' },
+]
+
+export function bookingSourceLabel(value: string | null | undefined): string {
+  if (!value) {
+    return '—'
+  }
+  return bookingSourceOptions.find((option) => option.value === value)?.label ?? value
+}
+
+/** `bookings.cancelled_by`: who ended the appointment. */
+export function cancelledByLabel(value: string | null | undefined): string {
+  if (!value) {
+    return '—'
+  }
+  if (value === 'invitee') {
+    return 'Cancelled by the visitor'
+  }
+  if (value === 'host') {
+    return 'Cancelled in Calendly'
+  }
+  if (value === 'staff') {
+    return 'Cancelled by staff'
+  }
+  return value
+}
+
 /** Every profession the wizard offers; a retired slug falls back to itself. */
 export const professionOptions: Option[] = [
   { value: 'gp-partner', label: 'GP Partner' },

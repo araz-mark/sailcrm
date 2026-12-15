@@ -10,8 +10,11 @@ import type { LeadPriority } from '@/features/leads/types'
  * vendor dashboard.
  */
 
-/** `bookings.status`. Only `booked` is produced today; webhooks add the rest. */
+/** `bookings.status`. Webhooks and the sync keep cancelled/rescheduled rows in step. */
 export type BookingStatus = 'booked' | 'cancelled' | 'rescheduled' | 'failed'
+
+/** `bookings.source`: booked through the wizard, or imported by the Calendly sync. */
+export type BookingSource = 'website' | 'calendly_sync'
 
 /** How the call happens. One Calendly event type, so this is a location choice. */
 export type MeetingMethod = 'phone' | 'teams' | 'zoom'
@@ -32,6 +35,18 @@ export type ProfessionFilter = ProfessionSlug | 'all'
  * now: a page left open keeps answering the window it asked for.
  */
 export type BookingWindow = 'upcoming' | 'past' | 'all'
+
+/** Which presentation the Bookings page is showing. */
+export type BookingView = 'table' | 'calendar'
+
+/**
+ * An explicit range on `startUtc`, used by the calendar week instead of the
+ * tabs' "now" split. `from` is inclusive, `to` exclusive — mirroring the API.
+ */
+export interface BookingRange {
+  from: string
+  to: string
+}
 
 /** One row of the diary. */
 export interface BookingSummary {
@@ -64,6 +79,17 @@ export interface BookingSummary {
   telephone: string | null
   sector: string | null
   sourcePage: string | null
+  /** Where the appointment entered the diary. */
+  source: BookingSource
+  cancelledAt: string | null
+  cancellationReason: string | null
+  /** Who ended the appointment: `invitee`, `host` (Calendly) or `staff`. */
+  cancelledBy: string | null
+  /** Last time the Calendly sync or a webhook touched this row. */
+  lastSyncedAt: string | null
+  /** The appointment this one replaced, or became, after a reschedule. */
+  rescheduledFromId: string | null
+  rescheduledToId: string | null
   createdAt: string
 }
 
@@ -122,6 +148,21 @@ export interface BookingListParams {
   status: BookingStatusFilter
   /** Narrow the diary to one lead; used by the submission drawer. */
   leadId?: string
+  /**
+   * Explicit bounds for the calendar week. When present they supersede the
+   * window's "now" split, and the API is asked for the range ascending.
+   */
+  range?: BookingRange
+}
+
+/** What the calendar grid asks for: one week's range plus the shared filters. */
+export interface BookingRangeParams {
+  from: string
+  to: string
+  search?: string
+  method: MeetingMethodFilter
+  profession: ProfessionFilter
+  status: BookingStatusFilter
 }
 
 export interface BookingListResult {
@@ -129,4 +170,29 @@ export interface BookingListResult {
   total: number
   page: number
   pageSize: number
+}
+
+/** Outcome of `POST /bookings/sync` (one reconciliation sweep). */
+export interface BookingSyncResult {
+  imported: number
+  updated: number
+  cancelled: number
+  rescheduled: number
+  unchanged: number
+  skipped: number
+  scannedEvents: number
+  scannedInvitees: number
+  pendingWebhooks: number
+  lastSyncedAt: string
+}
+
+/** `GET /bookings/sync-status`: configuration and freshness of the Calendly link. */
+export interface BookingSyncStatus {
+  configured: boolean
+  syncConfigured: boolean
+  syncEnabled: boolean
+  webhookConfigured: boolean
+  lastSyncedAt: string | null
+  lastWebhookAt: string | null
+  pendingWebhooks: number
 }

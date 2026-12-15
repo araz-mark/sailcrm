@@ -99,7 +99,9 @@ _LIST_COLUMNS = """
     b.id, b.booking_ref, b.status, b.start_utc, b.end_utc, b.meeting_method,
     b.profession, b.invitee_timezone, b.questions_skipped, b.join_url,
     b.cancel_url, b.reschedule_url, b.lead_id, b.created_at,
-    b.location_fallback, b.qualification,
+    b.location_fallback, b.qualification, b.source, b.cancelled_at,
+    b.cancellation_reason, b.cancelled_by, b.last_synced_at,
+    b.rescheduled_from_id, b.rescheduled_to_id,
     fs.first_name, fs.last_name, fs.email, fs.telephone, fs.sector,
     fs.source_page
 """
@@ -111,7 +113,10 @@ _DETAIL_COLUMNS = """
     b.location_kind, b.location_value, b.location_fallback,
     b.questions_skipped, b.join_url, b.cancel_url, b.reschedule_url,
     b.event_uri, b.invitee_uri, b.qualification, b.lead_id, b.created_at,
-    b.updated_at, fs.first_name, fs.last_name, fs.email, fs.telephone,
+    b.updated_at, b.source, b.cancelled_at, b.cancellation_reason,
+    b.cancelled_by, b.last_synced_at, b.rescheduled_from_id,
+    b.rescheduled_to_id,
+    fs.first_name, fs.last_name, fs.email, fs.telephone,
     fs.sector, fs.source_page
 """
 
@@ -156,6 +161,21 @@ def _summary(row: Mapping[str, Any]) -> Dict[str, Any]:
         "telephone": row["telephone"],
         "sector": row["sector"],
         "source_page": row["source_page"],
+        "source": row["source"] or "website",
+        "cancelled_at": row["cancelled_at"],
+        "cancellation_reason": row["cancellation_reason"],
+        "cancelled_by": row["cancelled_by"],
+        "last_synced_at": row["last_synced_at"],
+        "rescheduled_from_id": (
+            str(row["rescheduled_from_id"])
+            if row["rescheduled_from_id"] is not None
+            else None
+        ),
+        "rescheduled_to_id": (
+            str(row["rescheduled_to_id"])
+            if row["rescheduled_to_id"] is not None
+            else None
+        ),
         "created_at": row["created_at"],
     }
 
@@ -524,6 +544,21 @@ class BookingService:
                 )
                 return await cur.fetchone()
 
+    async def _has_imported_booking(self, invitee_uri: Optional[str]) -> bool:
+        """True when the sync imported this invitee as a standalone row."""
+        if not invitee_uri:
+            return False
+        async with get_db_connection() as conn:
+            async with conn.cursor() as cur:
+                await cur.execute(
+                    """
+                    SELECT 1 FROM bookings
+                    WHERE invitee_uri = %s AND source = 'calendly_sync' AND draft_id IS NULL
+                    """,
+                    (invitee_uri,),
+                )
+                return await cur.fetchone() is not None
+
     async def _mark_confirming(self, draft_id: Any) -> None:
         async with get_db_connection() as conn:
             async with conn.cursor() as cur:
@@ -713,6 +748,12 @@ class BookingService:
                 if constraint == "uq_bookings_booking_ref" and attempt < _REF_ATTEMPTS:
                     logger.warning("booking.reference_collision: retrying (%s)", attempt)
                     continue
+                if constraint == "uq_bookings_invitee_uri" and attempt < _REF_ATTEMPTS:
+                    # The Calendly sync imported this very invitee while we were
+                    # writing it: the next attempt adopts that row.
+                    if await self._has_imported_booking(inquiry.get("uri")):
+                        logger.warning("booking.adopting_imported_invitee: retrying (%s)", attempt)
+                        continue
                 # The draft is already booked by a concurrent request: answer
                 # with that booking rather than a conflict.
                 existing = await self._booking_for_draft(draft["id"])
@@ -764,46 +805,117 @@ class BookingService:
                     client_location=client_location,
                 )
 
-                await cur.execute(
-                    """
-                    INSERT INTO bookings
-                        (booking_ref, draft_id, lead_id, provider, meeting_method,
-                         profession, start_utc, end_utc, invitee_timezone,
-                         event_type_uri, location_kind, location_value,
-                         location_fallback, invitee_uri, event_uri, cancel_url,
-                         reschedule_url, join_url, status, questions_skipped,
-                         qualification, idempotency_key, raw_response)
-                    VALUES (%s, %s, %s, 'calendly', %s, %s, %s, %s, %s, %s, %s, %s,
-                            %s, %s, %s, %s, %s, %s, 'booked', %s, %s, %s, %s)
-                    RETURNING id, booking_ref, status, start_utc, end_utc,
-                              invitee_timezone, meeting_method, join_url, cancel_url,
-                              reschedule_url, lead_id
-                    """,
-                    (
-                        reference,
-                        draft["id"],
-                        lead["lead_id"],
-                        method,
-                        profession.id,
-                        start_utc,
-                        end_utc,
-                        draft.get("invitee_timezone") or refs.timezone(),
-                        self._settings().event_type_uri,
-                        location_kind,
-                        location_value,
-                        fallback,
-                        inquiry.get("uri"),
-                        event_uri,
-                        inquiry.get("cancel_url"),
-                        inquiry.get("reschedule_url"),
-                        join_url,
-                        bool(questions_skipped),
-                        Jsonb(qualification),
-                        idempotency_key,
-                        Jsonb({"invitee": dict(inquiry), "event": dict(event)}),
-                    ),
-                )
-                booking = await cur.fetchone()
+                booking = None
+                if event_uri or inquiry.get("uri"):
+                    await cur.execute(
+                        """
+                        SELECT id, source, draft_id FROM bookings
+                        WHERE invitee_uri = %s FOR UPDATE
+                        """,
+                        (inquiry.get("uri"),),
+                    )
+                    imported = await cur.fetchone()
+                    if (
+                        imported is not None
+                        and imported["source"] == "calendly_sync"
+                        and imported["draft_id"] is None
+                    ):
+                        # The sync imported this very invitee before the confirm
+                        # committed; adopt the row instead of failing on the
+                        # invitee unique key, upgrading it to a website booking.
+                        await cur.execute(
+                            """
+                            UPDATE bookings
+                            SET draft_id = %s, lead_id = %s, provider = 'calendly',
+                                meeting_method = %s, profession = %s,
+                                start_utc = %s, end_utc = %s,
+                                invitee_timezone = %s, event_type_uri = %s,
+                                location_kind = %s, location_value = %s,
+                                location_fallback = %s, invitee_uri = %s,
+                                event_uri = %s, cancel_url = %s,
+                                reschedule_url = %s, join_url = %s,
+                                status = 'booked', questions_skipped = %s,
+                                qualification = %s, idempotency_key = %s,
+                                raw_response = %s, source = 'website',
+                                cancelled_at = NULL, cancellation_reason = NULL,
+                                cancelled_by = NULL, updated_at = now()
+                            WHERE id = %s
+                            RETURNING id, booking_ref, status, start_utc, end_utc,
+                                      invitee_timezone, meeting_method, join_url,
+                                      cancel_url, reschedule_url, lead_id
+                            """,
+                            (
+                                draft["id"],
+                                lead["lead_id"],
+                                method,
+                                profession.id,
+                                start_utc,
+                                end_utc,
+                                draft.get("invitee_timezone") or refs.timezone(),
+                                self._settings().event_type_uri,
+                                location_kind,
+                                location_value,
+                                fallback,
+                                inquiry.get("uri"),
+                                event_uri,
+                                inquiry.get("cancel_url"),
+                                inquiry.get("reschedule_url"),
+                                join_url,
+                                bool(questions_skipped),
+                                Jsonb(qualification),
+                                idempotency_key,
+                                Jsonb({"invitee": dict(inquiry), "event": dict(event)}),
+                                imported["id"],
+                            ),
+                        )
+                        booking = await cur.fetchone()
+                        logger.info(
+                            "booking.adopted_imported: booking=%s draft=%s",
+                            booking["id"],
+                            draft["id"],
+                        )
+
+                if booking is None:
+                    await cur.execute(
+                        """
+                        INSERT INTO bookings
+                            (booking_ref, draft_id, lead_id, provider, meeting_method,
+                             profession, start_utc, end_utc, invitee_timezone,
+                             event_type_uri, location_kind, location_value,
+                             location_fallback, invitee_uri, event_uri, cancel_url,
+                             reschedule_url, join_url, status, questions_skipped,
+                             qualification, idempotency_key, raw_response)
+                        VALUES (%s, %s, %s, 'calendly', %s, %s, %s, %s, %s, %s, %s, %s,
+                                %s, %s, %s, %s, %s, %s, 'booked', %s, %s, %s, %s)
+                        RETURNING id, booking_ref, status, start_utc, end_utc,
+                                  invitee_timezone, meeting_method, join_url, cancel_url,
+                                  reschedule_url, lead_id
+                        """,
+                        (
+                            reference,
+                            draft["id"],
+                            lead["lead_id"],
+                            method,
+                            profession.id,
+                            start_utc,
+                            end_utc,
+                            draft.get("invitee_timezone") or refs.timezone(),
+                            self._settings().event_type_uri,
+                            location_kind,
+                            location_value,
+                            fallback,
+                            inquiry.get("uri"),
+                            event_uri,
+                            inquiry.get("cancel_url"),
+                            inquiry.get("reschedule_url"),
+                            join_url,
+                            bool(questions_skipped),
+                            Jsonb(qualification),
+                            idempotency_key,
+                            Jsonb({"invitee": dict(inquiry), "event": dict(event)}),
+                        ),
+                    )
+                    booking = await cur.fetchone()
 
                 if rows:
                     await cur.executemany(

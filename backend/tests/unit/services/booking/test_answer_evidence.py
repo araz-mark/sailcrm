@@ -122,6 +122,13 @@ def _staff_row() -> dict:
         "telephone": "+447700900123",
         "sector": "medical",
         "source_page": "/salaried-gps/",
+        "source": "calendly_sync",
+        "cancelled_at": None,
+        "cancellation_reason": None,
+        "cancelled_by": None,
+        "last_synced_at": start,
+        "rescheduled_from_id": None,
+        "rescheduled_to_id": None,
     }
 
 
@@ -153,6 +160,7 @@ def test_the_projection_and_the_staff_models_agree() -> None:
 
     detail = BookingDetail(**{**summary, "answers": answers, "unanswered": unanswered})
     assert detail.booking_ref == "SIAL-261215-K7QP2M"
+    assert detail.source == "calendly_sync"
     assert detail.duration_minutes == 30
     assert detail.qualification["priority"] == "high"
     assert detail.answers[0].answer_labels == [

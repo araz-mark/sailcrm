@@ -1,11 +1,8 @@
 """Staff-facing booking reads.
 
-Read-only in this phase (§10): staff see the diary, open an appointment and read
-the answers that were filed against the lead. Cancelling or rescheduling is
-deliberately absent — it belongs to the Calendly webhook work in P5, so no staff
-action can drift from the calendar we did not author.
-
-Every role may read; nothing here writes.
+Staff see the diary, open an appointment and read the answers that were filed
+against the lead. Admins and editors can also cancel an appointment (Calendly
+first, then the local row) and trigger a reconciliation sweep; viewers read only.
 """
 
 from datetime import datetime
@@ -16,8 +13,17 @@ from fastapi import APIRouter, Depends, Query
 
 from backend.libs.auth.permissions import UserRole, require_role
 from backend.libs.common.logging import get_logger
-from backend.services.booking.src.api.schemas import BookingDetail, ListBookingsResponse
+from backend.services.booking.src.api.schemas import (
+    BookingDetail,
+    BookingSyncResult,
+    BookingSyncStatus,
+    CancelBookingRequest,
+    ListBookingsResponse,
+)
 from backend.services.booking.src.services.booking_service import get_booking_service
+from backend.services.booking.src.services.calendly_sync_service import (
+    get_calendly_sync_service,
+)
 
 logger = get_logger(__name__)
 
@@ -26,6 +32,8 @@ router = APIRouter(prefix="/api/v1/bookings", tags=["Bookings"], redirect_slashe
 # An appointment is contact data, not pipeline state: every staff role may read
 # it, exactly as it may read a form submission.
 _BOOKING_READERS = require_role(UserRole.ADMIN, UserRole.EDITOR, UserRole.VIEWER)
+# Cancelling or syncing changes what the diary holds: admin and editor only.
+_BOOKING_WRITERS = require_role(UserRole.ADMIN, UserRole.EDITOR)
 
 
 @router.get(
@@ -79,6 +87,55 @@ async def list_bookings(
         page_size=page_size,
     )
     return ListBookingsResponse(**result)
+
+
+@router.get(
+    "/sync-status",
+    response_model=BookingSyncStatus,
+    summary="Calendly sync status",
+)
+async def get_sync_status(
+    _: Dict[str, Any] = Depends(_BOOKING_READERS),
+) -> BookingSyncStatus:
+    """Whether Calendly sync is configured and when it last ran."""
+    return BookingSyncStatus(**await get_calendly_sync_service().sync_status())
+
+
+@router.post(
+    "/sync",
+    response_model=BookingSyncResult,
+    summary="Sync bookings from Calendly",
+)
+async def sync_bookings(
+    past_days: Optional[int] = Query(None, ge=0, le=365),
+    future_days: Optional[int] = Query(None, ge=0, le=365),
+    _: Dict[str, Any] = Depends(_BOOKING_WRITERS),
+) -> BookingSyncResult:
+    """Reconcile a window of Calendly events and invitees into the diary."""
+    result = await get_calendly_sync_service().run_sync(
+        past_days=past_days,
+        future_days=future_days,
+    )
+    return BookingSyncResult(**result)
+
+
+@router.post(
+    "/{booking_id}/cancel",
+    response_model=BookingDetail,
+    summary="Cancel one booking",
+)
+async def cancel_booking(
+    booking_id: UUID,
+    payload: Optional[CancelBookingRequest] = None,
+    current_user: Dict[str, Any] = Depends(_BOOKING_WRITERS),
+) -> BookingDetail:
+    """Cancel the appointment in Calendly, then mirror it in the diary."""
+    detail = await get_calendly_sync_service().cancel_booking(
+        str(booking_id),
+        reason=payload.reason if payload else None,
+        actor_id=current_user.get("user_id"),
+    )
+    return BookingDetail(**detail)
 
 
 @router.get(

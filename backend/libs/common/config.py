@@ -663,12 +663,75 @@ class CalendlyConfig(BaseSettings):
         description="Dial-in value, set only for inbound_call / custom kinds",
     )
 
+    # --- Calendly sync and webhooks (BookCallStrategy.md §6.2) ----------------
+    # Signing key we generate and register when creating the webhook
+    # subscription. Calendly is write-only about it, so this stored copy is the
+    # only thing that can verify ``Calendly-Webhook-Signature``.
+    webhook_signing_key: Optional[str] = Field(
+        default=None,
+        description="Shared secret used to verify Calendly-Webhook-Signature",
+    )
+    # Public HTTPS callback URL registered with Calendly (setup script only;
+    # the running API just verifies whatever arrives at the webhook route).
+    webhook_url: Optional[str] = Field(
+        default=None,
+        description="Public HTTPS callback URL registered with Calendly",
+    )
+    # Periodic reconciliation sweep: imports meetings booked directly in
+    # Calendly and catches up on cancellations/reschedules missed by webhooks.
+    sync_enabled: bool = Field(
+        default=False,
+        description="Periodically reconcile bookings with Calendly",
+    )
+    sync_interval_seconds: int = Field(
+        default=300,
+        description="Seconds between background reconciliation sweeps",
+    )
+    sync_past_days: int = Field(
+        default=30,
+        description="How far back the sweep looks for Calendly events",
+    )
+    sync_future_days: int = Field(
+        default=90,
+        description="How far ahead the sweep looks for Calendly events",
+    )
+
+    @field_validator(
+        "api_token",
+        "organization_uri",
+        "event_type_uri",
+        "webhook_signing_key",
+        "webhook_url",
+        mode="before",
+    )
+    @classmethod
+    def _clean_optional_text(cls, v: Any) -> Any:
+        # A pasted token or key often carries quotes or a trailing newline.
+        if not isinstance(v, str):
+            return v
+        cleaned = v.strip().strip('"').strip("'").strip()
+        return cleaned or None
+
     @property
     def is_ready(self) -> bool:
         """True when a booking can actually be created (switch on, token and event type set)."""
         token = (self.api_token or "").strip()
         event_type = (self.event_type_uri or "").strip()
         return bool(self.enabled and token and event_type)
+
+    @property
+    def is_webhook_ready(self) -> bool:
+        """True when an incoming delivery can be verified (signing key present)."""
+        return bool((self.webhook_signing_key or "").strip())
+
+    @property
+    def is_sync_ready(self) -> bool:
+        """True when the sweep has both a token and an organization to read."""
+        return bool(
+            self.enabled
+            and (self.api_token or "").strip()
+            and (self.organization_uri or "").strip()
+        )
 
 
 class RecaptchaConfig(BaseSettings):
@@ -935,6 +998,16 @@ class Config:
             logging.warning(
                 "CALENDLY_ENABLED is true but CALENDLY_API_TOKEN or "
                 "CALENDLY_EVENT_TYPE_URI is missing - booking falls back to the public link"
+            )
+        if self.calendly.sync_enabled and not self.calendly.is_sync_ready:
+            logging.warning(
+                "CALENDLY_SYNC_ENABLED is true but CALENDLY_API_TOKEN or "
+                "CALENDLY_ORGANIZATION_URI is missing - Calendly sync stays idle"
+            )
+        if self.calendly.sync_enabled and not self.calendly.is_webhook_ready:
+            logging.warning(
+                "CALENDLY_SYNC_ENABLED is true but CALENDLY_WEBHOOK_SIGNING_KEY is empty - "
+                "/api/v1/webhooks/calendly will reject deliveries"
             )
         if self.application.environment == Environment.PRODUCTION and not self.recaptcha.is_configured:
             logging.warning(

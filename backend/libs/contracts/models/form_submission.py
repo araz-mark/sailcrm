@@ -44,8 +44,16 @@ from backend.libs.contracts.models.base import Base
 # confirmed Calendly appointment needs a submission row so its lead satisfies the
 # ``leads.submission_id`` NOT NULL UNIQUE invariant, and that row carries the
 # draft snapshot as evidence exactly like an enquiry does.
+# ``calendly_meeting`` is written by the Calendly sync when a meeting was booked
+# directly in Calendly and has no website draft behind it.
 FORM_KEYS = frozenset(
-    {"free_consultation", "enquiry_card", "contact_enquiry", "booking_request"}
+    {
+        "free_consultation",
+        "enquiry_card",
+        "contact_enquiry",
+        "booking_request",
+        "calendly_meeting",
+    }
 )
 
 # The services pill group is capped so a single request cannot write an

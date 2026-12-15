@@ -1,6 +1,8 @@
 """Thin async client for the Calendly Scheduling API.
 
-No SDK: the surface we need is five calls (BookCallStrategy.md §7.1), and a
+No SDK: the surface we need is a small handful of calls (BookCallStrategy.md §7.1)
+— the booking flow (availability, invitee, event) plus the post-launch sync
+(scheduled events, invitees, cancellation, webhook subscriptions) — and a
 dependency would hide the two constraints that actually shape the booking flow:
 
 * availability windows are at most 31 days and ``start_time`` must be strictly
@@ -84,6 +86,15 @@ class CalendlyUnavailableError(CalendlyError):
 
 class CalendlyValidationError(CalendlyError):
     """Calendly rejected the request as invalid (400)."""
+
+
+class CalendlyConflictError(CalendlyError):
+    """Calendly answered 409 — the resource already exists.
+
+    ``POST /webhook_subscriptions`` returns this when a subscription for the
+    same callback URL is already registered, which the setup script treats as
+    success rather than an error.
+    """
 
 
 class CalendlyLocationKindError(CalendlyValidationError):
@@ -265,6 +276,13 @@ class CalendlyClient:
                 title=title,
                 error_code="CALENDLY_NOT_FOUND",
             )
+        if status == 409:
+            raise CalendlyConflictError(
+                message or "Calendly resource already exists",
+                status_code=status,
+                title=title,
+                error_code="CALENDLY_CONFLICT",
+            )
         if status == 429:
             raise CalendlyRateLimitError(
                 message or "Calendly rate limit reached",
@@ -441,6 +459,112 @@ class CalendlyClient:
         payload = await self._request("GET", event_uri)
         return payload.get("resource") or {}
 
+    async def list_scheduled_events(
+        self,
+        *,
+        organization_uri: Optional[str] = None,
+        status: Optional[str] = None,
+        min_start_time: Optional[datetime] = None,
+        max_start_time: Optional[datetime] = None,
+        sort: str = "start_time:asc",
+        count: int = 100,
+        page_token: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """One page of ``GET /scheduled_events``.
+
+        Returns the raw envelope (``collection`` + ``pagination``) rather than a
+        flattened list: the sync sweep pages by ``next_page_token`` itself and
+        needs to tell a genuinely empty window from a truncated one.
+        """
+        org = (organization_uri or (self._config.organization_uri or "")).strip()
+        if not org:
+            raise CalendlyValidationError(
+                "CALENDLY_ORGANIZATION_URI is required to list scheduled events",
+                error_code="CALENDLY_NOT_CONFIGURED",
+            )
+        params: Dict[str, Any] = {
+            "organization": org,
+            "sort": sort,
+            "count": max(1, min(int(count), 100)),
+        }
+        if status:
+            params["status"] = status
+        if min_start_time is not None:
+            params["min_start_time"] = _utc_iso(min_start_time)
+        if max_start_time is not None:
+            params["max_start_time"] = _utc_iso(max_start_time)
+        if page_token:
+            params["page_token"] = page_token
+        return await self._request("GET", "/scheduled_events", params=params)
+
+    async def list_event_invitees(
+        self,
+        event_uri: str,
+        *,
+        status: Optional[str] = None,
+        email: Optional[str] = None,
+        count: int = 100,
+        page_token: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """One page of ``GET /scheduled_events/{uuid}/invitees``.
+
+        Returns the raw envelope so callers can follow ``next_page_token``.
+        """
+        if not event_uri:
+            raise CalendlyValidationError("A scheduled event URI is required")
+        params: Dict[str, Any] = {"count": max(1, min(int(count), 100))}
+        if status:
+            params["status"] = status
+        if email:
+            params["email"] = email
+        if page_token:
+            params["page_token"] = page_token
+        path = f"{event_uri.rstrip('/')}/invitees"
+        return await self._request("GET", path, params=params)
+
+    async def get_invitee(self, invitee_uri: str) -> Dict[str, Any]:
+        """``GET`` an invitee resource — the URI Calendly puts in payloads."""
+        if not invitee_uri:
+            raise CalendlyValidationError("An invitee URI is required")
+        payload = await self._request("GET", invitee_uri)
+        return payload.get("resource") or {}
+
+    async def list_webhook_subscriptions(
+        self,
+        organization_uri: Optional[str] = None,
+        *,
+        scope: str = "organization",
+    ) -> List[Dict[str, Any]]:
+        """``GET /webhook_subscriptions`` — every subscription on the org.
+
+        Calendly requires ``scope`` alongside ``organization``; omitting it
+        answers 400 ``{"parameter": "scope", "message": "is missing"}``.
+        """
+        org = (organization_uri or (self._config.organization_uri or "")).strip()
+        if not org:
+            raise CalendlyValidationError(
+                "CALENDLY_ORGANIZATION_URI is required to list webhook subscriptions",
+                error_code="CALENDLY_NOT_CONFIGURED",
+            )
+        params: Dict[str, Any] = {"organization": org, "scope": scope}
+        items: List[Dict[str, Any]] = []
+        page_token: Optional[str] = None
+        while True:
+            if page_token:
+                params["page_token"] = page_token
+            payload = await self._request("GET", "/webhook_subscriptions", params=params)
+            items.extend(payload.get("collection") or [])
+            page_token = self._next_page(payload)
+            if not page_token:
+                return items
+
+    async def get_webhook_subscription(self, subscription_uri: str) -> Dict[str, Any]:
+        """``GET /webhook_subscriptions/{uuid}``."""
+        if not subscription_uri:
+            raise CalendlyValidationError("A webhook subscription URI is required")
+        payload = await self._request("GET", subscription_uri)
+        return payload.get("resource") or {}
+
     # ------------------------------------------------------------------ writes --
     async def create_invitee(
         self,
@@ -481,3 +605,69 @@ class CalendlyClient:
 
         payload = await self._request("POST", "/invitees", json=body)
         return payload.get("resource") or {}
+
+    async def cancel_scheduled_event(
+        self,
+        event_uri: str,
+        *,
+        reason: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """``POST /scheduled_events/{uuid}/cancellation``.
+
+        Calendly has no reschedule endpoint: staff either cancel here and send
+        the invitee the reschedule link, or the invitee reschedules themselves.
+        A 403 carries Calendly's reason ("Event in the past", "Event is
+        already canceled") in the message, which callers inspect.
+        """
+        if not event_uri:
+            raise CalendlyValidationError("A scheduled event URI is required")
+        body: Dict[str, Any] = {}
+        cleaned = (reason or "").strip()
+        if cleaned:
+            body["reason"] = cleaned
+        path = f"{event_uri.rstrip('/')}/cancellation"
+        payload = await self._request("POST", path, json=body)
+        return payload.get("resource") or {}
+
+    async def create_webhook_subscription(
+        self,
+        *,
+        url: str,
+        events: Iterable[str],
+        organization_uri: Optional[str] = None,
+        signing_key: Optional[str] = None,
+        scope: str = "organization",
+    ) -> Dict[str, Any]:
+        """``POST /webhook_subscriptions`` — register the callback once.
+
+        ``signing_key`` is write-only: Calendly never returns it, so the value
+        we send here must already be stored in ``CALENDLY_WEBHOOK_SIGNING_KEY``
+        for signature verification to match.
+        """
+        org = (organization_uri or (self._config.organization_uri or "")).strip()
+        if not org:
+            raise CalendlyValidationError(
+                "CALENDLY_ORGANIZATION_URI is required to create a webhook subscription",
+                error_code="CALENDLY_NOT_CONFIGURED",
+            )
+        key = (signing_key or (self._config.webhook_signing_key or "")).strip()
+        if not key:
+            raise CalendlyValidationError(
+                "CALENDLY_WEBHOOK_SIGNING_KEY is not set",
+                error_code="CALENDLY_NOT_CONFIGURED",
+            )
+        body: Dict[str, Any] = {
+            "url": url,
+            "events": list(events),
+            "organization": org,
+            "scope": scope,
+            "signing_key": key,
+        }
+        payload = await self._request("POST", "/webhook_subscriptions", json=body)
+        return payload.get("resource") or {}
+
+    async def delete_webhook_subscription(self, subscription_uri: str) -> None:
+        """``DELETE /webhook_subscriptions/{uuid}`` — stop future deliveries."""
+        if not subscription_uri:
+            raise CalendlyValidationError("A webhook subscription URI is required")
+        await self._request("DELETE", subscription_uri)

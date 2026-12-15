@@ -36,6 +36,7 @@ from backend.libs.contracts.models.booking import (  # noqa: F401 — register O
     Booking,
     BookingDraft,
     BookingQuestionAnswer,
+    CalendlyWebhookEvent,
 )
 from backend.libs.contracts.models.newsletter import (  # noqa: F401 — register ORM metadata
     NewsletterSubscriber,

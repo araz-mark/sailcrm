@@ -55,6 +55,10 @@ class CSRFProtectionMiddleware(BaseHTTPMiddleware):
         # confirm, which creates a real calendar event.
         "/api/v1/public/booking/drafts",
         "/api/v1/public/booking/confirm",
+        # Calendly webhook receiver: a server-to-server POST authenticated by
+        # its HMAC signature, not by a browser session, so CSRF does not apply.
+        # Abuse is handled by the exact-path rate limit in the gateway.
+        "/api/v1/webhooks/calendly",
         "/health",
         "/docs",
         "/redoc",

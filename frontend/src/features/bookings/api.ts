@@ -4,7 +4,11 @@ import type {
   BookingListParams,
   BookingListResult,
   BookingQualification,
+  BookingRange,
+  BookingRangeParams,
   BookingSummary,
+  BookingSyncResult,
+  BookingSyncStatus,
   BookingWindow,
   UnansweredQuestion,
 } from '@/features/bookings/types'
@@ -44,6 +48,13 @@ interface WireBooking {
   telephone?: string | null
   sector?: string | null
   sourcePage?: string | null
+  source?: string | null
+  cancelledAt?: string | null
+  cancellationReason?: string | null
+  cancelledBy?: string | null
+  lastSyncedAt?: string | null
+  rescheduledFromId?: string | null
+  rescheduledToId?: string | null
   createdAt: string
 }
 
@@ -95,7 +106,15 @@ interface WireBookingPage {
  * window and holds no clock of its own — so the Upcoming tab means "from this
  * moment on" and Past means "everything before it", newest first.
  */
-function windowBounds(window: BookingWindow): { from?: string; to?: string; sort: 'asc' | 'desc' } {
+function windowBounds(
+  window: BookingWindow,
+  range?: BookingRange,
+): { from?: string; to?: string; sort: 'asc' | 'desc' } {
+  // The calendar hands explicit week bounds; they supersede "now" so the grid
+  // can show a week in the past without the Past tab's descending order.
+  if (range) {
+    return { from: range.from, to: range.to, sort: 'asc' }
+  }
   const now = new Date().toISOString()
   if (window === 'upcoming') {
     return { from: now, sort: 'asc' }
@@ -130,6 +149,13 @@ function toSummary(wire: WireBooking): BookingSummary {
     telephone: wire.telephone ?? null,
     sector: wire.sector ?? null,
     sourcePage: wire.sourcePage ?? null,
+    source: wire.source === 'calendly_sync' ? 'calendly_sync' : 'website',
+    cancelledAt: wire.cancelledAt ?? null,
+    cancellationReason: wire.cancellationReason ?? null,
+    cancelledBy: wire.cancelledBy ?? null,
+    lastSyncedAt: wire.lastSyncedAt ?? null,
+    rescheduledFromId: wire.rescheduledFromId ?? null,
+    rescheduledToId: wire.rescheduledToId ?? null,
     createdAt: wire.createdAt,
   }
 }
@@ -166,9 +192,7 @@ function toQualification(wire: WireBooking['qualification']): BookingQualificati
       ? (priority as BookingQualification['priority'])
       : null,
     signals:
-      signals !== null && typeof signals === 'object'
-        ? (signals as Record<string, unknown>)
-        : {},
+      signals !== null && typeof signals === 'object' ? (signals as Record<string, unknown>) : {},
   }
 }
 
@@ -188,7 +212,7 @@ function toDetail(wire: WireBookingDetail): BookingDetail {
 }
 
 export async function listBookings(params: BookingListParams): Promise<BookingListResult> {
-  const { from, to, sort } = windowBounds(params.window)
+  const { from, to, sort } = windowBounds(params.window, params.range)
   const page = await http.get<WireBookingPage>(endpoints.bookings.list, {
     params: {
       page: params.page,
@@ -216,4 +240,61 @@ export async function listBookings(params: BookingListParams): Promise<BookingLi
 
 export async function getBooking(id: string): Promise<BookingDetail> {
   return toDetail(await http.get<WireBookingDetail>(endpoints.bookings.detail(id)))
+}
+
+/** Cancel the appointment in Calendly and mirror the result in the diary. */
+export async function cancelBooking(id: string, reason?: string): Promise<BookingDetail> {
+  const trimmed = reason?.trim()
+  return toDetail(
+    await http.post<WireBookingDetail>(
+      endpoints.bookings.cancel(id),
+      trimmed ? { reason: trimmed } : {},
+    ),
+  )
+}
+
+/** Run one reconciliation sweep against Calendly. */
+export async function syncBookings(): Promise<BookingSyncResult> {
+  return http.post<BookingSyncResult>(endpoints.bookings.sync)
+}
+
+export async function getBookingSyncStatus(): Promise<BookingSyncStatus> {
+  return http.get<BookingSyncStatus>(endpoints.bookings.syncStatus)
+}
+
+const RANGE_PAGE_SIZE = 100
+const RANGE_MAX_PAGES = 5
+
+/**
+ * Every appointment inside one calendar window (one week on the grid).
+ *
+ * The diary endpoint pages at 100, so a normal week fits the first request;
+ * the loop only runs if a week holds more calls than that, and stops after
+ * five pages so a bad `total` cannot fetch forever.
+ */
+export async function listBookingsInRange(params: BookingRangeParams): Promise<BookingListResult> {
+  const range: BookingRange = { from: params.from, to: params.to }
+  const pageParams = {
+    window: 'all' as const,
+    range,
+    search: params.search,
+    method: params.method,
+    profession: params.profession,
+    status: params.status,
+  }
+
+  const first = await listBookings({ ...pageParams, page: 1, pageSize: RANGE_PAGE_SIZE })
+  if (first.items.length >= first.total) {
+    return first
+  }
+
+  const items = [...first.items]
+  for (let page = 2; page <= RANGE_MAX_PAGES && items.length < first.total; page += 1) {
+    const next = await listBookings({ ...pageParams, page, pageSize: RANGE_PAGE_SIZE })
+    if (next.items.length === 0) {
+      break
+    }
+    items.push(...next.items)
+  }
+  return { ...first, items }
 }

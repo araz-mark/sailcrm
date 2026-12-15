@@ -12,8 +12,9 @@ transaction as the lead/booking change, so "the lead exists" and "someone was
 told about it" can never disagree.
 
 ``kind`` is an open string (``lead.created``, ``lead.assigned``,
-``booking.created``) rather than an enum: adding a notification is a content
-change, and a new kind must not need a migration. ``entity_type``/``entity_id``
+``booking.created``, ``booking.cancelled``) rather than an enum: adding a
+notification is a content change, and a new kind must not need a migration.
+``entity_type``/``entity_id``
 point at the row the notification is about, without a foreign key — a
 notification is a log entry and must survive a deleted lead.
 """
@@ -47,6 +48,8 @@ class NotificationKind:
     LEAD_ASSIGNED = "lead.assigned"
     LEAD_UPDATED = "lead.updated"
     BOOKING_CREATED = "booking.created"
+    BOOKING_UPDATED = "booking.updated"
+    BOOKING_CANCELLED = "booking.cancelled"
 
 
 def serialize_notification(row: Mapping[str, Any]) -> Dict[str, Any]:

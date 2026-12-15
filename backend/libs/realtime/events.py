@@ -4,10 +4,12 @@ One envelope is used for two different jobs, which is deliberate: the browser
 handles both without branching on the source.
 
 * a *notification* event (``lead.created``, ``lead.assigned``,
-  ``booking.created``) has already been written to ``notifications`` for each
-  recipient, so the client's job is "refresh the bell and pop this up";
-* a *refresh* event (``lead.updated``) writes no rows and only says "this table
-  changed", so an open Leads/Bookings/Dashboard table can refetch.
+  ``booking.created``, ``booking.cancelled``) has already been written to
+  ``notifications`` for each recipient, so the client's job is "refresh the bell
+  and pop this up";
+* a *refresh* event (``lead.updated``, ``booking.updated``) writes no rows and
+  only says "this table changed", so an open Leads/Bookings/Dashboard table can
+  refetch.
 
 ``target_user_ids`` and ``target_roles`` are matched **server-side** inside the
 gateway's connection hub, before anything is written to a socket: the payload
@@ -35,6 +37,8 @@ class EventType:
     LEAD_ASSIGNED = "lead.assigned"
     LEAD_UPDATED = "lead.updated"
     BOOKING_CREATED = "booking.created"
+    BOOKING_UPDATED = "booking.updated"
+    BOOKING_CANCELLED = "booking.cancelled"
 
 
 def build_event(

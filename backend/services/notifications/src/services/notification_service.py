@@ -351,6 +351,113 @@ async def notify_booking_created(booking_id: str) -> None:
         logger.exception("Notification failed: booking created booking=%s", booking_id)
 
 
+async def publish_booking_changed(
+    booking_id: str,
+    *,
+    changes: Optional[Sequence[str]] = None,
+    actor_id: Optional[str] = None,
+) -> None:
+    """Push "this booking changed" so open tables refetch. Stores no rows.
+
+    Used for sync updates and staff edits: the Bookings list, dashboard and
+    calendar all show the same rows, and a change made by the sync loop or one
+    person must show up for everyone looking at them.
+    """
+    try:
+        event = build_event(
+            EventType.BOOKING_UPDATED,
+            title="Bookings updated",
+            link=BOOKINGS_PATH,
+            entity_type="booking",
+            entity_id=booking_id,
+            payload={
+                "booking_id": booking_id,
+                "changes": list(changes or ()),
+                "actor_id": _as_str(actor_id),
+            },
+            target_roles=READER_ROLES,
+        )
+        await publish_staff_event(event)
+    except Exception:  # noqa: BLE001
+        logger.exception("Realtime failed: booking updated booking=%s", booking_id)
+
+
+async def notify_booking_cancelled(
+    booking_id: str,
+    *,
+    by: Optional[str] = None,
+    reason: Optional[str] = None,
+    actor_id: Optional[str] = None,
+) -> None:
+    """Tell the staff who work leads that a discovery call was cancelled."""
+    try:
+        facts = await _booking_facts(booking_id)
+        if facts is None:
+            return
+
+        name = _display_name(facts)
+        start = facts.get("start_utc")
+        when = _format_slot(start)
+        cause = _cancellation_label(by)
+        if reason:
+            cause = f"{cause} \u2014 {reason}" if cause else reason
+        title = "Discovery call cancelled"
+        body = " \u00b7 ".join(part for part in (name, when, cause) if part) or None
+
+        staff = await _staff_recipients(roles=NOTIFY_ROLES)
+        recipients = [str(member["id"]) for member in staff]
+        owner = _as_str(facts.get("owner"))
+        if owner and owner not in recipients:
+            recipients.append(owner)
+        if not recipients:
+            return
+
+        await _store(
+            recipients,
+            kind=NotificationKind.BOOKING_CANCELLED,
+            title=title,
+            body=body,
+            link=BOOKINGS_PATH,
+            entity_type="booking",
+            entity_id=booking_id,
+            payload={
+                "booking_id": booking_id,
+                "booking_ref": facts.get("booking_ref"),
+                "lead_id": _as_str(facts.get("lead_id")),
+                "name": name,
+                "start_utc": start.isoformat() if isinstance(start, datetime) else None,
+                "cancelled_by": by,
+                "reason": reason,
+                "actor_id": _as_str(actor_id),
+            },
+        )
+        await publish_staff_event(
+            build_event(
+                EventType.BOOKING_CANCELLED,
+                title=title,
+                body=body,
+                link=BOOKINGS_PATH,
+                entity_type="booking",
+                entity_id=booking_id,
+                payload={
+                    "booking_id": booking_id,
+                    "lead_id": _as_str(facts.get("lead_id")),
+                    "name": name,
+                    "cancelled_by": by,
+                },
+                target_user_ids=recipients,
+                target_roles=READER_ROLES,
+            )
+        )
+        logger.info(
+            "Notification: booking cancelled booking=%s recipients=%s",
+            booking_id,
+            len(recipients),
+        )
+    except Exception:  # noqa: BLE001
+        logger.exception("Notification failed: booking cancelled booking=%s", booking_id)
+
+
 async def publish_lead_changed(
     lead_id: str, *, changes: Sequence[str], actor_id: Optional[str] = None
 ) -> None:
@@ -482,7 +589,7 @@ async def _booking_facts(booking_id: str) -> Optional[Dict[str, Any]]:
                 """
                 SELECT b.id, b.booking_ref, b.lead_id, b.start_utc, b.end_utc,
                        b.meeting_method, b.profession, b.status, b.join_url,
-                       b.created_at AS booked_at,
+                       b.source, b.created_at AS booked_at,
                        l.owner, l.business_name, l.source_page, l.source,
                        src.name AS source_name,
                        fs.first_name, fs.last_name, fs.practice_name,
@@ -533,6 +640,14 @@ def _method_label(method: Any) -> Optional[str]:
         "zoom": "Zoom",
         "teams": "Microsoft Teams",
     }.get(str(method or ""), None)
+
+
+def _cancellation_label(by: Any) -> Optional[str]:
+    return {
+        "invitee": "Cancelled by the invitee",
+        "host": "Cancelled in Calendly",
+        "staff": "Cancelled by staff",
+    }.get(str(by or "").lower(), None)
 
 
 def _as_str(value: Any) -> Optional[str]:

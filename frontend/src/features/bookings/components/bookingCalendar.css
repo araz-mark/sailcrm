@@ -1,0 +1,175 @@
+/* Google-Calendar-style week grid for the Bookings calendar view. */
+
+.booking-cal {
+  background: var(--sial-surface);
+  border: 1px solid var(--sial-border);
+  border-radius: var(--sial-radius-lg);
+  overflow: hidden;
+}
+
+.booking-cal__scroll {
+  overflow: auto;
+  max-height: calc(100vh - 330px);
+  min-height: 420px;
+  position: relative;
+}
+
+.booking-cal__inner {
+  min-width: 760px;
+}
+
+.booking-cal__head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 64px repeat(7, minmax(0, 1fr));
+  background: var(--sial-surface);
+  border-bottom: 1px solid var(--sial-border);
+}
+
+.booking-cal__head-gutter {
+  border-right: 1px solid var(--sial-border);
+}
+
+.booking-cal__day-head {
+  padding: 8px 6px;
+  text-align: center;
+  border-right: 1px solid var(--sial-border);
+  min-width: 0;
+}
+
+.booking-cal__day-head:last-child {
+  border-right: none;
+}
+
+.booking-cal__day-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.booking-cal__day-number-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sial-text);
+}
+
+.booking-cal__day-count {
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--sial-brand-soft);
+  color: var(--sial-brand-text);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.booking-cal__body {
+  display: grid;
+  grid-template-columns: 64px repeat(7, minmax(0, 1fr));
+  position: relative;
+}
+
+.booking-cal__gutter {
+  position: relative;
+  border-right: 1px solid var(--sial-border);
+}
+
+.booking-cal__time-label {
+  position: absolute;
+  right: 8px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--sial-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.booking-cal__day {
+  position: relative;
+  border-right: 1px solid var(--sial-border);
+  box-sizing: border-box;
+}
+
+.booking-cal__day:last-child {
+  border-right: none;
+}
+
+.booking-cal__now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.booking-cal__now span {
+  position: absolute;
+  top: -4px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.booking-cal__card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 2px 6px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-left-width: 3px;
+  border-radius: 6px;
+  font: inherit;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--sial-text);
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
+}
+
+.booking-cal__card:hover,
+.booking-cal__card:focus-visible {
+  z-index: 3;
+  box-shadow: 0 2px 10px rgba(16, 24, 40, 0.18);
+  filter: brightness(0.97);
+}
+
+.booking-cal__card:focus-visible {
+  outline: 2px solid var(--sial-brand-text);
+  outline-offset: 1px;
+}
+
+.booking-cal__card-time {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.booking-cal__card-name {
+  font-size: 12px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

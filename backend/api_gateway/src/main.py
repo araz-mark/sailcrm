@@ -1,3 +1,4 @@
+import asyncio
 import os
 import sys
 from pathlib import Path
@@ -155,11 +156,48 @@ async def _request_trace_middleware(request: Request, call_next):
     return response
 
 
+async def _calendly_background_loop(interval_seconds: int, *, run_sweep: bool) -> None:
+    """Reconcile Calendly in the background for as long as the process runs.
+
+    ``run_sweep=True`` runs the full reconciliation (which also drains pending
+    webhook rows first). Without it, only the inbox is drained so deliveries a
+    crash left pending are still applied when periodic sync is turned off.
+    """
+    from backend.services.booking.src.services.calendly_sync_service import (
+        get_calendly_sync_service,
+    )
+
+    interval = max(60, int(interval_seconds or 300))
+    service = get_calendly_sync_service()
+    while True:
+        try:
+            if run_sweep:
+                result = await service.run_sync()
+                logger.info(
+                    "Calendly periodic sync: events=%s invitees=%s imported=%s "
+                    "updated=%s cancelled=%s rescheduled=%s",
+                    result.get("scanned_events"),
+                    result.get("scanned_invitees"),
+                    result.get("imported"),
+                    result.get("updated"),
+                    result.get("cancelled"),
+                    result.get("rescheduled"),
+                )
+            else:
+                await service.process_pending_webhook_events(limit=100)
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            logger.warning("[WARN] Calendly background loop failed: %s", e)
+        await asyncio.sleep(interval)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan manager."""
     # Startup
     logger.info("[START] Starting API Gateway...")
+    calendly_task: asyncio.Task | None = None
     
     try:
         await initialize_database()
@@ -181,9 +219,44 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.error("[ERROR] Realtime subscriber failed to start: %s", e)
 
+    # Calendly reconciliation: the sweep keeps the diary aligned with meetings
+    # booked directly in Calendly; without it, pending webhook deliveries are
+    # still drained periodically.
+    try:
+        calendly_config = get_config().calendly
+        if calendly_config.sync_enabled and calendly_config.is_sync_ready:
+            calendly_task = asyncio.create_task(
+                _calendly_background_loop(
+                    calendly_config.sync_interval_seconds,
+                    run_sweep=True,
+                )
+            )
+            logger.info(
+                "[OK] Calendly sync loop started (every %ss)",
+                max(60, int(calendly_config.sync_interval_seconds or 300)),
+            )
+        elif calendly_config.is_webhook_ready:
+            calendly_task = asyncio.create_task(
+                _calendly_background_loop(
+                    calendly_config.sync_interval_seconds,
+                    run_sweep=False,
+                )
+            )
+            logger.info("[OK] Calendly webhook inbox loop started")
+    except Exception as e:
+        logger.error("[ERROR] Calendly background loop failed to start: %s", e)
+
     yield
 
     logger.info("[END] Shutting down API Gateway...")
+    if calendly_task is not None:
+        calendly_task.cancel()
+        try:
+            await calendly_task
+        except asyncio.CancelledError:
+            pass
+        except Exception as e:
+            logger.warning("[WARN] Calendly background loop shutdown failed: %s", e)
     try:
         from backend.libs.realtime import close_publisher, stop_subscriber
 
@@ -279,6 +352,9 @@ _booking_availability_limit = 60 * (3 if _dev else 1)
 _booking_draft_limit = 30 * (3 if _dev else 1)
 _booking_draft_read_limit = 60 * (3 if _dev else 1)
 _booking_confirm_limit = 5
+# Calendly webhooks: the HMAC signature is the gate, the limit only blunts a
+# flood of unsigned junk. Bursts of deliveries (a reschedule sweep) stay under it.
+_calendly_webhook_limit = 300 * (3 if _dev else 1)
 
 auth_limits = {
     "/api/v1/auth/login": (_login_limit, 60),
@@ -292,6 +368,7 @@ auth_limits = {
     "/api/v1/public/booking/drafts": (_booking_draft_limit, 60),
     "/api/v1/public/booking/draft": (_booking_draft_read_limit, 60),
     "/api/v1/public/booking/confirm": (_booking_confirm_limit, 60),
+    "/api/v1/webhooks/calendly": (_calendly_webhook_limit, 60),
 }
 
 app.add_middleware(
@@ -475,6 +552,7 @@ from backend.api_gateway.src.routes.public_leads import router as public_leads_r
 from backend.api_gateway.src.routes.tracking import router as tracking_router
 from backend.api_gateway.src.routes.booking import router as booking_router
 from backend.api_gateway.src.routes.public_booking import router as public_booking_router
+from backend.api_gateway.src.routes.calendly_webhook import router as calendly_webhook_router
 from backend.api_gateway.src.routes.dashboard import router as dashboard_router
 from backend.api_gateway.src.routes.notifications import router as notifications_router
 from backend.api_gateway.src.routes.realtime import router as realtime_router
@@ -489,14 +567,15 @@ app.include_router(public_leads_router)
 app.include_router(tracking_router)
 app.include_router(booking_router)
 app.include_router(public_booking_router)
+app.include_router(calendly_webhook_router)
 app.include_router(dashboard_router)
 app.include_router(notifications_router)
 app.include_router(realtime_router)
 
 logger.info(
     "Mounted routers: health, auth, users, forms, lead_stages, lead_sources, "
-    "public_leads, tracking, booking, public_booking, dashboard, notifications, "
-    "realtime"
+    "public_leads, tracking, booking, public_booking, calendly_webhook, "
+    "dashboard, notifications, realtime"
 )
 
 

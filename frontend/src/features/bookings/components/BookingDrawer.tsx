@@ -1,9 +1,12 @@
 import {
   Alert,
+  App,
   Button,
   Col,
   Drawer,
   Flex,
+  Input,
+  Modal,
   Row,
   Skeleton,
   Tag,
@@ -11,21 +14,25 @@ import {
   theme,
 } from 'antd'
 import { CalendarOutlined, LinkOutlined, ReloadOutlined, StopOutlined } from '@ant-design/icons'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import {
   bookingSectorLabel,
+  bookingSourceLabel,
+  cancelledByLabel,
   meetingMethodLabel,
   professionLabel,
   qualificationTagLabel,
 } from '@/features/bookings/catalog'
 import { formatBookingSlot } from '@/features/bookings/dates'
-import { useBooking } from '@/features/bookings/hooks'
+import { useBooking, useCancelBooking } from '@/features/bookings/hooks'
 import type { BookingAnswer, BookingDetail, UnansweredQuestion } from '@/features/bookings/types'
 import { LeadFact } from '@/features/leads/components/LeadField'
 import { LeadSection } from '@/features/leads/components/LeadSection'
 import { leadPriorityLabel } from '@/features/leads/types'
 import { StatusTag } from '@/components/ui/StatusTag'
+import { getErrorMessage } from '@/lib/api/errors'
 import { formatDateTime, formatRelative } from '@/lib/utils/format'
+import { useAuthStore } from '@/store/authStore'
 
 const gutter: [number, number] = [16, 12]
 
@@ -119,9 +126,11 @@ function groupAnswers(booking: BookingDetail): AnswerGroup[] {
 interface BookingDrawerProps {
   bookingId: string | null
   onClose: () => void
+  /** Jump to another appointment (e.g. the new slot after a reschedule). */
+  onOpenBooking?: (id: string) => void
 }
 
-export function BookingDrawer({ bookingId, onClose }: BookingDrawerProps) {
+export function BookingDrawer({ bookingId, onClose, onOpenBooking }: BookingDrawerProps) {
   const detailQuery = useBooking(bookingId)
   const booking = detailQuery.data
 
@@ -139,6 +148,7 @@ export function BookingDrawer({ bookingId, onClose }: BookingDrawerProps) {
               {[booking.firstName, booking.lastName].filter(Boolean).join(' ') || 'Booking'}
             </Typography.Text>
             <StatusTag status={booking.status} />
+            {booking.source === 'calendly_sync' ? <Tag color="blue">Calendly</Tag> : null}
             <Typography.Text code copyable={{ text: booking.bookingRef }}>
               {booking.bookingRef}
             </Typography.Text>
@@ -160,19 +170,118 @@ export function BookingDrawer({ bookingId, onClose }: BookingDrawerProps) {
         </div>
       ) : null}
 
-      {booking ? <BookingView key={booking.id} booking={booking} /> : null}
+      {booking ? (
+        <BookingView key={booking.id} booking={booking} onOpenBooking={onOpenBooking} />
+      ) : null}
     </Drawer>
   )
 }
 
-function BookingView({ booking }: { booking: BookingDetail }) {
+function BookingView({
+  booking,
+  onOpenBooking,
+}: {
+  booking: BookingDetail
+  onOpenBooking?: (id: string) => void
+}) {
   const { token } = theme.useToken()
+  const { message } = App.useApp()
+  const role = useAuthStore((state) => state.user?.role)
+  const canManage = role === 'admin' || role === 'editor'
+  const cancelMutation = useCancelBooking()
+  const [cancelOpen, setCancelOpen] = useState(false)
+  const [cancelReason, setCancelReason] = useState('')
+  // Captured when the drawer opens; the server remains the authority on whether
+  // the slot has already passed, this only decides whether to offer the button.
+  const [openedAt] = useState(() => Date.now())
   const groups = useMemo(() => groupAnswers(booking), [booking])
   const priority = booking.qualification.priority
+  const startsInFuture = new Date(booking.startUtc).getTime() > openedAt
+  const canCancel = canManage && booking.status === 'booked' && startsInFuture
+  const rescheduledToId = booking.rescheduledToId
+  const rescheduledFromId = booking.rescheduledFromId
+
+  const handleCancel = () => {
+    cancelMutation.mutate(
+      { id: booking.id, reason: cancelReason.trim() || undefined },
+      {
+        onSuccess: () => {
+          message.success('Appointment cancelled.')
+          setCancelOpen(false)
+          setCancelReason('')
+        },
+        onError: (error) => {
+          message.error(getErrorMessage(error))
+        },
+      },
+    )
+  }
 
   return (
     <div style={{ padding: 24 }}>
       <Flex vertical gap={24}>
+        {booking.status === 'cancelled' || booking.status === 'rescheduled' ? (
+          <Alert
+            type={booking.status === 'rescheduled' ? 'warning' : 'error'}
+            showIcon
+            message={
+              booking.status === 'rescheduled'
+                ? 'This appointment was rescheduled'
+                : 'This appointment was cancelled'
+            }
+            description={
+              <Flex vertical gap={4}>
+                <Typography.Text>
+                  {[
+                    booking.cancelledAt
+                      ? `${formatDateTime(booking.cancelledAt)} (${formatRelative(booking.cancelledAt)})`
+                      : null,
+                    booking.cancelledBy ? cancelledByLabel(booking.cancelledBy) : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ') || 'Calendly no longer lists this slot as active.'}
+                </Typography.Text>
+                {booking.cancellationReason ? (
+                  <Typography.Text>Reason: {booking.cancellationReason}</Typography.Text>
+                ) : null}
+                {rescheduledToId && onOpenBooking ? (
+                  <Button
+                    type="link"
+                    size="small"
+                    style={{ paddingInline: 0, alignSelf: 'flex-start' }}
+                    onClick={() => onOpenBooking(rescheduledToId)}
+                  >
+                    Open the new appointment
+                  </Button>
+                ) : null}
+                {rescheduledFromId && onOpenBooking ? (
+                  <Button
+                    type="link"
+                    size="small"
+                    style={{ paddingInline: 0, alignSelf: 'flex-start' }}
+                    onClick={() => onOpenBooking(rescheduledFromId)}
+                  >
+                    Open the previous appointment
+                  </Button>
+                ) : null}
+              </Flex>
+            }
+          />
+        ) : null}
+
+        {booking.status === 'booked' && rescheduledFromId && onOpenBooking ? (
+          <Alert
+            type="info"
+            showIcon
+            message="This appointment came from a reschedule"
+            action={
+              <Button size="small" onClick={() => onOpenBooking(rescheduledFromId)}>
+                Open previous
+              </Button>
+            }
+          />
+        ) : null}
+
         {booking.locationFallback ? (
           <Alert
             type="warning"
@@ -186,7 +295,9 @@ function BookingView({ booking }: { booking: BookingDetail }) {
           <Row gutter={gutter}>
             <Col xs={24} sm={12}>
               <LeadFact label="When">
-                <Typography.Text>{formatBookingSlot(booking.startUtc, booking.endUtc)}</Typography.Text>
+                <Typography.Text>
+                  {formatBookingSlot(booking.startUtc, booking.endUtc)}
+                </Typography.Text>
                 <Typography.Text type="secondary" style={{ fontSize: 12 }}>
                   {formatRelative(booking.startUtc)}
                 </Typography.Text>
@@ -237,7 +348,11 @@ function BookingView({ booking }: { booking: BookingDetail }) {
 
         <LeadSection
           title="Calendly"
-          description="The appointment lives in Calendly. Join, cancel or reschedule there; this page is a read-only copy."
+          description={
+            booking.status === 'booked'
+              ? 'The appointment lives in Calendly. Join or reschedule there; cancelling here cancels it in Calendly and updates the diary.'
+              : 'The appointment lives in Calendly and is no longer active. The links below still open it there.'
+          }
         >
           <Flex gap={8} wrap>
             {booking.joinUrl ? (
@@ -251,7 +366,7 @@ function BookingView({ booking }: { booking: BookingDetail }) {
                 Join meeting
               </Button>
             ) : null}
-            {booking.rescheduleUrl ? (
+            {booking.rescheduleUrl && booking.status === 'booked' ? (
               <Button
                 icon={<CalendarOutlined />}
                 href={booking.rescheduleUrl}
@@ -261,7 +376,12 @@ function BookingView({ booking }: { booking: BookingDetail }) {
                 Reschedule
               </Button>
             ) : null}
-            {booking.cancelUrl ? (
+            {canCancel ? (
+              <Button danger icon={<StopOutlined />} onClick={() => setCancelOpen(true)}>
+                Cancel appointment
+              </Button>
+            ) : null}
+            {booking.cancelUrl && booking.status === 'booked' && !booking.eventUri ? (
               <Button
                 danger
                 icon={<StopOutlined />}
@@ -269,7 +389,7 @@ function BookingView({ booking }: { booking: BookingDetail }) {
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                Cancel
+                Cancel page
               </Button>
             ) : null}
             {booking.eventUri ? (
@@ -305,7 +425,9 @@ function BookingView({ booking }: { booking: BookingDetail }) {
             <Col xs={24} sm={12}>
               <LeadFact label="Email">
                 {booking.email ? (
-                  <Typography.Link href={`mailto:${booking.email}`}>{booking.email}</Typography.Link>
+                  <Typography.Link href={`mailto:${booking.email}`}>
+                    {booking.email}
+                  </Typography.Link>
                 ) : (
                   <Typography.Text type="secondary">—</Typography.Text>
                 )}
@@ -335,6 +457,18 @@ function BookingView({ booking }: { booking: BookingDetail }) {
             <Col xs={24} sm={12}>
               <LeadFact label="Booked from">
                 <Typography.Text>{dash(booking.sourcePage)}</Typography.Text>
+              </LeadFact>
+            </Col>
+            <Col xs={24} sm={12}>
+              <LeadFact label="Source">
+                <Flex align="center" gap={6} wrap>
+                  <Typography.Text>{bookingSourceLabel(booking.source)}</Typography.Text>
+                  {booking.lastSyncedAt ? (
+                    <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                      synced {formatRelative(booking.lastSyncedAt)}
+                    </Typography.Text>
+                  ) : null}
+                </Flex>
               </LeadFact>
             </Col>
             <Col xs={24} sm={12}>
@@ -421,7 +555,40 @@ function BookingView({ booking }: { booking: BookingDetail }) {
         }}
       >
         Last updated {formatDateTime(booking.updatedAt ?? booking.createdAt)}
+        {booking.lastSyncedAt
+          ? ` · Last synced with Calendly ${formatDateTime(booking.lastSyncedAt)}`
+          : ''}
       </Typography.Text>
+
+      <Modal
+        open={cancelOpen}
+        title="Cancel this appointment?"
+        okText="Cancel appointment"
+        cancelText="Keep it"
+        okButtonProps={{ danger: true, loading: cancelMutation.isPending }}
+        onOk={handleCancel}
+        onCancel={() => {
+          if (!cancelMutation.isPending) {
+            setCancelOpen(false)
+          }
+        }}
+        destroyOnHidden
+      >
+        <Flex vertical gap={12}>
+          <Typography.Text>
+            This cancels {formatBookingSlot(booking.startUtc, booking.endUtc)} in Calendly and marks
+            it cancelled in the diary. Calendly notifies the visitor of the cancellation.
+          </Typography.Text>
+          <Input.TextArea
+            rows={3}
+            maxLength={500}
+            showCount
+            placeholder="Reason (optional) — sent to Calendly and stored on the booking"
+            value={cancelReason}
+            onChange={(event) => setCancelReason(event.target.value)}
+          />
+        </Flex>
+      </Modal>
     </div>
   )
 }

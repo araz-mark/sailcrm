@@ -8,10 +8,7 @@ import { followupKeys, submissionKeys } from '@/features/leads/hooks'
 import { showDesktopNotification } from '@/features/notifications/desktop'
 import { notificationKeys } from '@/features/notifications/hooks'
 import { createStaffEventStream } from '@/features/notifications/realtime'
-import {
-  playNotificationSound,
-  unlockNotificationSound,
-} from '@/features/notifications/sound'
+import { playNotificationSound, unlockNotificationSound } from '@/features/notifications/sound'
 import { useNotificationPrefs, useRealtimeStatus } from '@/features/notifications/store'
 import type { StaffEvent } from '@/features/notifications/types'
 import { useAuthStore } from '@/store/authStore'
@@ -24,13 +21,19 @@ import { useAuthStore } from '@/store/authStore'
  * event arriving in two tabs is fine, because both ask the API for the truth.
  *
  * Every event does two things, in this order: invalidate what it made stale,
- * then (for the three "this is news" kinds) announce it. `lead.updated` is a
- * refresh-only event on purpose: one person dragging a lead through the
- * pipeline must not pop a toast on every other screen.
+ * then (for the "this is news" kinds) announce it. `lead.updated` and
+ * `booking.updated` are refresh-only events on purpose: one person dragging a
+ * lead through the pipeline or a background Calendly sweep must not pop a
+ * toast on every other screen.
  */
 
 /** Event kinds that have a bell row behind them and deserve an alert. */
-const NOTIFYING_EVENTS = new Set(['lead.created', 'lead.assigned', 'booking.created'])
+const NOTIFYING_EVENTS = new Set([
+  'lead.created',
+  'lead.assigned',
+  'booking.created',
+  'booking.cancelled',
+])
 
 export function useRealtimeBridge(): void {
   const queryClient = useQueryClient()
@@ -116,9 +119,17 @@ export function useRealtimeBridge(): void {
           refreshBell()
           break
         case 'booking.created':
+        case 'booking.cancelled':
           void queryClient.invalidateQueries({ queryKey: bookingKeys.all })
           refreshPipeline()
           refreshBell()
+          break
+        case 'booking.updated':
+          // A sync or reschedule changed the diary without writing a bell row.
+          if (!isOwnEdit) {
+            void queryClient.invalidateQueries({ queryKey: bookingKeys.all })
+            refreshPipeline()
+          }
           break
         case 'lead.updated':
           // Our own mutation already invalidated the same keys; reacting to

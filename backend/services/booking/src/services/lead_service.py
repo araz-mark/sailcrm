@@ -48,6 +48,10 @@ logger = get_logger(__name__)
 
 BOOKING_FORM_KEY = "booking_request"
 
+# Written by the Calendly sync when a meeting was booked directly in Calendly
+# and has no website draft behind it (0016_calendly_sync).
+CALENDLY_FORM_KEY = "calendly_meeting"
+
 # The stage a confirmed appointment files its lead under. Staff own the
 # pipeline, so this is a preference: ``StageService.resolve_stage`` answers with
 # whatever stage can still take a lead when the row was renamed or deleted.
@@ -61,6 +65,9 @@ MEETING_BOOKED_TAG = f"{qualification_rules.TAG_PREFIX}meeting_booked"
 # only ever point at a slug the catalogue owns; a booking behaves the same, so
 # a retired source leaves the lead unclassified instead of broken.
 ONLINE_MEETING_SOURCE = "website_online_meeting"
+
+# The source a Calendly-imported meeting is filed under (seeded by ``0016``).
+CALENDLY_MEETING_SOURCE = "calendly_meeting"
 
 # Stages a booking must not pull a lead out of: a signed client is not back to
 # "meeting booked" because they booked another call.
@@ -79,8 +86,8 @@ MAX_TAGS = 20
 # company: they are the same field to a CRM.
 _BUSINESS_NAME_QUESTIONS = ("practice_name", "business_name", "company_name")
 
-if BOOKING_FORM_KEY not in FORM_KEYS:  # pragma: no cover - import-time invariant
-    raise RuntimeError("form_submissions.FORM_KEYS must allow the booking form key")
+if BOOKING_FORM_KEY not in FORM_KEYS or CALENDLY_FORM_KEY not in FORM_KEYS:  # pragma: no cover
+    raise RuntimeError("form_submissions.FORM_KEYS must allow the booking form keys")
 
 
 def business_name_from(answers: Mapping[str, Any]) -> Optional[str]:
@@ -333,13 +340,197 @@ async def resolve_or_create(
     }
 
 
+def _imported_snapshot(
+    *,
+    invitee: Mapping[str, Any],
+    event: Mapping[str, Any],
+    meeting_method: str,
+    start_utc: datetime,
+    end_utc: datetime,
+    invitee_timezone: str,
+    source_page: str,
+) -> Dict[str, Any]:
+    """The evidence stored on a Calendly-imported submission.
+
+    There is no website draft behind a direct Calendly booking, so the snapshot
+    records the Calendly handles and the chosen slot instead of a draft id.
+    """
+    return {
+        "source": "calendly_sync",
+        "invitee_uri": invitee.get("uri"),
+        "event_uri": event.get("uri") or invitee.get("event"),
+        "method": meeting_method,
+        "slot_start": (
+            start_utc.astimezone(timezone.utc).isoformat()
+            if isinstance(start_utc, datetime)
+            else start_utc
+        ),
+        "slot_end": (
+            end_utc.astimezone(timezone.utc).isoformat()
+            if isinstance(end_utc, datetime)
+            else end_utc
+        ),
+        "invitee_timezone": invitee_timezone,
+        "answers": {},
+        "source_page": source_page,
+    }
+
+
+async def resolve_or_create_imported(
+    cur: Any,
+    *,
+    email: str,
+    first_name: str,
+    last_name: str,
+    telephone: Optional[str],
+    stage: str,
+    idempotency_key: str,
+    invitee: Mapping[str, Any],
+    event: Mapping[str, Any],
+    meeting_method: str,
+    start_utc: datetime,
+    end_utc: datetime,
+    invitee_timezone: str,
+    source_page: str = DEFAULT_SOURCE_PAGE,
+) -> Dict[str, Any]:
+    """Return the lead for a Calendly-imported meeting, creating it if new.
+
+    The lookup and reuse rules are the same as :func:`resolve_or_create`, minus
+    the profession/business facts only a website draft carries: an imported
+    invitee tells us who they are and when they booked. A new lead is filed
+    under ``calendly_meeting`` so staff can tell a direct Calendly booking from
+    one the wizard created.
+    """
+    email = (email or "").strip().lower()
+    telephone = (telephone or "").strip() or None
+    tags = [MEETING_BOOKED_TAG]
+    priority = LeadPriority.MEDIUM.value
+    page = (source_page or DEFAULT_SOURCE_PAGE)[:255]
+
+    if email or telephone:
+        predicates = []
+        params: List[Any] = []
+        if email:
+            predicates.append("lower(fs.email) = %s")
+            params.append(email)
+        if telephone:
+            predicates.append("fs.telephone = %s")
+            params.append(telephone)
+        params.append(LeadStage.SPAM.value)
+
+        await cur.execute(
+            f"""
+            SELECT fs.id AS submission_id, l.id AS lead_id, l.stage, l.tags
+            FROM form_submissions fs
+            JOIN leads l ON l.submission_id = fs.id
+            WHERE ({" OR ".join(predicates)}) AND l.stage <> %s
+            ORDER BY fs.created_at DESC
+            LIMIT 1
+            """,
+            params,
+        )
+        existing = await cur.fetchone()
+        if existing is not None:
+            new_tags = _merge_tags(existing["tags"], tags)
+            await cur.execute(
+                """
+                UPDATE leads SET
+                    tags = %s,
+                    stage = CASE WHEN stage = ANY(%s::text[]) THEN stage ELSE %s END,
+                    updated_at = now()
+                WHERE id = %s
+                """,
+                (new_tags, _SETTLED_STAGES, stage, existing["lead_id"]),
+            )
+            logger.info(
+                "calendly.lead_reused: lead=%s submission=%s stage=%s tags=%s",
+                existing["lead_id"],
+                existing["submission_id"],
+                existing["stage"],
+                new_tags,
+            )
+            return {
+                "lead_id": str(existing["lead_id"]),
+                "submission_id": str(existing["submission_id"]),
+                "created": False,
+            }
+
+    snapshot = _imported_snapshot(
+        invitee=invitee,
+        event=event,
+        meeting_method=meeting_method,
+        start_utc=start_utc,
+        end_utc=end_utc,
+        invitee_timezone=invitee_timezone,
+        source_page=page,
+    )
+    source = await resolve_lead_source_slug(cur, CALENDLY_MEETING_SOURCE)
+    await cur.execute(
+        """
+        INSERT INTO form_submissions
+            (form_key, source_page, page_url, referrer, first_name, last_name, email,
+             telephone, telephone_raw, sector, message, services, extra, payload,
+             honeypot_filled, idempotency_key)
+        VALUES (%s, %s, NULL, NULL, %s, %s, %s, %s, NULL, NULL, NULL, '{}', '{}',
+                %s, false, %s)
+        RETURNING id
+        """,
+        (
+            CALENDLY_FORM_KEY,
+            page,
+            (first_name or "")[:100],
+            (last_name or "")[:100],
+            email,
+            telephone,
+            Jsonb(snapshot),
+            idempotency_key,
+        ),
+    )
+    submission = await cur.fetchone()
+
+    await cur.execute(
+        """
+        INSERT INTO leads
+            (submission_id, stage, form_key, source_page, priority, tags, source)
+        VALUES (%s, %s, %s, %s, %s::lead_priority, %s, %s)
+        RETURNING id
+        """,
+        (
+            submission["id"],
+            stage,
+            CALENDLY_FORM_KEY,
+            page,
+            priority,
+            tags,
+            source,
+        ),
+    )
+    lead = await cur.fetchone()
+
+    logger.info(
+        "calendly.lead_created: lead=%s submission=%s priority=%s source=%s",
+        lead["id"],
+        submission["id"],
+        priority,
+        source,
+    )
+    return {
+        "lead_id": str(lead["id"]),
+        "submission_id": str(submission["id"]),
+        "created": True,
+    }
+
+
 __all__ = [
     "BOOKING_FORM_KEY",
+    "CALENDLY_FORM_KEY",
+    "CALENDLY_MEETING_SOURCE",
     "DEFAULT_SOURCE_PAGE",
     "MEETING_BOOKED_STAGE",
     "MEETING_BOOKED_TAG",
     "ONLINE_MEETING_SOURCE",
     "business_name_from",
     "resolve_or_create",
+    "resolve_or_create_imported",
     "site_of",
 ]

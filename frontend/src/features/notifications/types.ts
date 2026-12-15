@@ -2,9 +2,9 @@
  * The bell's data, and the events that keep it (and the tables) live.
  *
  * `kind` on a notification and `type` on a realtime event share one vocabulary
- * (`lead.created`, `lead.assigned`, `lead.updated`, `booking.created`), so the
- * client can switch on a single set of strings — see
- * `backend/libs/realtime/events.py`.
+ * (`lead.created`, `lead.assigned`, `lead.updated`, `booking.created`,
+ * `booking.updated`, `booking.cancelled`), so the client can switch on a single
+ * set of strings — see `backend/libs/realtime/events.py`.
  */
 
 /** One row of the caller's bell. `readAt` null means unread. */
@@ -32,10 +32,10 @@ export interface NotificationPage {
 /**
  * One frame pushed over `/ws/events`, camelCased on arrival.
  *
- * The envelope mixes two jobs on purpose: `lead.created`, `lead.assigned` and
- * `booking.created` have already written bell rows (so the client pops them
- * up), while `lead.updated` writes nothing and only means "this table moved"
- * (so the client refetches).
+ * The envelope mixes two jobs on purpose: `lead.created`, `lead.assigned`,
+ * `booking.created` and `booking.cancelled` have already written bell rows (so
+ * the client pops them up), while `lead.updated` and `booking.updated` write
+ * nothing and only mean "this table moved" (so the client refetches).
  */
 export interface StaffEvent {
   eventId: string
