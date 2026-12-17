@@ -65,7 +65,7 @@ class StageService:
         tab needs the retired rows too (leads already filed under them still
         resolve to a name).
         """
-        async with get_db_connection() as conn:
+        async with get_db_connection(autocommit=True) as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
                     f"SELECT {STAGE_PUBLIC_COLUMNS} FROM lead_stages ORDER BY position, id"
@@ -76,7 +76,7 @@ class StageService:
 
     async def get_stage(self, stage_id: str) -> Dict[str, Any]:
         """Return one stage."""
-        async with get_db_connection() as conn:
+        async with get_db_connection(autocommit=True) as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
                     f"SELECT {STAGE_PUBLIC_COLUMNS} FROM lead_stages WHERE id = %s",
@@ -303,17 +303,25 @@ class StageService:
         """
         async with get_db_connection() as conn:
             async with conn.cursor() as cur:
-                await cur.execute(
-                    """
-                    SELECT slug FROM lead_stages
-                    ORDER BY (slug = %s) DESC,
-                             (lower(name) = replace(%s, '_', ' ')) DESC,
-                             is_active DESC, position, id
-                    LIMIT 1
-                    """,
-                    (preferred_slug, preferred_slug),
-                )
-                row = await cur.fetchone()
+                return await self.resolve_stage_with(cur, preferred_slug)
+
+    async def resolve_stage_with(self, cur: Any, preferred_slug: str) -> str:
+        """Resolve the stage on a caller's already-open cursor.
+
+        Intake uses this inside its own transaction so naming the stage costs
+        one query instead of a separate pooled connection and round trip.
+        """
+        await cur.execute(
+            """
+            SELECT slug FROM lead_stages
+            ORDER BY (slug = %s) DESC,
+                     (lower(name) = replace(%s, '_', ' ')) DESC,
+                     is_active DESC, position, id
+            LIMIT 1
+            """,
+            (preferred_slug, preferred_slug),
+        )
+        row = await cur.fetchone()
 
         if row is None:
             raise BusinessLogicException(

@@ -49,7 +49,7 @@ async def get_current_user(
     if not user_id:
         raise AuthenticationException("Token is missing the user id")
 
-    async with get_db_connection() as conn:
+    async with get_db_connection(autocommit=True) as conn:
         async with conn.cursor() as cur:
             await cur.execute(
                 f"SELECT {_USER_COLUMNS} FROM users WHERE id = %s",

@@ -1,13 +1,14 @@
 import { EyeOutlined } from '@ant-design/icons'
-import { Button, Flex, Typography } from 'antd'
+import { App as AntApp, Button, Flex, Space, Typography } from 'antd'
 import type { TableProps } from 'antd'
 import { useState } from 'react'
+import { ConfirmDelete } from '@/components/ui/ConfirmDelete'
 import { DataTable } from '@/components/ui/DataTable'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { SpamTag } from '@/features/leads/components/SpamTag'
 import { SubmissionDrawer } from '@/features/leads/components/SubmissionDrawer'
 import { SubmissionFilters } from '@/features/leads/components/SubmissionFilters'
-import { useSubmissions } from '@/features/leads/hooks'
+import { useDeleteLead, useSubmissions } from '@/features/leads/hooks'
 import { formatPhoneDisplay } from '@/features/leads/phone'
 import { isSpamLead } from '@/features/leads/spam'
 import type { FormKey, FormSubmission, LeadStage } from '@/features/leads/types'
@@ -15,8 +16,10 @@ import { leadPriorityLabel } from '@/features/leads/types'
 import { useSourceLookup } from '@/features/sources/hooks'
 import { StageTag } from '@/features/stages/components/StageTag'
 import { PageContainer } from '@/layouts/AppLayout/PageContainer'
+import { getErrorMessage } from '@/lib/api/errors'
 import { useDebouncedValue } from '@/lib/hooks/useDebouncedValue'
 import { formatDate, formatDateTime } from '@/lib/utils/format'
+import { useAuthStore } from '@/store/authStore'
 
 type Columns<T> = NonNullable<TableProps<T>['columns']>
 
@@ -46,6 +49,10 @@ function FollowUpCell({ value }: { value: string | null }) {
 }
 
 export default function LeadsPage() {
+  const { message } = AntApp.useApp()
+  const role = useAuthStore((state) => state.user?.role)
+  const canDelete = role === 'admin'
+
   const [search, setSearch] = useState('')
   const [stage, setStage] = useState<LeadStage | 'all'>('all')
   const [formKey, setFormKey] = useState<FormKey | 'all'>('all')
@@ -62,9 +69,31 @@ export default function LeadsPage() {
     stage,
     formKey,
   })
+  const deleteMutation = useDeleteLead()
 
   const rows = submissionsQuery.data?.items ?? []
   const { label: sourceLabel } = useSourceLookup()
+
+  const handleDelete = async (record: FormSubmission) => {
+    const leadId = record.lead.id
+    if (!leadId) {
+      return
+    }
+    try {
+      await deleteMutation.mutateAsync(leadId)
+      if (openId === record.id) {
+        setOpenId(null)
+      }
+      // Removing the last row on a later page would otherwise leave the table
+      // showing an empty page while rows still exist before it.
+      if (page > 1 && rows.length === 1) {
+        setPage(page - 1)
+      }
+      message.success('Lead deleted')
+    } catch (error) {
+      message.error(getErrorMessage(error))
+    }
+  }
 
   const handleReset = () => {
     setSearch('')
@@ -145,12 +174,22 @@ export default function LeadsPage() {
     {
       title: '',
       key: 'actions',
-      width: 90,
+      width: canDelete ? 170 : 90,
       align: 'right',
       render: (_value, record) => (
-        <Button type="text" icon={<EyeOutlined />} onClick={() => setOpenId(record.id)}>
-          View
-        </Button>
+        <Space size={0}>
+          <Button type="text" icon={<EyeOutlined />} onClick={() => setOpenId(record.id)}>
+            View
+          </Button>
+          {canDelete ? (
+            <ConfirmDelete
+              title={`Delete "${record.firstName} ${record.lastName}"?`}
+              description="This permanently removes the lead and its website enquiry."
+              onConfirm={() => handleDelete(record)}
+              buttonText="Delete"
+            />
+          ) : null}
+        </Space>
       ),
     },
   ]

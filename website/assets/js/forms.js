@@ -23,25 +23,29 @@
 
    On a 2xx the handler shows the thank-you and, unless the API answered
    accepted:false, pushes one `sial_form_success` event to dataLayer for GA4
-   (see the GA4 block just below): form_type is `contact` or
-   `sector_enquiry`, form_page_path is location.pathname. */
+   (see the GA4 block just below): form_type is `free_consultation`, `contact`,
+   `contact_pop`, `sector_enquiry` or `booking`, form_page_path is
+   location.pathname. */
 
 /* GA4 success contract. The API owns the inbox and the spam verdict; GA4 owns
    the funnel, so the browser reports an accepted submission once per form and
-   never on the error path. Two types cover the three shipped forms: both
-   contact surfaces (the /contact/ form and the question card in the hero of
-   every sector and service page) are the same conversation, so they report as
-   `contact`; the detailed form on sector and service pages reports as
-   `sector_enquiry`.
+   never on the error path. Each surface has its own type so a report can tell
+   where the form was submitted: the inline free consultation card in the hero
+   of every sector and service page reports as `free_consultation`, the /contact/
+   page form as `contact`, the contact popup dialog as `contact_pop` and the
+   detailed form on sector and service pages as `sector_enquiry`.
 
    The mapping is keyed on data-form-key, the same enum the backend validates
    (libs/contracts/models/form_submission.py, FORM_KEYS), so a form that gains a
-   key on one side is visibly missing here rather than silently miscounted. */
+   key on one side is visibly missing here rather than silently miscounted.
+   The popup shares the `free_consultation` key with the hero card (the CRM
+   enum has no separate popup key), so its type is resolved from the DOM in
+   sialFormType() by checking whether the form sits inside #consultModal. */
 (function () {
   'use strict';
 
   var GA4_FORM_TYPES = {
-    free_consultation: 'contact',
+    free_consultation: 'free_consultation',
     contact_enquiry: 'contact',
     enquiry_card: 'sector_enquiry',
     /* A confirmed booking is its own conversion, not an enquiry: keeping the
@@ -132,7 +136,15 @@
   });
   window.flushSialFormSuccess();
 
-  window.sialFormType = function (formKey) {
+  window.sialFormType = function (formKey, form) {
+    /* The contact popup renders the shared contact form with the
+       free_consultation key, so the surface comes from the markup: a form
+       inside the #consultModal dialog is the popup, everything else carrying
+       that key is the inline hero card. */
+    if (formKey === 'free_consultation' && form && typeof form.closest === 'function' &&
+        form.closest('#consultModal')) {
+      return 'contact_pop';
+    }
     return Object.prototype.hasOwnProperty.call(GA4_FORM_TYPES, formKey)
       ? GA4_FORM_TYPES[formKey]
       : '';
@@ -324,7 +336,7 @@
     var siteKey = form.getAttribute('data-recaptcha-site-key') || '';
     var sourcePage = form.getAttribute('data-source-page') || location.pathname;
     var formKey = form.getAttribute('data-form-key') || 'enquiry';
-    var gaFormType = typeof window.sialFormType === 'function' ? window.sialFormType(formKey) : '';
+    var gaFormType = typeof window.sialFormType === 'function' ? window.sialFormType(formKey, form) : '';
     /* Keep the markup, not just the text: the contact card's submit button
        carries an inline arrow that textContent would wipe out for good. */
     var submitHTML = button ? button.innerHTML : '';

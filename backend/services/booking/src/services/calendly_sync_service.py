@@ -60,6 +60,7 @@ from backend.services.booking.src.services.lead_service import (
     MEETING_BOOKED_STAGE,
     resolve_or_create_imported,
 )
+from backend.libs.cache.list_revision import invalidate_crm_lists
 from backend.services.forms.src.services.dashboard_service import (
     invalidate_followup_queue,
 )
@@ -552,6 +553,7 @@ class CalendlySyncService:
             ):
                 get_availability_service().invalidate()
                 await invalidate_followup_queue()
+                await invalidate_crm_lists()
 
         return result
 
@@ -1420,6 +1422,7 @@ class CalendlySyncService:
 
         get_availability_service().invalidate()
         await invalidate_followup_queue()
+        await invalidate_crm_lists()
         if notify:
             await notify_booking_cancelled(
                 str(booking_id),

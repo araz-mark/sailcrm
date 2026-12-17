@@ -65,7 +65,7 @@ class SourceService:
         tab needs the retired rows too (leads already filed under them still
         resolve to a name).
         """
-        async with get_db_connection() as conn:
+        async with get_db_connection(autocommit=True) as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
                     f"SELECT {SOURCE_PUBLIC_COLUMNS} FROM lead_sources ORDER BY position, id"
@@ -76,7 +76,7 @@ class SourceService:
 
     async def get_source(self, source_id: str) -> Dict[str, Any]:
         """Return one source."""
-        async with get_db_connection() as conn:
+        async with get_db_connection(autocommit=True) as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
                     f"SELECT {SOURCE_PUBLIC_COLUMNS} FROM lead_sources WHERE id = %s",

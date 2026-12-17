@@ -501,10 +501,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   `sial_event` (`{name, props}`) into `dataLayer`; GTM only reads them.
 - `forms.js` pushes `sial_form_success` (`{form_type, form_page_path}`) once per
   accepted submission and never on the error path, because Formspree and GA4
-  would otherwise disagree about how many enquiries arrived. `form_type` is
-  `contact` for the `/contact/` form and the question card in the hero of every
-  sector and service page, `sector_enquiry` for the detailed form on sector and
-  service pages;
+  would otherwise disagree about how many enquiries arrived. `form_type` names
+  the surface: `free_consultation` for the inline question card in the hero of
+  every sector and service page, `contact` for the `/contact/` form,
+  `contact_pop` for the contact popup dialog (`#consultModal`, rendered with the
+  shared `free_consultation` key and told apart by its DOM ancestor),
+  `sector_enquiry` for the detailed form on sector and service pages and
+  `booking` for a confirmed online booking;
   `form_page_path` is `location.pathname`, matching the canonical `/sector/.../`
   shape. The push only fills the queue: Consent Mode decides whether the GA4 tag
   may send it. While `sial_cs_v1.analytics` is not `true` the same entry is kept

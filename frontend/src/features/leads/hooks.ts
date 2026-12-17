@@ -1,5 +1,11 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { getFollowupQueue, getSubmission, listSubmissions, updateLead } from '@/features/leads/api'
+import {
+  deleteLead,
+  getFollowupQueue,
+  getSubmission,
+  listSubmissions,
+  updateLead,
+} from '@/features/leads/api'
 import type { LeadPatch, SubmissionListParams } from '@/features/leads/types'
 import { listUsers } from '@/features/users/api'
 
@@ -93,6 +99,20 @@ export function useUpdateLead() {
     // A lead edit touches the row in the list, the open detail drawer and the
     // dashboard queue (a moved follow-up date moves the row or drops it). The
     // backend bumps its own cache revision on the same write.
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: submissionKeys.all })
+      queryClient.invalidateQueries({ queryKey: followupKeys.all })
+    },
+  })
+}
+
+export function useDeleteLead() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (leadId: string) => deleteLead(leadId),
+    // A delete touches the same surfaces as an edit: the table row disappears,
+    // any cached detail is stale, and the follow-up queue must drop the row.
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: submissionKeys.all })
       queryClient.invalidateQueries({ queryKey: followupKeys.all })

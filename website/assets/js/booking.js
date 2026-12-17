@@ -1452,15 +1452,19 @@
     announce('Booking your call');
 
     /* The answers live in the draft, so the confirm cannot disagree with what
-       was autosaved: this last save is awaited before the call is made. */
-    saveDraft(true).then(function () {
+       was autosaved: this last save is awaited before the call is made. The
+       captcha token is minted at the same time rather than after the save:
+       the two calls are independent, so the visitor waits once, not twice. */
+    var saved = saveDraft(true).then(function () {
       if (!draftToken) {
         var missing = new Error('We could not save your answers.');
         missing.code = 'NO_DRAFT';
         throw missing;
       }
-      return captchaToken(siteKey, 'booking_confirm');
-    }).then(function (token) {
+    });
+    var tokenReady = captchaToken(siteKey, 'booking_confirm');
+    Promise.all([saved, tokenReady]).then(function (results) {
+      var token = results[1];
       /* A page that ships the key but cannot mint a token (ad blocker, Google
          rejecting the key's domain) would otherwise spend a confirm attempt on
          a request the API must refuse. Say what to do instead. */
@@ -1729,6 +1733,9 @@
     document.body.classList.add('is-locked');
     if (panel) panel.scrollTop = 0;
     show(current, true);
+    /* Warm Google's reCAPTCHA script while the visitor works through the
+       steps, so confirming does not pay for a cold script load. */
+    loadCaptcha(siteKey);
   }
 
   function closeNow() {

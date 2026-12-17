@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import asyncio
 import math
+import os
 import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Mapping, Optional, Tuple
@@ -37,6 +38,13 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 from psycopg import errors as psycopg_errors
 from psycopg.types.json import Jsonb
 
+from backend.libs.cache import store as cache
+from backend.libs.cache.list_revision import (
+    current_revision,
+    invalidate_crm_lists,
+    list_cache_key,
+)
+from backend.libs.common.background import spawn
 from backend.libs.common.config import get_config
 from backend.libs.common.exceptions import BusinessLogicException, ErrorCode, ValidationException
 from backend.libs.common.logging import get_logger
@@ -124,6 +132,95 @@ _ANSWER_COLUMNS = """
     question_id, section, question_label, answer_type, answer_values,
     answer_text, position
 """
+
+# Diary list cache: same cache-aside pattern as the dashboard queue, keyed by
+# the shared CRM list revision (see libs/cache/list_revision.py).
+LIST_CACHE_TTL_SECONDS = max(1, int(os.getenv("BOOKINGS_LIST_CACHE_TTL_SECONDS", "45")))
+_LIST_CACHE_NAMESPACE = "bookings:list"
+
+
+def build_booking_filter(
+    *,
+    status: Optional[str] = None,
+    method: Optional[str] = None,
+    profession: Optional[str] = None,
+    date_from: Optional[datetime] = None,
+    date_to: Optional[datetime] = None,
+    lead_id: Optional[str] = None,
+    search: Optional[str] = None,
+) -> Tuple[str, List[Any]]:
+    """WHERE clause selecting diary rows, and its parameters."""
+    where: List[str] = []
+    values: List[Any] = []
+
+    if status:
+        where.append("b.status = %s")
+        values.append(status)
+    if method:
+        where.append("b.meeting_method = %s")
+        values.append(method)
+    if profession:
+        where.append("b.profession = %s")
+        values.append(profession)
+    if date_from is not None:
+        where.append("b.start_utc >= %s")
+        values.append(date_from)
+    if date_to is not None:
+        where.append("b.start_utc < %s")
+        values.append(date_to)
+    if lead_id:
+        where.append("b.lead_id = %s")
+        values.append(lead_id)
+    if search and search.strip():
+        pattern = f"%{search.strip()}%"
+        # All three branches have trigram GIN indexes (migrations 0002/0017).
+        where.append(
+            "(b.booking_ref ILIKE %s OR fs.email ILIKE %s"
+            " OR (fs.first_name || ' ' || fs.last_name) ILIKE %s)"
+        )
+        values.extend([pattern, pattern, pattern])
+
+    where_sql = f"WHERE {' AND '.join(where)}" if where else ""
+    return where_sql, values
+
+
+def _moment_key(value: Any) -> str:
+    """Stable cache-key fragment for a timestamp parameter."""
+    if value is None:
+        return "-"
+    return value.isoformat() if hasattr(value, "isoformat") else str(value)
+
+
+def _bookings_cache_key(
+    *,
+    revision: int,
+    status: Optional[str],
+    method: Optional[str],
+    profession: Optional[str],
+    date_from: Optional[datetime],
+    date_to: Optional[datetime],
+    lead_id: Optional[str],
+    search: Optional[str],
+    sort: str,
+    page: int,
+    page_size: int,
+) -> str:
+    # ILIKE is case-insensitive, so "SIAL" and "sial" share one cache entry.
+    normalised_search = (search or "").strip().lower() or "-"
+    return list_cache_key(
+        _LIST_CACHE_NAMESPACE,
+        revision,
+        "p", page,
+        "n", page_size,
+        "st", status or "-",
+        "m", method or "-",
+        "pr", profession or "-",
+        "df", _moment_key(date_from),
+        "dt", _moment_key(date_to),
+        "lead", lead_id or "-",
+        "q", normalised_search,
+        "sort", sort,
+    )
 
 
 def _duration_minutes(start: datetime, end: datetime) -> int:
@@ -952,13 +1049,17 @@ class BookingService:
                 )
             await conn.commit()
 
-        # A new appointment changes what the dashboard's follow-up queue shows
-        # for this lead (the Meeting block), so the cached copy is stale now.
+        # A new appointment changes what the dashboard's follow-up queue and
+        # the diary list show, so both caches are invalidated before the
+        # response goes out; the staff notification (bell + live diary + email)
+        # stays in the background so the visitor's confirmation never waits on
+        # the bell queries or the mail API.
         await invalidate_followup_queue()
-
-        # Bell + live diary. Best effort and post-commit: the helper resolves
-        # its own recipients and never raises into the public booking path.
-        await notify_booking_created(str(booking["id"]))
+        await invalidate_crm_lists()
+        spawn(
+            notify_booking_created(str(booking["id"])),
+            name=f"booking-created-{booking['id']}",
+        )
 
         payload = _booking_payload(booking, replay=False)
         payload["questions_skipped"] = bool(questions_skipped)
@@ -985,38 +1086,18 @@ class BookingService:
         ``sort="asc"`` is the upcoming view (soonest first) and ``desc`` the
         past one; ``date_from``/``date_to`` are what select those tabs, so no
         "now" is baked into the query. ``search`` matches a reference, an
-        email or the full name in one pass.
+        email or the full name in one pass. Pages are cached in Redis under the
+        shared CRM list revision (see libs/cache/list_revision).
         """
-        where: List[str] = []
-        values: List[Any] = []
-
-        if status:
-            where.append("b.status = %s")
-            values.append(status)
-        if method:
-            where.append("b.meeting_method = %s")
-            values.append(method)
-        if profession:
-            where.append("b.profession = %s")
-            values.append(profession)
-        if date_from is not None:
-            where.append("b.start_utc >= %s")
-            values.append(date_from)
-        if date_to is not None:
-            where.append("b.start_utc < %s")
-            values.append(date_to)
-        if lead_id:
-            where.append("b.lead_id = %s")
-            values.append(lead_id)
-        if search:
-            pattern = f"%{search.strip()}%"
-            where.append(
-                "(b.booking_ref ILIKE %s OR fs.email ILIKE %s"
-                " OR (fs.first_name || ' ' || fs.last_name) ILIKE %s)"
-            )
-            values.extend([pattern, pattern, pattern])
-
-        where_sql = f"WHERE {' AND '.join(where)}" if where else ""
+        where_sql, values = build_booking_filter(
+            status=status,
+            method=method,
+            profession=profession,
+            date_from=date_from,
+            date_to=date_to,
+            lead_id=lead_id,
+            search=search,
+        )
         direction = "ASC" if str(sort or "asc").lower() == "asc" else "DESC"
         joins = """
             FROM bookings b
@@ -1024,18 +1105,47 @@ class BookingService:
             JOIN form_submissions fs ON fs.id = l.submission_id
         """
 
-        async with get_db_connection() as conn:
-            async with conn.cursor() as cur:
-                await cur.execute(
-                    f"SELECT COUNT(*) AS total {joins} {where_sql}",
-                    tuple(values),
-                )
-                total_row = await cur.fetchone()
-                total = int(total_row["total"]) if total_row else 0
+        revision = await current_revision()
+        cache_key: Optional[str] = None
+        if revision is not None:
+            cache_key = _bookings_cache_key(
+                revision=revision,
+                status=status,
+                method=method,
+                profession=profession,
+                date_from=date_from,
+                date_to=date_to,
+                lead_id=lead_id,
+                search=search,
+                sort=direction,
+                page=page,
+                page_size=page_size,
+            )
+            cached = await cache.get_json(cache_key)
+            if cached is not None:
+                try:
+                    # Prove the entry still fits the contract before trusting
+                    # it: a deploy that widened the payload must not serve a
+                    # shape the current response model rejects.
+                    from backend.services.booking.src.api.schemas import (
+                        ListBookingsResponse,
+                    )
 
+                    ListBookingsResponse(**cached)
+                    return cached
+                except Exception:  # noqa: BLE001 - stale shape, rebuild
+                    logger.warning(
+                        "Cache entry %s no longer matches the bookings schema; rebuilding",
+                        cache_key,
+                    )
+
+        async with get_db_connection(autocommit=True) as conn:
+            async with conn.cursor() as cur:
+                # ``count(*) OVER()`` rides along with the page: one scan and
+                # one round trip instead of a COUNT query and then the page.
                 await cur.execute(
                     f"""
-                    SELECT {_LIST_COLUMNS}
+                    SELECT {_LIST_COLUMNS}, count(*) OVER() AS total_count
                     {joins}
                     {where_sql}
                     ORDER BY b.start_utc {direction}, b.id {direction}
@@ -1045,8 +1155,22 @@ class BookingService:
                 )
                 rows = await cur.fetchall()
 
+                if rows:
+                    total = int(rows[0]["total_count"])
+                elif page > 1:
+                    # Past the last page the window carries no row to count;
+                    # one COUNT answers how many pages exist.
+                    await cur.execute(
+                        f"SELECT COUNT(*) AS total {joins} {where_sql}",
+                        tuple(values),
+                    )
+                    total_row = await cur.fetchone()
+                    total = int(total_row["total"]) if total_row else 0
+                else:
+                    total = 0
+
         total_pages = math.ceil(total / page_size) if page_size else 0
-        return {
+        payload: Dict[str, Any] = {
             "items": [_summary(row) for row in rows],
             "meta": {
                 "page": page,
@@ -1057,10 +1181,26 @@ class BookingService:
                 "has_prev": page > 1,
             },
         }
+        if cache_key:
+            try:
+                from backend.services.booking.src.api.schemas import (
+                    ListBookingsResponse,
+                )
+
+                serialisable = ListBookingsResponse(**payload).model_dump(mode="json")
+            except Exception:  # noqa: BLE001 - never fail a read on cache concerns
+                logger.warning(
+                    "Bookings payload failed schema validation; not caching",
+                    exc_info=True,
+                )
+            else:
+                await cache.set_json(cache_key, serialisable, LIST_CACHE_TTL_SECONDS)
+                payload = serialisable
+        return payload
 
     async def get_booking(self, booking_id: str) -> Dict[str, Any]:
         """One appointment with its answers, for the staff drawer."""
-        async with get_db_connection() as conn:
+        async with get_db_connection(autocommit=True) as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
                     f"""

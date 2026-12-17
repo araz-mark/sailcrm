@@ -43,6 +43,7 @@ Design notes worth keeping in mind when editing:
 
 import asyncio
 import math
+import os
 import re
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Mapping, Optional, Sequence
@@ -52,6 +53,12 @@ from psycopg import errors as psycopg_errors
 from psycopg.types.json import Jsonb
 
 from backend.libs.attribution import build_touch, classify_touch
+from backend.libs.cache import store as cache
+from backend.libs.cache.list_revision import (
+    current_revision,
+    invalidate_crm_lists,
+    list_cache_key,
+)
 from backend.libs.common.exceptions import (
     BusinessLogicException,
     ErrorCode,
@@ -82,9 +89,9 @@ from backend.services.forms.src.domain.site_taxonomy import (
     normalise_sector,
     profile_for_page,
 )
+from backend.libs.common.background import spawn
 from backend.services.forms.src.services.attribution_service import (
     record_submission_attribution,
-    resolve_lead_source_slug,
 )
 from backend.services.forms.src.services.dashboard_service import (
     invalidate_followup_queue,
@@ -119,6 +126,113 @@ _SLUG_MAX_LEN = 60
 # rather than slug-validated; both caps keep one row from growing unbounded.
 _TAG_MAX_LEN = 40
 MAX_TAGS = 20
+
+# Leads list cache: the hottest staff read, cached per filter shape as JSON in
+# Redis under the shared CRM list revision (see libs/cache/list_revision.py).
+# Writes bump the revision, so the TTL is only the staleness ceiling for
+# writers that do not invalidate.
+LIST_CACHE_TTL_SECONDS = max(1, int(os.getenv("LEADS_LIST_CACHE_TTL_SECONDS", "45")))
+_LIST_CACHE_NAMESPACE = "forms:submissions"
+
+
+def lead_search_clause(search: str) -> tuple[str, List[Any]]:
+    """SQL predicate and parameters for the leads search box.
+
+    Matches what staff paste: email, first/last name (individually or as
+    "First Last"), practice name, and either telephone column. Every branch has
+    a trigram GIN index (migration 0017), so the predicate stays a bitmap index
+    scan rather than a sequential scan per keystroke.
+    """
+    pattern = f"%{search.strip()}%"
+    clause = (
+        "(fs.email ILIKE %s"
+        " OR fs.first_name ILIKE %s"
+        " OR fs.last_name ILIKE %s"
+        " OR (fs.first_name || ' ' || fs.last_name) ILIKE %s"
+        " OR fs.practice_name ILIKE %s"
+        " OR fs.telephone ILIKE %s"
+        " OR fs.telephone_raw ILIKE %s)"
+    )
+    return clause, [pattern] * 7
+
+
+def build_submission_filter(
+    *,
+    form_key: Optional[str] = None,
+    stage: Optional[str] = None,
+    source_page: Optional[str] = None,
+    search: Optional[str] = None,
+    created_from: Optional[Any] = None,
+    created_to: Optional[Any] = None,
+    include_spam: bool = False,
+) -> tuple[str, List[Any]]:
+    """WHERE clause selecting a page of submissions, and its parameters."""
+    where: List[str] = []
+    values: List[Any] = []
+
+    if form_key:
+        where.append("fs.form_key = %s")
+        values.append(form_key)
+    if source_page:
+        where.append("fs.source_page = %s")
+        values.append(source_page)
+    if stage is not None:
+        where.append("l.stage = %s")
+        values.append(stage)
+    elif not include_spam:
+        # Spam is kept for reporting but must not clutter the work queue.
+        where.append("l.stage <> %s")
+        values.append(LeadStage.SPAM.value)
+    if search and search.strip():
+        clause, search_values = lead_search_clause(search)
+        where.append(clause)
+        values.extend(search_values)
+    if created_from is not None:
+        where.append("fs.created_at >= %s")
+        values.append(created_from)
+    if created_to is not None:
+        where.append("fs.created_at <= %s")
+        values.append(created_to)
+
+    where_sql = f"WHERE {' AND '.join(where)}" if where else ""
+    return where_sql, values
+
+
+def _moment_key(value: Any) -> str:
+    """Stable cache-key fragment for a timestamp parameter."""
+    if value is None:
+        return "-"
+    return value.isoformat() if hasattr(value, "isoformat") else str(value)
+
+
+def _submissions_cache_key(
+    *,
+    revision: int,
+    page: int,
+    page_size: int,
+    form_key: Optional[str],
+    stage: Optional[str],
+    source_page: Optional[str],
+    search: Optional[str],
+    created_from: Optional[Any],
+    created_to: Optional[Any],
+    include_spam: bool,
+) -> str:
+    # ILIKE is case-insensitive, so "Alex" and "alex" share one cache entry.
+    normalised_search = (search or "").strip().lower() or "-"
+    return list_cache_key(
+        _LIST_CACHE_NAMESPACE,
+        revision,
+        "p", page,
+        "n", page_size,
+        "fk", form_key or "-",
+        "st", "*" if stage is None else stage,
+        "sp", source_page or "-",
+        "q", normalised_search,
+        "df", _moment_key(created_from),
+        "dt", _moment_key(created_to),
+        "spam", int(bool(include_spam)),
+    )
 
 
 def _normalise_phone(raw: str) -> Optional[str]:
@@ -374,9 +488,9 @@ class SubmissionService:
         # Staff own the pipeline (Settings → Stages): intake names its preferred
         # stage and the service falls back to the first active one when that row
         # was deleted, so editing the pipeline can never break the public form.
-        stage = await get_stage_service().resolve_stage(
-            LeadStage.SPAM.value if signals else LeadStage.NEW.value
-        )
+        # The slug is resolved inside the insert's own transaction below, which
+        # saves a separate pooled connection and round trip.
+        preferred_stage = LeadStage.SPAM.value if signals else LeadStage.NEW.value
 
         raw_payload = payload.model_dump(mode="json")
         # The token is single-use and has no evidentiary value once Google has
@@ -483,17 +597,24 @@ class SubmissionService:
                         referrer=payload.referrer,
                     )
                     classification = classify_touch(touch)
-                    lead_source = await resolve_lead_source_slug(
-                        cur, classification.lead_source_slug
-                    )
 
+                    # The stage and the source are looked up on this same
+                    # cursor: one transaction, no extra connection. A source
+                    # the staff catalogue does not own stays NULL.
+                    stage = await get_stage_service().resolve_stage_with(
+                        cur, preferred_stage
+                    )
                     await cur.execute(
                         """
                         INSERT INTO leads
                             (submission_id, stage, form_key, source_page, role,
                              source, business_name, city)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-                        RETURNING id, stage
+                        VALUES (
+                            %s, %s, %s, %s, %s,
+                            (SELECT slug FROM lead_sources WHERE slug = %s),
+                            %s, %s
+                        )
+                        RETURNING id, stage, source
                         """,
                         (
                             submission["id"],
@@ -501,7 +622,7 @@ class SubmissionService:
                             form_key,
                             source_page,
                             role,
-                            lead_source,
+                            classification.lead_source_slug,
                             # "Practice name" on the form is the business the
                             # lead card is about, so the CRM shows it without
                             # staff opening the submission detail.
@@ -512,6 +633,7 @@ class SubmissionService:
                         ),
                     )
                     lead = await cur.fetchone()
+                    lead_source = lead["source"]
 
                     # Attribution may never cost us the enquiry: the tracking
                     # writes sit in a savepoint, so a failure rolls back only
@@ -552,6 +674,10 @@ class SubmissionService:
                 }
             raise
 
+        # A new lead changes every cached leads page immediately; bump the
+        # list revision before replying so the next read rebuilds.
+        await invalidate_crm_lists()
+
         if signals:
             logger.warning(
                 "Spam-labelled submission stored: form=%s page=%s stage=%s "
@@ -580,9 +706,14 @@ class SubmissionService:
 
         # The notification is a latency bonus, never part of intake: the helper
         # owns its connection, swallows its own errors and stores its rows
-        # itself. Spam-labelled enquiries are stored but not announced.
+        # itself. Spam-labelled enquiries are stored but not announced. It runs
+        # in the background so the visitor's response never waits on the bell
+        # queries or the mail API.
         if not signals and self._accepted(lead["stage"]):
-            await notify_lead_created(str(lead["id"]))
+            spawn(
+                notify_lead_created(str(lead["id"])),
+                name=f"notify-lead-{lead['id']}",
+            )
 
         return {
             "received": True,
@@ -635,62 +766,62 @@ class SubmissionService:
         created_to: Optional[Any] = None,
         include_spam: bool = False,
     ) -> Dict[str, Any]:
-        """Return a page of submissions with their lead state."""
-        where: List[str] = []
-        values: List[Any] = []
+        """Return a page of submissions with their lead state.
 
-        if form_key:
-            where.append("fs.form_key = %s")
-            values.append(form_key)
-        if source_page:
-            where.append("fs.source_page = %s")
-            values.append(source_page)
-        if stage is not None:
-            where.append("l.stage = %s")
-            values.append(stage)
-        elif not include_spam:
-            # Spam is kept for reporting but must not clutter the work queue.
-            where.append("l.stage <> %s")
-            values.append(LeadStage.SPAM.value)
-        if search:
-            pattern = f"%{search.strip()}%"
-            # ``telephone_raw`` is searched too: a number we could not normalise
-            # only exists there, and staff paste what the visitor typed.
-            where.append(
-                "(fs.email ILIKE %s"
-                " OR fs.first_name ILIKE %s"
-                " OR fs.last_name ILIKE %s"
-                " OR fs.practice_name ILIKE %s"
-                " OR fs.telephone ILIKE %s"
-                " OR fs.telephone_raw ILIKE %s)"
+        Cache-aside in Redis keyed by the shared CRM list revision, so a warm
+        page costs one ``GET`` instead of a trip to the database. Any write
+        that changes a lead bumps the revision (see libs/cache/list_revision).
+        """
+        where_sql, values = build_submission_filter(
+            form_key=form_key,
+            stage=stage,
+            source_page=source_page,
+            search=search,
+            created_from=created_from,
+            created_to=created_to,
+            include_spam=include_spam,
+        )
+
+        revision = await current_revision()
+        cache_key: Optional[str] = None
+        if revision is not None:
+            cache_key = _submissions_cache_key(
+                revision=revision,
+                page=page,
+                page_size=page_size,
+                form_key=form_key,
+                stage=stage,
+                source_page=source_page,
+                search=search,
+                created_from=created_from,
+                created_to=created_to,
+                include_spam=include_spam,
             )
-            values.extend([pattern] * 6)
-        if created_from is not None:
-            where.append("fs.created_at >= %s")
-            values.append(created_from)
-        if created_to is not None:
-            where.append("fs.created_at <= %s")
-            values.append(created_to)
+            cached = await cache.get_json(cache_key)
+            if cached is not None:
+                try:
+                    # Prove the entry still fits the contract before trusting
+                    # it: a deploy that widened the payload must not serve a
+                    # shape the current response model rejects.
+                    from backend.services.forms.src.api.schemas import (
+                        ListSubmissionsResponse,
+                    )
 
-        where_sql = f"WHERE {' AND '.join(where)}" if where else ""
+                    ListSubmissionsResponse(**cached)
+                    return cached
+                except Exception:  # noqa: BLE001 - stale shape, rebuild
+                    logger.warning(
+                        "Cache entry %s no longer matches the submissions schema; rebuilding",
+                        cache_key,
+                    )
 
-        async with get_db_connection() as conn:
+        async with get_db_connection(autocommit=True) as conn:
             async with conn.cursor() as cur:
+                # ``count(*) OVER()`` rides along with the page: one scan and
+                # one round trip instead of a COUNT query and then the page.
                 await cur.execute(
                     f"""
-                    SELECT count(*) AS total
-                    FROM form_submissions fs
-                    JOIN leads l ON l.submission_id = fs.id
-                    {where_sql}
-                    """,
-                    tuple(values),
-                )
-                total_row = await cur.fetchone()
-                total = int(total_row["total"]) if total_row else 0
-
-                await cur.execute(
-                    f"""
-                    SELECT {SUBMISSION_LIST_COLUMNS}
+                    SELECT {SUBMISSION_LIST_COLUMNS}, count(*) OVER() AS total_count
                     FROM form_submissions fs
                     JOIN leads l ON l.submission_id = fs.id
                     {where_sql}
@@ -701,8 +832,27 @@ class SubmissionService:
                 )
                 rows = await cur.fetchall()
 
+                if rows:
+                    total = int(rows[0]["total_count"])
+                elif page > 1:
+                    # Past the last page the window carries no row to count;
+                    # one COUNT answers how many pages exist.
+                    await cur.execute(
+                        f"""
+                        SELECT count(*) AS total
+                        FROM form_submissions fs
+                        JOIN leads l ON l.submission_id = fs.id
+                        {where_sql}
+                        """,
+                        tuple(values),
+                    )
+                    total_row = await cur.fetchone()
+                    total = int(total_row["total"]) if total_row else 0
+                else:
+                    total = 0
+
         total_pages = math.ceil(total / page_size) if page_size else 0
-        return {
+        payload: Dict[str, Any] = {
             "items": [serialize_submission(row) for row in rows],
             "meta": {
                 "page": page,
@@ -713,10 +863,26 @@ class SubmissionService:
                 "has_prev": page > 1,
             },
         }
+        if cache_key:
+            try:
+                from backend.services.forms.src.api.schemas import (
+                    ListSubmissionsResponse,
+                )
+
+                serialisable = ListSubmissionsResponse(**payload).model_dump(mode="json")
+            except Exception:  # noqa: BLE001 - never fail a read on cache concerns
+                logger.warning(
+                    "Submissions payload failed schema validation; not caching",
+                    exc_info=True,
+                )
+            else:
+                await cache.set_json(cache_key, serialisable, LIST_CACHE_TTL_SECONDS)
+                payload = serialisable
+        return payload
 
     async def get_submission(self, submission_id: str) -> Dict[str, Any]:
         """Return one submission in full, including the posted body."""
-        async with get_db_connection() as conn:
+        async with get_db_connection(autocommit=True) as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
                     f"""
@@ -739,7 +905,7 @@ class SubmissionService:
 
     async def get_lead(self, lead_id: str) -> Dict[str, Any]:
         """Return one lead row."""
-        async with get_db_connection() as conn:
+        async with get_db_connection(autocommit=True) as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
                     f"SELECT {LEAD_PUBLIC_COLUMNS} FROM leads WHERE id = %s",
@@ -1039,10 +1205,12 @@ class SubmissionService:
                 "Staff member not found", error_code=ErrorCode.RESOURCE_NOT_FOUND
             )
 
-        # The dashboard's follow-up queue is cached; a moved date, a changed
-        # status or an edited contact detail must not wait for the TTL.
+        # The dashboard's follow-up queue and the leads list are cached; a
+        # moved date, a changed status or an edited contact detail must not
+        # wait for the TTL.
         if lead_fields or submission_fields:
             await invalidate_followup_queue()
+            await invalidate_crm_lists()
 
         if not row:
             raise BusinessLogicException(
@@ -1070,6 +1238,47 @@ class SubmissionService:
             )
 
         return serialize_lead(row)
+
+    async def delete_lead(
+        self, lead_id: str, *, actor_id: Optional[str] = None
+    ) -> None:
+        """Delete a lead together with the submission it came from.
+
+        The submission row is removed too, so no orphaned enquiry or
+        attribution survives a deleted lead. Linked bookings, answers and
+        visitor links follow their own cascade rules.
+        """
+        try:
+            async with get_db_connection() as conn:
+                async with conn.cursor() as cur:
+                    await cur.execute(
+                        "SELECT submission_id FROM leads WHERE id = %s", (lead_id,)
+                    )
+                    row = await cur.fetchone()
+                    if not row:
+                        raise BusinessLogicException(
+                            "Lead not found", error_code=ErrorCode.RESOURCE_NOT_FOUND
+                        )
+                    await cur.execute("DELETE FROM leads WHERE id = %s", (lead_id,))
+                    await cur.execute(
+                        "DELETE FROM form_submissions WHERE id = %s",
+                        (row["submission_id"],),
+                    )
+                await conn.commit()
+        except psycopg_errors.ForeignKeyViolation:
+            raise BusinessLogicException(
+                "Lead could not be deleted; related records are still in use",
+                error_code=ErrorCode.OPERATION_NOT_ALLOWED,
+            )
+
+        await invalidate_followup_queue()
+        await invalidate_crm_lists()
+        # Reuse the lead-changed event so every open table refetches; the
+        # "deleted" change tells listeners the row is gone rather than edited.
+        await publish_lead_changed(lead_id, changes=["deleted"], actor_id=actor_id)
+        logger.info(
+            "Lead deleted: id=%s submission=%s", lead_id, row["submission_id"]
+        )
 
     @staticmethod
     def _parse_user_ids(values: Any, *, field: str) -> List[UUID]:

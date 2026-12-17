@@ -252,7 +252,7 @@ class DashboardService:
     ) -> Dict[str, Any]:
         where_sql, params = build_queue_filter(days=days, include_spam=include_spam)
 
-        async with get_db_connection() as conn:
+        async with get_db_connection(autocommit=True) as conn:
             async with conn.cursor() as cur:
                 await cur.execute(
                     f"""

@@ -17,6 +17,7 @@ from urllib.parse import urlparse
 from contextlib import asynccontextmanager
 import psycopg
 from psycopg import AsyncConnection
+from psycopg.pq import TransactionStatus
 from psycopg_pool import AsyncConnectionPool
 
 from backend.libs.common.config import get_config
@@ -59,6 +60,24 @@ _connection_pool: Optional[AsyncConnectionPool] = None
 # Track active connections for proper cleanup
 _active_connections: set = set()
 
+# Errors that mean the socket died rather than the statement being wrong; the
+# retry loop discards that connection and checks out a fresh one.
+_CONNECTION_LOST_MARKERS = (
+    "connection is lost",
+    "connection is closed",
+    "server closed the connection",
+    "ssl connection has been closed",
+    "consuming input failed",
+    "connection reset",
+    "broken pipe",
+    "terminating connection",
+)
+
+
+def _is_connection_lost(error: BaseException) -> bool:
+    message = str(error).lower()
+    return any(marker in message for marker in _CONNECTION_LOST_MARKERS)
+
 
 class DatabaseConnection:
     """Database connection manager for Supabase."""
@@ -84,10 +103,11 @@ class DatabaseConnection:
             # Log connection details (without password)
             connection_url_safe = db_config.get_connection_url().split('@')[-1] if '@' in db_config.get_connection_url() else "***"
             logger.info(f"[INIT] Initializing database connection pool to {connection_url_safe}")
-            logger.info(f"[INIT] Pool settings: min_size=0, max_size={db_config.pool_size}, timeout={db_config.pool_timeout}s")
+            logger.info(f"[INIT] Pool settings: min_size=1, max_size={db_config.pool_size}, timeout={db_config.pool_timeout}s")
             
-            # Create connection pool with min_size=0 to avoid blocking on startup
-            # Connections will be created on-demand
+            # One warm connection (min_size=1) so the first request after an idle
+            # spell does not pay a TLS + auth handshake to Tokyo; the pool opens
+            # it in the background, so startup still never blocks on the database.
             # Configure connection timeouts to prevent idle connections from accumulating
             connection_max_age = db_config.pool_recycle if hasattr(db_config, 'pool_recycle') else 3600  # 1 hour default
             
@@ -102,7 +122,7 @@ class DatabaseConnection:
 
             self.pool = AsyncConnectionPool(
                 conninfo=connection_url,
-                min_size=0,  # Don't create connections immediately
+                min_size=1,  # Keep one connection warm (opened in the background)
                 max_size=db_config.pool_size,
                 timeout=db_config.pool_timeout,
                 # Recycle connections after pool_recycle seconds (default 300s = 5 minutes)
@@ -128,7 +148,7 @@ class DatabaseConnection:
             
             # Test connection with retry logic.
             # Railway healthchecks run before this loop can finish (15s connect × 3 retries).
-            # Skip the blocking probe there; min_size=0 already creates connections on demand.
+            # Skip the blocking probe there; the pool opens its warm connection in the background.
             skip_blocking_probe = bool(
                 os.environ.get("RAILWAY_ENVIRONMENT") or os.environ.get("RAILWAY_PROJECT_ID")
             )
@@ -256,7 +276,7 @@ class DatabaseConnection:
         retry_count = 0
         conn_id = id(asyncio.current_task()) if asyncio.current_task() else None
         
-        while retry_count <= max_retries:
+        while True:
             try:
                 async with self.pool.connection() as conn:
                     # Track active connection
@@ -265,21 +285,14 @@ class DatabaseConnection:
                         _active_connections.add(conn_id)
                     
                     try:
-                        # Check connection health before using
-                        try:
-                            async with conn.cursor() as cur:
-                                await cur.execute("SELECT 1")
-                        except Exception as health_check_error:
-                            logger.warning(f"Connection health check failed: {health_check_error}")
-                            if retry_count < max_retries:
-                                retry_count += 1
-                                await asyncio.sleep(0.1)  # Brief delay before retry
-                                continue
-                            raise
+                        # A locally-closed socket costs nothing to detect. The old
+                        # per-checkout ``SELECT 1`` probe cost a full round trip
+                        # to the database on every request; the retry path below
+                        # replaces a dead checkout with a fresh connection instead.
+                        if conn.closed or conn.pgconn.transaction_status == TransactionStatus.UNKNOWN:
+                            raise psycopg.OperationalError("connection is closed")
                         
                         yield conn
-                        
-                        break  # Success, exit retry loop
                         
                     except Exception as e:
                         logger.error(f"Database connection error: {e}")
@@ -289,21 +302,14 @@ class DatabaseConnection:
                                 await conn.rollback()
                         except Exception as rollback_error:
                             logger.warning(f"Failed to rollback connection: {rollback_error}")
-                        
-                        # If connection is lost, retry
-                        if "connection is lost" in str(e).lower() or "connection is closed" in str(e).lower():
-                            if retry_count < max_retries:
-                                retry_count += 1
-                                logger.info(f"Retrying connection (attempt {retry_count}/{max_retries})")
-                                await asyncio.sleep(0.2)  # Brief delay before retry
-                                continue
-                        
                         raise
                     finally:
                         # Untrack active connection
                         self._active_connection_count = max(0, self._active_connection_count - 1)
                         if conn_id and conn_id in _active_connections:
                             _active_connections.remove(conn_id)
+                    
+                    break  # Success, exit retry loop
                                 
             except Exception as pool_error:
                 # Untrack connection on error
@@ -311,7 +317,7 @@ class DatabaseConnection:
                 if conn_id and conn_id in _active_connections:
                     _active_connections.remove(conn_id)
                 
-                if retry_count < max_retries and ("connection is lost" in str(pool_error).lower() or "connection is closed" in str(pool_error).lower()):
+                if retry_count < max_retries and _is_connection_lost(pool_error):
                     retry_count += 1
                     logger.info(f"Retrying connection from pool (attempt {retry_count}/{max_retries})")
                     await asyncio.sleep(0.2)
@@ -389,11 +395,29 @@ async def close_database_connection(wait_for_connections: bool = True, timeout: 
 
 
 @asynccontextmanager
-async def get_db_connection() -> AsyncGenerator[AsyncConnection, None]:
-    """Get a database connection from the global pool."""
+async def get_db_connection(*, autocommit: bool = False) -> AsyncGenerator[AsyncConnection, None]:
+    """Get a database connection from the global pool.
+
+    Read-only paths pass ``autocommit=True``: with the pool's default
+    ``autocommit=False`` psycopg sends ``BEGIN`` before the first statement and
+    the pool rolls it back on return, two extra round trips for a query that
+    never commits anything. The flag is restored before the connection goes
+    back to the pool so writers keep their transaction semantics.
+    """
     db_conn = await get_database_connection()
     async with db_conn.get_connection() as conn:
-        yield conn
+        if not autocommit:
+            yield conn
+            return
+        await conn.set_autocommit(True)
+        try:
+            yield conn
+        finally:
+            try:
+                if not conn.closed:
+                    await conn.set_autocommit(False)
+            except Exception as restore_error:  # pragma: no cover - broken sockets are discarded by the pool
+                logger.warning(f"Failed to restore connection autocommit: {restore_error}")
 
 
 # Dependency injection for FastAPI

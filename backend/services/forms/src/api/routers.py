@@ -5,7 +5,7 @@ domain exceptions bubble up to the handlers registered by the API gateway.
 
 Readers see every form submission and its lead; only administrators and
 editors may move a lead through the pipeline, because that is the record of
-who was contacted and when.
+who was contacted and when. Deleting a lead is administrator-only.
 """
 
 from datetime import datetime
@@ -13,8 +13,9 @@ from typing import Any, Dict, Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
+from fastapi import status as http_status
 
-from backend.libs.auth.permissions import UserRole, require_role
+from backend.libs.auth.permissions import UserRole, require_admin, require_role
 from backend.libs.common.logging import get_logger
 from backend.services.forms.src.api.schemas import (
     LeadResponse,
@@ -121,3 +122,18 @@ async def update_lead(
         str(lead_id), actor_id=current_user["user_id"], **changes
     )
     return LeadResponse(**updated)
+
+
+@router.delete(
+    "/leads/{lead_id}",
+    status_code=http_status.HTTP_204_NO_CONTENT,
+    summary="Delete a lead",
+)
+async def delete_lead(
+    lead_id: UUID,
+    current_user: Dict[str, Any] = Depends(require_admin),
+) -> None:
+    """Delete a lead and the enquiry it came from. Administrator only."""
+    await get_submission_service().delete_lead(
+        str(lead_id), actor_id=current_user["user_id"]
+    )

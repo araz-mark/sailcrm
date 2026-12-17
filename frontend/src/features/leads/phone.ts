@@ -88,9 +88,9 @@ export function toE164(code: string, national: string): string | null {
 /**
  * One-line reading of a stored number for a table cell.
  *
- * A landline is quoted the way it is dialled at home (`0208 539 9999`); a UK
- * mobile keeps the country code (`+44 798 003 9873`) because staff often ring
- * those back from abroad. Codes other than +44 stay attached to their digits.
+ * Every UK number is shown the way it is dialled at home — trunk zero, then
+ * grouped four-three-four (`0208 532 9999`, `0789 003 5689`) — so mobiles and
+ * landlines read alike. Codes other than +44 stay attached to their digits.
  */
 export function formatPhoneDisplay(value: string | null | undefined): string {
   const raw = (value ?? '').trim()
@@ -104,11 +104,6 @@ export function formatPhoneDisplay(value: string | null | undefined): string {
   }
   if (code !== UK_COUNTRY_CODE) {
     return code ? `${code} ${digits}` : digits
-  }
-  // The national part of a mobile starts with 7 and has ten digits; grouping
-  // it 3-3-4 matches how it is read out once the trunk zero is dropped.
-  if (digits.startsWith('7') && digits.length === 10) {
-    return `${UK_COUNTRY_CODE} ${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`
   }
   return formatNational(digits, code)
 }

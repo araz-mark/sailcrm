@@ -305,6 +305,11 @@ export async function updateLead(leadId: string, patch: LeadPatch): Promise<void
   await http.patch<void>(endpoints.forms.lead(leadId), patch)
 }
 
+/** `DELETE /forms/leads/{id}`. Administrator-only; removes the lead and its enquiry. */
+export async function deleteLead(leadId: string): Promise<void> {
+  await http.delete<void>(endpoints.forms.lead(leadId))
+}
+
 /**
  * The dashboard's follow-up queue (`GET /dashboard/followups`).
  *
