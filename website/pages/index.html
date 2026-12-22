@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 
+{# The base layout renders the contact popup on every page; this page renames
+   it for the "Switching takes one email" tile that opens it. #}
+{% set contact_modal_title = "Switching takes one email" %}
+
 {% block content %}
 <!-- Hero ------------------------------------------------------------- -->
 <section class="hero" aria-labelledby="hero-title">
@@ -16,7 +20,7 @@
       <h1 class="hero__title" id="hero-title">Accountants for <span class="accent">Doctors, Dentists &amp; Healthcare</span> Professionals</h1>
       <p class="hero__lead">We understand the financial complexities of your profession. Our specialist team helps you manage your accounts, reduce unnecessary tax, navigate NHS pensions and plan your financial future with confidence, wherever you are in the UK. Specialist accountants for doctors, dentists, pharmacists and opticians.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Discuss your query online</a>
+        <a class="btn btn--primary" href="{{ site.booking.url }}" data-booking-open>Book Free Consultation</a>
         <a class="btn btn--outline" href="/contact/">Get a quote</a>
       </div>
       <div class="hero__personas">
@@ -602,8 +606,4 @@
   </div>
 </section>
 
-{# The "Switching takes one email" tile opens the contact query popup. Without
-   JavaScript the tile is a plain link to /contact/. #}
-{% set contact_modal_title = "Switching takes one email" %}
-{% include "partials/_contact_modal.html" %}
 {% endblock %}

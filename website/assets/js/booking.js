@@ -1,44 +1,45 @@
-/* SIAL Accountants - booking wizard modal.
+/* Book a call wizard - the two-column dialog in partials/_booking_modal.html.
+
    Loaded once for every page from partials/_scripts.html, because the modal
    itself is in base.html and every page carries "Discuss your query" CTAs.
 
    Markup contract (partials/_booking_modal.html):
      [data-booking-open]           - any CTA that opens #bookingModal
      [data-booking-close]          - the close button inside the modal
-     [data-booking-panel]          - one <section> per step, in order, optional
-                                     data-title / data-help to swap the header,
-                                     data-booking-wide to widen the modal and
-                                     data-booking-inline to let the step carry
-                                     its own Next instead of the footer button
+     [data-booking-panel]          - one section per screen, in order, with
+                                     optional data-eyebrow / data-title /
+                                     data-help to fill the header
+     [data-booking-step]           - sidebar tracker entries, keyed by step id
+     [data-booking-start]          - the primary card on the welcome screen
      [data-booking-form]           - the form inside a panel; its fields are the
                                      step's answers
-     [data-booking-sector]         - step 1's sector dropdown
-     [data-booking-profession]     - step 1's profession dropdown, filled from
+     [data-booking-profession]     - profession dropdown, filled from
                                      [data-booking-catalog] for the sector
-     [data-booking-availability]   - step 2's diary (booking.json availability)
-     [data-booking-questions]      - step 4's question set (booking_form.json)
+     [data-booking-availability]   - the diary (booking.json availability)
+     [data-booking-questions]      - the question set (booking_form.json)
      [data-booking-questions-body] - the container booking.js fills with fields
+     [data-booking-recap]          - pills restating sector + profession
+     [data-booking-summary]        - the rows on the booked screen
      [data-booking-next|back]      - the footer controls
-     [data-booking-status]         - the aria-live line that announces a step
-     [data-booking-error]          - the visible line a failed confirm writes to
-     data-booking-api              - the booking API base URL (.../api/v1)
+     [data-booking-status]         - aria-live line that announces a step
+     [data-booking-error]          - visible line a failed confirm writes to
+     data-booking-api              - booking API base URL (.../api/v1)
      data-booking-site-key         - reCAPTCHA v3 key the confirm is scored with
      data-booking-phone[-display]  - what the error state offers instead
      data-booking-autoopen         - open on load (the /book-a-call/ page)
+     data-booking-fallback         - external calendar (static-only deploys)
+     data-booking-thanks           - confirmation page slug
 
-   The wizard advances through whatever panels exist: sector, availability,
-   details and the qualification questions. Step 2's slots come from
-   GET /public/booking/availability, because Calendly is the diary. The answers
-   are autosaved as a draft (POST /public/booking/drafts, resumed from
-   GET /draft), and the last panel's button books through
-   POST /public/booking/confirm before handing the visitor to the confirmation
-   page. data-booking-fallback (the external calendar) is used only when the API
-   or its verifier cannot be reached, so the visitor never leaves the site
-   unless we cannot honour the booking ourselves.
-
-   Choices are kept in the form elements themselves: a hidden panel keeps its
-   inputs mounted, so going to and fro never loses work and no separate state
-   object can fall out of step with what is shown. */
+   The wizard walks choose -> time -> details -> about -> questions and, as a
+   fallback after a confirmed booking when storage refused the record, done.
+   Step 1's slots come from GET /public/booking/availability, because Calendly
+   is the diary. The answers are autosaved as a draft (POST
+   /public/booking/drafts, resumed from GET /draft), and the last panel's button
+   books through POST /public/booking/confirm before handing the visitor to the
+   confirmation page. Choices live in the form elements themselves, so going to
+   and fro never loses work and no separate state object can fall out of step
+   with what is shown (the chosen slot is the one exception, kept in
+   selectedSlot). */
 (function () {
   'use strict';
 
@@ -47,17 +48,22 @@
 
   var native = typeof modal.showModal === 'function';
   var panel = modal.querySelector('.profile-modal__panel');
-  var body = modal.querySelector('.booking-modal__body');
+  var body = modal.querySelector('[data-booking-body]');
+  var eyebrowEl = modal.querySelector('[data-booking-eyebrow]');
   var titleEl = modal.querySelector('[data-booking-title]');
   var helpEl = modal.querySelector('[data-booking-help]');
   var statusEl = modal.querySelector('[data-booking-status]');
   var nextBtn = modal.querySelector('[data-booking-next]');
   var backBtn = modal.querySelector('[data-booking-back]');
+  var hintEl = modal.querySelector('[data-booking-hint]');
+  var footEl = modal.querySelector('[data-booking-foot]');
+  var barsEl = modal.querySelector('[data-booking-bars]');
+  var errorEl = modal.querySelector('[data-booking-error]');
   var confirmEl = modal.querySelector('#bookingConfirm');
   var confirmBook = confirmEl ? confirmEl.querySelector('[data-confirm-book]') : null;
   var confirmCancel = confirmEl ? confirmEl.querySelector('[data-confirm-cancel]') : null;
+  var confirmBack = confirmEl ? confirmEl.querySelector('[data-confirm-back]') : null;
   var confirmClose = confirmEl ? confirmEl.querySelector('[data-confirm-close]') : null;
-  var steps = Array.prototype.slice.call(modal.querySelectorAll('[data-booking-panel]'));
   var fallback = modal.getAttribute('data-booking-fallback') || '';
   var thanks = modal.getAttribute('data-booking-thanks') || '';
   var sourcePage = modal.getAttribute('data-booking-source') || location.pathname;
@@ -66,8 +72,18 @@
   var phoneHref = modal.getAttribute('data-booking-phone') || '';
   var phoneText = modal.getAttribute('data-booking-phone-display') || 'us';
   var autoOpen = modal.hasAttribute('data-booking-autoopen');
-  var errorEl = modal.querySelector('[data-booking-error]');
-  var current = 0;
+
+  /* The four tracked steps in flow order. "choose" opens the dialog and "done"
+     closes a booking when the confirmation page cannot be used. */
+  var FLOW = ['time', 'details', 'about', 'questions'];
+  var panels = {};
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-booking-panel]'), function (el) {
+    panels[el.getAttribute('data-booking-panel')] = el;
+  });
+  if (!panels.choose && !panels.time) return;
+  var stepEls = Array.prototype.slice.call(modal.querySelectorAll('[data-booking-step]'));
+  var barEls = barsEl ? Array.prototype.slice.call(barsEl.children) : [];
+  var currentKey = 'choose';
   var lastFocus = null;
   var busy = false;
 
@@ -79,8 +95,7 @@
   var lastSaved = '';
   var saveTimer = 0;
   var pendingSlot = '';
-
-  if (!steps.length) return;
+  var selectedSlot = '';
 
   function readJson(selector, empty) {
     var el = modal.querySelector(selector);
@@ -93,23 +108,27 @@
   }
 
   /* ------------------------------------------------------------------ data -- */
-  var sectorSel = modal.querySelector('[data-booking-sector]');
+  var detailsForm = modal.querySelector('#bookingDetailsForm');
+  var aboutForm = modal.querySelector('#bookingAboutForm');
+  var questionsForm = modal.querySelector('#bookingQuestionsForm');
+  var questionsBody = modal.querySelector('[data-booking-questions-body]');
+  var recapEl = modal.querySelector('[data-booking-recap]');
+  var summaryEl = modal.querySelector('[data-booking-summary]');
   var professionSel = modal.querySelector('[data-booking-profession]');
+  var profBlock = modal.querySelector('[data-prof-block]');
   var catalog = readJson('[data-booking-catalog]', []);
   var diary = readJson('[data-booking-availability]', {});
   var qConfig = readJson('[data-booking-questions]', null);
-
-  /* Step 4 is the last step, so its footer button is the one that books the
-     meeting. It never sits disabled: answering nothing is allowed. */
-  var questionsPanel = null;
-  steps.forEach(function (el) {
-    if (el.getAttribute('data-booking-panel') === 'questions') questionsPanel = el;
-  });
 
   var SLOT_MINUTES = diary.duration_minutes || 30;
   var BASE_ZONE = diary.timezone || 'Europe/London';
   var HORIZON_DAYS = diary.horizon_days || 60;
   var DAY_MS = 86400000;
+
+  function formFor(key) {
+    var p = panels[key];
+    return p ? p.querySelector('[data-booking-form]') : null;
+  }
 
   /* The diary itself comes from the API. Slots are bucketed by the London date
      the visitor reads on screen, and stored as UTC instants because that is
@@ -127,13 +146,10 @@
   var clockEl = modal.querySelector('[data-calendar-clock]');
   var slotsDayEl = modal.querySelector('[data-slots-day]');
   var slotsList = modal.querySelector('[data-slots-list]');
-  var summaryWhen = modal.querySelector('[data-summary-when]');
-  var summaryZone = modal.querySelector('[data-summary-zone]');
 
   /* Every time on screen is office time (Europe/London), never the visitor's own
      zone: one clock for everyone means a visitor abroad and the team reading the
      same row of numbers. The line under the calendar names that zone. */
-
   var view = null;          /* month on screen: { y, m }, m 0-based */
   var selectedDate = '';    /* YYYY-MM-DD in the diary's time zone */
 
@@ -172,8 +188,6 @@
     return wall - Math.floor(ts / 60000) * 60000;
   }
 
-  /* A diary wall-clock time as a real instant, clock changes included. The offset
-     is read twice because the first guess can land on the other side of a change. */
   function todayInDiary() {
     var p = zoneParts(Date.now(), BASE_ZONE);
     return { y: p.y, m: p.m, d: p.d, key: dateKey(p.y, p.m, p.d) };
@@ -231,6 +245,18 @@
     }).format(new Date(Date.UTC(p.y, p.m, p.d, 12)));
   }
 
+  function formatFullDate(ts) {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: BASE_ZONE, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    }).format(new Date(ts));
+  }
+
+  function formatShortDate(ts) {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: BASE_ZONE, weekday: 'short', day: 'numeric', month: 'short'
+    }).format(new Date(ts));
+  }
+
   function formatMonth(y, m) {
     return new Intl.DateTimeFormat('en-GB', {
       timeZone: 'UTC', month: 'long', year: 'numeric'
@@ -270,7 +296,7 @@
   /* One JSON call to the booking API. Rejects with an Error carrying the HTTP
      status and the platform's error_code, so a caller can tell a lost slot from
      a diary that is down without parsing prose. */
-  function request(method, path, body, headers) {
+  function request(method, path, reqBody, headers) {
     if (!apiBase) return Promise.reject(new Error('Booking is not available right now.'));
 
     var options = {
@@ -279,9 +305,9 @@
       credentials: 'omit',
       headers: { Accept: 'application/json' }
     };
-    if (body !== null && body !== undefined) {
+    if (reqBody !== null && reqBody !== undefined) {
       options.headers['Content-Type'] = 'application/json';
-      options.body = JSON.stringify(body);
+      options.body = JSON.stringify(reqBody);
     }
     if (headers) {
       Object.keys(headers).forEach(function (name) { options.headers[name] = headers[name]; });
@@ -325,6 +351,8 @@
     if (!force && loadedRange && fromKey >= loadedRange.from
       && Date.now() - loadedRange.at < AVAILABILITY_TTL_MS) {
       applyPendingSlot();
+      renderSlots(selectedDate);
+      syncControls();
       return;
     }
 
@@ -355,7 +383,6 @@
         }
         renderCalendar();
         renderSlots(selectedDate);
-        renderSummary();
       })
       .catch(function () {
         availabilityError = true;
@@ -391,7 +418,7 @@
     return '';
   }
 
-  /* The slot a resumed draft chose, re-ticked once its window is loaded. It is
+  /* The slot a resumed draft chose, re-selected once its window is loaded. It is
      dropped when the diary no longer offers it, because a stale draft must never
      pretend a taken time is still free. */
   function applyPendingSlot() {
@@ -409,18 +436,18 @@
       return;
     }
 
+    selectedSlot = iso;
     selectedDate = key;
     view = { y: p.y, m: p.m };
+    renderCalendar();
     renderSlots(key);
-    markSlot(slotsList ? slotsList.querySelector('input[value="' + iso + '"]') : null);
-    renderSummary();
   }
 
   /* Shown instead of an empty month when the diary cannot be read: the two ways
      to book that do not depend on this API, and a retry. */
   function availabilityFallback(fromKey) {
     var wrap = document.createElement('p');
-    wrap.className = 'booking-slots__empty';
+    wrap.className = 'bc-slots__empty';
     wrap.appendChild(document.createTextNode('We cannot read the diary right now. '));
 
     if (phoneHref) {
@@ -442,7 +469,7 @@
 
     var retry = document.createElement('button');
     retry.type = 'button';
-    retry.className = 'booking-slots__retry';
+    retry.className = 'bc-slots__retry';
     retry.setAttribute('data-booking-retry', fromKey || todayInDiary().key);
     retry.textContent = 'Try again';
     wrap.appendChild(retry);
@@ -459,7 +486,7 @@
     var blanks = (new Date(Date.UTC(view.y, view.m, 1)).getUTCDay() + 6) % 7;
     for (var b = 0; b < blanks; b += 1) {
       var blank = document.createElement('span');
-      blank.className = 'booking-day is-blank';
+      blank.className = 'bc-day is-blank';
       calendarGrid.appendChild(blank);
     }
 
@@ -470,7 +497,7 @@
       var key = dateKey(view.y, view.m, d);
       var cell = document.createElement('button');
       cell.type = 'button';
-      cell.className = 'booking-day';
+      cell.className = 'bc-day';
       cell.textContent = d;
       cell.setAttribute('data-date', key);
       cell.setAttribute('aria-label', formatDay(key));
@@ -492,25 +519,19 @@
     if (calendarNext) calendarNext.disabled = index >= bounds.max;
   }
 
-  function markSlot(target) {
-    var rows = slotsList ? slotsList.querySelectorAll('.booking-slot') : [];
-    Array.prototype.forEach.call(rows, function (row) {
-      var input = row.querySelector('input');
-      row.classList.toggle('is-selected', !!input && input === target);
+  function markSlot() {
+    if (!slotsList) return;
+    Array.prototype.forEach.call(slotsList.querySelectorAll('[data-slot]'), function (btn) {
+      var on = btn.getAttribute('data-slot') === selectedSlot;
+      btn.classList.toggle('is-selected', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
 
   function renderSlots(key) {
     if (!slotsList) return;
-
-    /* The chosen time lives in the radio that renders below, so rebuilding the
-       list has to remember it: otherwise a refresh would silently drop the
-       visitor's slot. */
-    var previous = slotsList.querySelector('input[name="slot_start"]:checked');
-    var previousValue = previous ? previous.value : '';
-
     slotsList.textContent = '';
-    if (slotsDayEl) slotsDayEl.textContent = key ? formatDay(key) : 'Select a date';
+    if (slotsDayEl) slotsDayEl.textContent = key ? formatDay(key) : 'Choose a date';
 
     if (availabilityError) {
       slotsList.appendChild(availabilityFallback(key));
@@ -519,10 +540,9 @@
     }
 
     var list = key ? slotsFor(key) : [];
-
     if (!list.length) {
       var empty = document.createElement('p');
-      empty.className = 'booking-slots__empty';
+      empty.className = 'bc-slots__empty';
       if (availabilityLoading) empty.textContent = 'Loading available times...';
       else if (key) empty.textContent = 'That day has no times left. Try another date.';
       else empty.textContent = 'Choose a date to see the times.';
@@ -532,73 +552,29 @@
     }
 
     list.forEach(function (instant) {
-      var row = document.createElement('div');
-      row.className = 'booking-slot';
-
-      var label = document.createElement('label');
-      label.className = 'booking-slot__label';
-
-      var input = document.createElement('input');
-      input.type = 'radio';
-      input.name = 'slot_start';
-      input.required = true;
-      input.value = isoOf(instant);
-      if (input.value === previousValue) input.checked = true;
-
-      var pick = document.createElement('span');
-      pick.className = 'booking-slot__pick';
-      pick.textContent = formatTime(instant);
-
-      label.appendChild(input);
-      label.appendChild(pick);
-
-      var next = document.createElement('button');
-      next.type = 'submit';
-      next.className = 'booking-slot__next';
-      next.textContent = 'Next';
-
-      row.appendChild(label);
-      row.appendChild(next);
-      slotsList.appendChild(row);
-
-      if (input.checked) markSlot(input);
+      var iso = isoOf(instant);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bc-slot' + (iso === selectedSlot ? ' is-selected' : '');
+      btn.setAttribute('data-slot', iso);
+      btn.setAttribute('aria-pressed', iso === selectedSlot ? 'true' : 'false');
+      btn.textContent = formatTime(instant);
+      slotsList.appendChild(btn);
     });
-
     syncControls();
   }
 
   function selectDate(key) {
+    /* A slot belongs to one day: moving to another day drops it, so Next can
+       never carry a time from a day the visitor is no longer looking at. */
+    if (selectedSlot) {
+      var p = zoneParts(Date.parse(selectedSlot), BASE_ZONE);
+      if (dateKey(p.y, p.m, p.d) !== key) selectedSlot = '';
+    }
     selectedDate = key;
     renderCalendar();
     renderSlots(key);
     if (key) announce(formatDay(key) + ', ' + slotsFor(key).length + ' times');
-  }
-
-  /* --------------------------------------------------------------- summary -- */
-  /* Step 3 restates the appointment from the radio that is actually checked
-     rather than a copy taken when Next was pressed, so going back and choosing
-     another slot always updates the card. */
-  function chosenSlot() {
-    var form = formFor(1);
-    var input = form ? form.querySelector('input[name="slot_start"]:checked') : null;
-    return input ? input.value : '';
-  }
-
-  function formatFullDate(ts) {
-    return new Intl.DateTimeFormat('en-GB', {
-      timeZone: BASE_ZONE, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-    }).format(new Date(ts));
-  }
-
-  function renderSummary() {
-    if (summaryZone) summaryZone.textContent = zoneLabel();
-    if (!summaryWhen) return;
-    var iso = chosenSlot();
-    var start = iso ? Date.parse(iso) : 0;
-    summaryWhen.textContent = start
-      ? formatTime(start) + ' \u2013 ' + formatTime(start + SLOT_MINUTES * 60000)
-        + ', ' + formatFullDate(start)
-      : 'Choose a date and time';
   }
 
   /* Opens on the day the visitor already chose, else the first bookable day, so
@@ -627,10 +603,16 @@
     else {
       applyPendingSlot();
       renderSlots(selectedDate);
+      syncControls();
     }
   }
 
   /* ------------------------------------------------------------ professions -- */
+  function selectedSector() {
+    var input = aboutForm ? aboutForm.querySelector('input[name="sector"]:checked') : null;
+    return input ? input.value : '';
+  }
+
   function groupFor(sector) {
     for (var i = 0; i < catalog.length; i += 1) {
       if (catalog[i].sector === sector) return catalog[i];
@@ -648,13 +630,14 @@
     return null;
   }
 
-  /* A sector owns one profession list, so the second dropdown is rebuilt rather
-     than left holding the previous sector's answers. */
+  /* A sector owns one profession list, so the dropdown is rebuilt rather than
+     left holding the previous sector's answers. */
   function fillProfessions(sector, selected) {
     if (!professionSel) return;
     var group = groupFor(sector);
+    if (profBlock) profBlock.hidden = !group;
     professionSel.textContent = '';
-    professionSel.appendChild(new Option(group ? 'Select a profession' : 'Choose a sector first', ''));
+    professionSel.appendChild(new Option(group ? 'Please select' : 'Choose a sector first', ''));
     if (!group) {
       professionSel.disabled = true;
       return;
@@ -669,27 +652,24 @@
   /* Opens with the visitor's own answer when the page has one (booking.json
      page_defaults), and honours a sector the browser restored on back-nav. */
   function initProfessions() {
-    var form = formFor(0);
-    var defaultId = (form && form.getAttribute('data-booking-default')) || '';
+    var defaultId = (aboutForm && aboutForm.getAttribute('data-booking-default')) || '';
     var group = defaultId ? groupForProfession(defaultId) : null;
-    var sector = (sectorSel && sectorSel.value) || (group ? group.sector : '');
-    if (sectorSel && sector) sectorSel.value = sector;
+    var sector = selectedSector() || (group ? group.sector : '');
+    if (sector && aboutForm) {
+      var radio = aboutForm.querySelector('input[name="sector"][value="' + sector + '"]');
+      if (radio) radio.checked = true;
+    }
     fillProfessions(sector, group && group.sector === sector ? defaultId : '');
   }
 
   /* -------------------------------------------------------------- questions -- */
-  /* Step 4 is generated, not authored: booking_form.json holds the
-     universal questions, a section per profession and the rules that decide
-     what is visible. Every answer keeps its stable field id as its input name,
-     so what the visitor ticks is already the shape a CRM or booking endpoint
-     wants (medical_profession, services_required, engagement_timeframe, ...). */
-  var questionsForm = modal.querySelector('#bookingQuestionsForm');
-  var questionsBody = modal.querySelector('[data-booking-questions-body]');
+  /* Step 4 is generated, not authored: booking_form.json holds the universal
+     questions, a section per profession and the rules that decide what is
+     visible. Every answer keeps its stable field id as its input name, so what
+     the visitor picks is already the shape a CRM or booking endpoint wants
+     (medical_profession, services_required, engagement_timeframe, ...). */
   var QUOTE = (qConfig && qConfig.quote) || {};
   var quoteOn = !!(QUOTE.enabled && QUOTE.url);
-
-  /* One entry per rendered question: the node, its selectable options and any
-     conditional follow-up, so show/hide never has to re-read the DOM. */
   var questionNodes = [];
   var questionsKey = '';
 
@@ -700,41 +680,293 @@
     return node;
   }
 
-  function quoteButton() {
+  function tickIcon() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', '12');
+    svg.setAttribute('height', '12');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '3.4');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function quoteButton(extraClass) {
     var link = document.createElement('a');
-    link.className = 'btn btn--outline-ink btn--sm booking-q__quote';
+    link.className = extraClass || 'bc-q__quote';
     link.href = QUOTE.url;
     link.textContent = QUOTE.label || 'Get a quote';
     return link;
   }
 
+  /* ------------------------------------------------------ custom dropdowns -- */
+  /* A native <select> popup is drawn by the OS and cannot be styled, so each
+     .bc-select is paired with a listbox button that carries the form's look.
+     The real select stays in the DOM, invisible, as the source of truth for
+     validation, values and the wizard's own change handlers. */
+  var dropdowns = [];
+  var dropSeq = 0;
+
+  function chevronIcon() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'bc-drop__arw');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2.4');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', 'm6 9 6 6 6-6');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function enhanceSelect(select) {
+    if (!select || select.hasAttribute('data-bc-drop')) return;
+    select.setAttribute('data-bc-drop', '1');
+
+    var wrap = mark('div', 'bc-drop');
+    select.parentNode.insertBefore(wrap, select);
+    wrap.appendChild(select);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bc-drop__btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', select.getAttribute('aria-label') || select.name || 'Choose an option');
+    var label = mark('span', 'bc-drop__label');
+    btn.appendChild(label);
+    btn.appendChild(chevronIcon());
+
+    var menu = mark('div', 'bc-drop__menu');
+    menu.id = 'bcDropMenu' + (dropSeq += 1);
+    menu.setAttribute('role', 'listbox');
+    menu.setAttribute('aria-label', btn.getAttribute('aria-label'));
+    menu.hidden = true;
+    btn.setAttribute('aria-controls', menu.id);
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+
+    var drop = {
+      select: select, wrap: wrap, btn: btn, label: label, menu: menu, open: false
+    };
+
+    function optionButtons() {
+      return Array.prototype.slice.call(menu.querySelectorAll('.bc-drop__opt'));
+    }
+
+    function focusOption(index) {
+      var items = optionButtons();
+      if (!items.length) return;
+      items[Math.max(0, Math.min(items.length - 1, index))].focus();
+    }
+
+    function closeMenu(returnFocus) {
+      if (!drop.open) return;
+      drop.open = false;
+      wrap.classList.remove('is-open');
+      wrap.classList.remove('is-up');
+      btn.setAttribute('aria-expanded', 'false');
+      menu.hidden = true;
+      if (returnFocus) btn.focus();
+    }
+
+    function buildMenu() {
+      menu.textContent = '';
+      var selectedAt = -1;
+      Array.prototype.forEach.call(select.options, function (opt, index) {
+        if (opt.hidden || opt.disabled) return;
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'bc-drop__opt' + (opt.value === '' ? ' bc-drop__opt--ph' : '');
+        item.setAttribute('role', 'option');
+        item.setAttribute('data-index', String(index));
+        var isSelected = index === select.selectedIndex;
+        item.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        item.appendChild(mark('span', 'bc-drop__opt-label', opt.textContent));
+        var tick = mark('span', 'bc-drop__tick');
+        tick.setAttribute('aria-hidden', 'true');
+        tick.appendChild(tickIcon());
+        item.appendChild(tick);
+        if (isSelected) selectedAt = menu.children.length;
+        menu.appendChild(item);
+      });
+      return selectedAt;
+    }
+
+    function openMenu(preferLast) {
+      if (select.disabled || drop.open) return;
+      closeDropdowns();
+      var selectedAt = buildMenu();
+      drop.open = true;
+      wrap.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+      /* The list opens upward when it would be clipped by the panel's scroll
+         area below the trigger (the profession picker sits right above the
+         footer), so every option stays reachable without hunting for it. */
+      var scroller = select.closest('[data-booking-body]');
+      var bounds = (scroller || document.documentElement).getBoundingClientRect();
+      var trigger = btn.getBoundingClientRect();
+      var spaceBelow = bounds.bottom - trigger.bottom - 12;
+      var spaceAbove = trigger.top - bounds.top - 12;
+      if (spaceBelow < menu.offsetHeight && spaceAbove > spaceBelow) {
+        wrap.classList.add('is-up');
+      }
+      var items = optionButtons();
+      if (!items.length) {
+        closeMenu(false);
+        return;
+      }
+      focusOption(selectedAt >= 0 ? selectedAt : (preferLast ? items.length - 1 : 0));
+    }
+
+    function pick(index) {
+      var changed = select.selectedIndex !== index;
+      select.selectedIndex = index;
+      syncLabel();
+      closeMenu(true);
+      if (changed) select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    function syncLabel() {
+      var opt = select.options[select.selectedIndex] || select.options[0];
+      label.textContent = opt ? opt.textContent : '';
+      label.classList.toggle('is-placeholder', !select.value);
+      btn.disabled = !!select.disabled;
+      wrap.classList.toggle('is-disabled', !!select.disabled);
+      if (select.disabled) closeMenu(false);
+    }
+
+    drop.sync = syncLabel;
+    drop.close = closeMenu;
+
+    btn.addEventListener('click', function () {
+      if (drop.open) closeMenu(true);
+      else openMenu(false);
+    });
+
+    btn.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        openMenu(event.key === 'ArrowUp');
+      }
+    });
+
+    menu.addEventListener('click', function (event) {
+      var item = event.target.closest('.bc-drop__opt');
+      if (!item) return;
+      pick(parseInt(item.getAttribute('data-index'), 10));
+    });
+
+    menu.addEventListener('keydown', function (event) {
+      var items = optionButtons();
+      var at = items.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        focusOption(at + 1);
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        focusOption(at - 1);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        focusOption(0);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        focusOption(items.length - 1);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        closeMenu(true);
+      } else if (event.key === 'Tab') {
+        closeMenu(false);
+      }
+    });
+
+    /* The wizard rebuilds the options, hides conditional ones and toggles the
+       select's disabled flag, so the trigger re-reads them as they change. */
+    if (window.MutationObserver) {
+      new MutationObserver(syncLabel).observe(select, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['disabled', 'hidden']
+      });
+    }
+
+    dropdowns.push(drop);
+    syncLabel();
+  }
+
+  function closeDropdowns() {
+    dropdowns.forEach(function (drop) { drop.close(false); });
+  }
+
+  function syncDropdowns() {
+    dropdowns.forEach(function (drop) { drop.sync(); });
+  }
+
+  function entryFor(name) {
+    for (var i = 0; i < questionNodes.length; i += 1) {
+      if (questionNodes[i].question.id === name) return questionNodes[i];
+    }
+    return null;
+  }
+
+  function isSelected(entry, option) {
+    if (entry.select) return entry.select.value === option.opt.value;
+    return !!(option.input && option.input.checked);
+  }
+
+  function isAvailable(entry, option) {
+    if (entry.select) return !option.optionEl.disabled && !option.optionEl.hidden;
+    return !option.label.hidden && !option.input.disabled;
+  }
+
+  function addOtherField(entry, field) {
+    if (!entry.options.some(function (option) { return option.opt.other; })) return;
+    var wrap = mark('div', 'bc-fld bc-q__other');
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.name = entry.question.id + '_other';
+    input.className = 'bc-input';
+    input.placeholder = 'Please specify';
+    wrap.appendChild(input);
+    wrap.hidden = true;
+    field.appendChild(wrap);
+    entry.other = { wrap: wrap, input: input };
+  }
+
   function buildQuestion(question, section) {
     var field = document.createElement('fieldset');
-    field.className = 'booking-q';
+    field.className = 'bc-q';
     field.setAttribute('data-q', question.id);
 
     var entry = {
-      question: question,
-      node: field,
-      fields: [],
-      options: [],
-      other: null,
-      notes: null,
-      num: null,
-      dd: null,
-      value: null
+      question: question, node: field, fields: [], options: [], select: null,
+      other: null, notes: null, num: null
     };
 
     /* The number is written by renumber(), which counts only the questions
-       currently on screen, so a conditional question leaves no gap. It sits
-       inside the label text so a wrapping question keeps it on the first line. */
-    var legend = mark('legend', 'booking-q__label');
-    var legendText = mark('span', 'booking-q__text');
-    entry.num = mark('span', 'booking-q__num', '');
+       currently on screen, so a conditional question leaves no gap. */
+    var legend = mark('legend', 'bc-qt');
+    entry.num = mark('span', 'bc-qn');
     entry.num.setAttribute('aria-hidden', 'true');
-    legendText.appendChild(entry.num);
-    legendText.appendChild(document.createTextNode(question.label));
-    legend.appendChild(legendText);
+    legend.appendChild(entry.num);
+    legend.appendChild(document.createTextNode(question.label));
     field.appendChild(legend);
 
     /* The Get a Quote sentence only makes sense once that page exists, so it
@@ -743,21 +975,22 @@
     if (quoteOn && question.quote_help) {
       help = (help ? help + ' ' : '') + question.quote_help;
     }
-    if (help) field.appendChild(mark('p', 'booking-q__help', help));
+    if (help) field.appendChild(mark('p', 'bc-qs', help));
 
     /* The circumstances example is written per profession, so it wins over the
        generic one carried by the universal question. */
     var placeholder = (question.id === 'additional_circumstances'
-      && section
-      && section.circumstances_example)
-      || question.placeholder
-      || '';
+      && section && section.circumstances_example)
+      || question.placeholder || '';
+
+    var options = question.options || [];
 
     if (question.type === 'text' || question.type === 'number') {
+      var wrap = mark('div', 'bc-fld');
       var input = document.createElement('input');
       input.type = question.type;
       input.name = question.id;
-      input.className = 'booking-q__input';
+      input.className = 'bc-input';
       input.autocomplete = 'off';
       if (question.type === 'number') {
         input.min = '0';
@@ -765,90 +998,79 @@
         input.inputMode = 'numeric';
       }
       if (placeholder) input.placeholder = placeholder;
-      field.appendChild(input);
+      wrap.appendChild(input);
+      field.appendChild(wrap);
       entry.fields.push(input);
     } else if (question.type === 'textarea') {
+      var areaWrap = mark('div', 'bc-fld');
       var area = document.createElement('textarea');
       area.name = question.id;
       area.rows = 3;
-      area.className = 'booking-q__area';
+      area.className = 'bc-area';
       if (placeholder) area.placeholder = placeholder;
-      field.appendChild(area);
+      areaWrap.appendChild(area);
+      field.appendChild(areaWrap);
       entry.fields.push(area);
+    } else if (question.type === 'single') {
+      var selWrap = mark('div', 'bc-fld bc-fld--select');
+      var select = document.createElement('select');
+      select.name = question.id;
+      select.className = 'bc-select';
+      select.setAttribute('aria-label', question.label);
+      select.appendChild(new Option('Please select', ''));
+      options.forEach(function (option) {
+        var optionEl = new Option(option.label, option.value);
+        select.appendChild(optionEl);
+        entry.options.push({ opt: option, optionEl: optionEl, label: null, input: null });
+      });
+      selWrap.appendChild(select);
+      field.appendChild(selWrap);
+      enhanceSelect(select);
+      entry.select = select;
+      entry.fields.push(select);
+      addOtherField(entry, field);
     } else {
-      /* Answers sit in a collapsed disclosure, so the step stays a scannable
-         list of questions instead of a wall of options. It is a <details>, so
-         it opens without JavaScript, and the real radio/checkbox inputs stay
-         in the DOM: conditionals, exclusive ticks and the field ids a booking
-         endpoint will read all keep working unchanged. */
-      var dd = document.createElement('details');
-      dd.className = 'booking-dd';
-
-      var control = document.createElement('summary');
-      control.className = 'booking-dd__control';
-      entry.value = mark(
-        'span',
-        'booking-dd__value',
-        question.type === 'multi' ? 'Select one or more' : 'Select an option'
-      );
-      control.appendChild(entry.value);
-      var chevron = mark('span', 'booking-dd__chevron');
-      chevron.setAttribute('aria-hidden', 'true');
-      control.appendChild(chevron);
-      dd.appendChild(control);
-
-      var opts = mark('div', 'booking-dd__panel');
-      dd.appendChild(opts);
-      entry.dd = dd;
-
-      (question.options || []).forEach(function (option) {
+      /* Multiple answers stay real checkboxes inside option buttons: the tick
+         state, focus ring and label click are the browser's job, and the
+         field names a booking endpoint reads stay unchanged. */
+      var opts = mark('div', 'bc-opts');
+      options.forEach(function (option) {
         var label = document.createElement('label');
-        label.className = 'booking-opt';
-
+        label.className = 'bc-op';
         var box = document.createElement('input');
-        box.type = question.type === 'multi' ? 'checkbox' : 'radio';
+        box.type = 'checkbox';
         box.name = question.id;
         box.value = option.value;
-
+        box.className = 'bc-sr';
+        var ck = mark('span', 'bc-ck');
+        ck.setAttribute('aria-hidden', 'true');
+        ck.appendChild(tickIcon());
         label.appendChild(box);
-        label.appendChild(mark('span', 'booking-opt__text', option.label));
+        label.appendChild(mark('span', 'bc-op__t', option.label));
+        label.appendChild(ck);
         opts.appendChild(label);
-        entry.options.push({ opt: option, label: label, input: box });
+        entry.options.push({ opt: option, optionEl: null, label: label, input: box });
       });
-
-      /* The follow-up box belongs beside the option that asked for it, so it
-         lives inside the panel rather than below a collapsed control. */
-      if (entry.options.some(function (option) { return option.opt.other; })) {
-        var otherWrap = mark('div', 'booking-q__other');
-        var otherInput = document.createElement('input');
-        otherInput.type = 'text';
-        otherInput.name = question.id + '_other';
-        otherInput.className = 'booking-q__input';
-        otherInput.placeholder = 'Please specify';
-        otherWrap.appendChild(otherInput);
-        otherWrap.hidden = true;
-        opts.appendChild(otherWrap);
-        entry.other = { wrap: otherWrap, input: otherInput };
-      }
-
-      field.appendChild(dd);
-
-      var notes = mark('div', 'booking-q__notes');
-      field.appendChild(notes);
-      entry.notes = notes;
-
-      if (quoteOn && question.quote) field.appendChild(quoteButton());
+      field.appendChild(opts);
+      addOtherField(entry, field);
     }
+
+    var notes = mark('div', 'bc-q__notes');
+    field.appendChild(notes);
+    entry.notes = notes;
+
+    if (quoteOn && question.quote) field.appendChild(quoteButton());
 
     return entry;
   }
 
   function chosenValues(name) {
+    var entry = entryFor(name);
+    if (!entry) return [];
+    if (entry.select) return entry.select.value && !entry.select.disabled ? [entry.select.value] : [];
     var values = [];
-    if (!questionsForm) return values;
-    var inputs = questionsForm.querySelectorAll('[name="' + name + '"]');
-    Array.prototype.forEach.call(inputs, function (input) {
-      if (input.checked && !input.disabled) values.push(input.value);
+    entry.options.forEach(function (option) {
+      if (option.input.checked && !option.input.disabled) values.push(option.input.value);
     });
     return values;
   }
@@ -869,38 +1091,15 @@
   function fillNotes(entry) {
     if (!entry.notes) return;
     entry.options.forEach(function (option) {
-      if (!option.input.checked || option.label.hidden) return;
+      if (!isSelected(entry, option) || !isAvailable(entry, option)) return;
       var note = option.opt.note || '';
       var wantsQuote = !!option.opt.quote && quoteOn;
       /* A note that offers the quote facility is useless while that page is
          switched off, so the switch hides the sentence with the button. */
       if (option.opt.quote && !quoteOn) note = '';
-      if (!note && !wantsQuote) return;
-      if (note) entry.notes.appendChild(mark('p', 'booking-q__note', note));
-      if (wantsQuote) {
-        var link = quoteButton();
-        link.className = 'booking-q__quote';
-        entry.notes.appendChild(link);
-      }
+      if (note) entry.notes.appendChild(mark('p', 'bc-qnote', note));
+      if (wantsQuote) entry.notes.appendChild(quoteButton('bc-q__quote'));
     });
-  }
-
-  /* The summary repeats the answer, so a collapsed dropdown still reads like a
-     filled-in form: the chosen label, or "label +N" for a multiple answer. */
-  function updateSummary(entry) {
-    if (!entry.value) return;
-    var labels = [];
-    entry.options.forEach(function (option) {
-      if (!option.input.checked || option.input.disabled) return;
-      labels.push(option.opt.label);
-    });
-    var text = labels[0] || (entry.question.type === 'multi'
-      ? 'Select one or more'
-      : 'Select an option');
-    if (labels.length > 1) text = labels[0] + ' +' + (labels.length - 1);
-    entry.value.textContent = text;
-    entry.value.title = labels.join(', ');
-    if (entry.dd) entry.dd.classList.toggle('is-filled', labels.length > 0);
   }
 
   /* Numbering runs over the visible questions only, so a conditional question
@@ -933,15 +1132,21 @@
         /* An option without hide_if always applies; with one, it is kept while
            the rule does NOT match (the rule names when it stops applying). */
         var keep = visible && (!option.opt.hide_if || !ruleMatches(option.opt.hide_if));
-        option.label.hidden = !keep;
-        option.input.disabled = !keep;
-        if (!keep && option.input.checked) option.input.checked = false;
+        if (entry.select) {
+          option.optionEl.hidden = !keep;
+          option.optionEl.disabled = !keep;
+          if (!keep && entry.select.value === option.opt.value) entry.select.value = '';
+        } else {
+          option.label.hidden = !keep;
+          option.input.disabled = !keep;
+          if (!keep && option.input.checked) option.input.checked = false;
+        }
         if (keep) shown += 1;
       });
 
       if (entry.other) {
         var wantsOther = visible && entry.options.some(function (option) {
-          return option.opt.other && option.input.checked && !option.input.disabled;
+          return option.opt.other && isSelected(entry, option) && isAvailable(entry, option);
         });
         entry.other.wrap.hidden = !wantsOther;
         entry.other.input.disabled = !wantsOther;
@@ -955,21 +1160,9 @@
 
       /* A question with nothing left to choose is not a question. */
       if (entry.options.length && !shown) entry.node.hidden = true;
-
-      if (entry.dd) {
-        if (!visible) entry.dd.open = false;
-        updateSummary(entry);
-      }
     });
 
     renumber();
-  }
-
-  function entryFor(name) {
-    for (var i = 0; i < questionNodes.length; i += 1) {
-      if (questionNodes[i].question.id === name) return questionNodes[i];
-    }
-    return null;
   }
 
   /* "None", "Unsure" and "Not applicable" describe the absence of the other
@@ -977,7 +1170,7 @@
   function applyExclusive(input) {
     if (!input || input.type !== 'checkbox' || !input.checked) return;
     var entry = entryFor(input.name);
-    if (!entry) return;
+    if (!entry || !entry.options.length) return;
     var picked = null;
     entry.options.forEach(function (option) {
       if (option.input === input) picked = option.opt;
@@ -998,30 +1191,35 @@
     });
   }
 
-  /* The list is rebuilt only when the profession actually changes, so going
-     back to step 1 and returning keeps every answer, while switching
-     profession drops the block that belonged to the old one. */
+  /* The list is rebuilt only when the sector or profession actually changes, so
+     going back and returning keeps every answer, while switching profession
+     drops the block that belonged to the old one. */
   function renderQuestions() {
     if (!qConfig || !questionsForm || !questionsBody) return;
-    var key = (sectorSel ? sectorSel.value : '') + '|' + (professionSel ? professionSel.value : '');
+    var key = selectedSector() + '|' + (professionSel ? professionSel.value : '');
     if (key === questionsKey) return;
     questionsKey = key;
 
     questionsBody.textContent = '';
     questionNodes = [];
+    /* Rebuilt questions retire their old dropdowns so the registry only ever
+       holds controls that are still on screen. */
+    dropdowns = dropdowns.filter(function (drop) {
+      return drop.select === professionSel || questionsForm.contains(drop.select);
+    });
 
     var section = (qConfig.sections && professionSel && professionSel.value)
       ? qConfig.sections[professionSel.value]
       : null;
     var replaced = (section && section.replaces) || [];
 
-    if (qConfig.intro) questionsBody.appendChild(mark('p', 'booking-questions__intro', qConfig.intro));
+    if (qConfig.intro) questionsBody.appendChild(mark('p', 'bc-qintro', qConfig.intro));
     addQuestions(qConfig.universal, replaced, section);
 
     if (section && (section.questions || []).length) {
       questionsBody.appendChild(mark(
         'p',
-        'booking-questions__heading',
+        'bc-qheading',
         section.title || 'About your work'
       ));
       addQuestions(section.questions, [], section);
@@ -1031,12 +1229,11 @@
     syncControls();
   }
 
-  /* The structured answer set, keyed by the ids in booking_form.json.
-     Nothing is transmitted yet; this is the payload a draft/booking endpoint
-     will accept unchanged. */
+  /* The structured answer set, keyed by the ids in booking_form.json. */
   function collectAnswers() {
     var answers = {};
-    if (sectorSel && sectorSel.value) answers.sector = sectorSel.value;
+    var sector = selectedSector();
+    if (sector) answers.sector = sector;
     if (professionSel && professionSel.value) answers.medical_profession = professionSel.value;
 
     questionNodes.forEach(function (entry) {
@@ -1050,9 +1247,7 @@
         });
         if (picked.length) answers[question.id] = picked;
       } else if (question.type === 'single') {
-        entry.options.forEach(function (option) {
-          if (option.input.checked && !option.input.disabled) answers[question.id] = option.input.value;
-        });
+        if (entry.select && entry.select.value) answers[question.id] = entry.select.value;
       } else if (entry.fields[0]) {
         var value = entry.fields[0].value.trim();
         if (value) answers[question.id] = value;
@@ -1068,9 +1263,10 @@
   }
 
   /* ----------------------------------------------------------------- draft -- */
-  /* A draft is the half-finished wizard on the server: created once step 1 is
-     answered, patched on every later change and confirmed at the end. Nothing
-     here creates a lead (D7), and the browser only ever holds the opaque token. */
+  /* A draft is the half-finished wizard on the server: created once the
+     profession is answered, patched on every later change and confirmed at the
+     end. Nothing here creates a lead (D7), and the browser only ever holds the
+     opaque token. */
   function draftStore(value) {
     try {
       if (value === null) window.localStorage.removeItem(DRAFT_KEY);
@@ -1093,15 +1289,14 @@
   }
 
   function contactBlock() {
-    var form = formFor(2);
-    if (!form) return null;
-    var location = form.querySelector('input[name="location"]:checked');
-    var name = splitName(form.querySelector('[name="name"]').value);
+    if (!detailsForm) return null;
+    var location = detailsForm.querySelector('input[name="location"]:checked');
+    var name = splitName(detailsForm.querySelector('[name="name"]').value);
     return {
       first_name: name.first_name,
       last_name: name.last_name,
-      email: (form.querySelector('[name="email"]').value || '').trim(),
-      telephone: (form.querySelector('[name="telephone"]').value || '').trim(),
+      email: (detailsForm.querySelector('[name="email"]').value || '').trim(),
+      telephone: (detailsForm.querySelector('[name="telephone"]').value || '').trim(),
       method: location ? location.value : ''
     };
   }
@@ -1116,21 +1311,20 @@
        page the visitor arrived from travel with every save. The API keeps them
        as the lead's tracking evidence and silently drops anything that is not
        an http(s) URL. */
-    var body = {
+    var payload = {
       source_page: sourcePage,
       page_url: location.href,
       referrer: document.referrer || null
     };
-    if (professionSel && professionSel.value) body.profession = professionSel.value;
-    if (draftToken) body.token = draftToken;
+    if (professionSel && professionSel.value) payload.profession = professionSel.value;
+    if (draftToken) payload.token = draftToken;
 
-    var slot = chosenSlot();
-    if (slot) body.slot_start = slot;
+    if (selectedSlot) payload.slot_start = selectedSlot;
 
     var contact = contactBlock();
     if (contact && (!contact.email || EMAIL_LIKE.test(contact.email))) {
-      body.method = contact.method;
-      body.contact = {
+      payload.method = contact.method;
+      payload.contact = {
         first_name: contact.first_name,
         last_name: contact.last_name,
         email: contact.email,
@@ -1139,18 +1333,18 @@
     }
 
     var answers = collectAnswers();
-    if (Object.keys(answers).length) body.answers = answers;
-    return body;
+    if (Object.keys(answers).length) payload.answers = answers;
+    return payload;
   }
 
   /* Autosave is debounced because each save re-checks the slot against the
      diary; an immediate save is the one the final button awaits. */
   function saveDraft(immediate) {
     if (!apiBase || busy) return Promise.resolve(null);
-    var body = draftPayload();
-    if (!body.profession) return Promise.resolve(null);
+    var payload = draftPayload();
+    if (!payload.profession) return Promise.resolve(null);
 
-    var signature = JSON.stringify(body);
+    var signature = JSON.stringify(payload);
     if (!immediate && signature === lastSaved) return Promise.resolve(null);
 
     clearTimeout(saveTimer);
@@ -1159,20 +1353,20 @@
     if (!immediate) {
       saveTimer = setTimeout(function () {
         saveTimer = 0;
-        sendDraft(body);
+        sendDraft(payload);
       }, 900);
       return Promise.resolve(null);
     }
-    return sendDraft(body);
+    return sendDraft(payload);
   }
 
-  function sendDraft(body) {
-    return request('POST', '/public/booking/drafts', body).then(function (data) {
+  function sendDraft(payload) {
+    return request('POST', '/public/booking/drafts', payload).then(function (data) {
       if (data && data.token) {
         draftToken = data.token;
         draftStore(data.token);
       }
-      lastSaved = JSON.stringify(body);
+      lastSaved = JSON.stringify(payload);
       return data;
     }, function (error) {
       /* An expired or unknown draft is not something the visitor has to solve:
@@ -1200,19 +1394,25 @@
       var extra = answers[id + '_other'];
       if (value === undefined && extra === undefined) return;
 
-      if (entry.options.length) {
-        var picked = Object.prototype.toString.call(value) === '[object Array]'
-          ? value
-          : (value === undefined || value === null ? [] : [String(value)]);
+      var picked = Object.prototype.toString.call(value) === '[object Array]'
+        ? value
+        : (value === undefined || value === null ? [] : [String(value)]);
+
+      if (entry.select) {
+        var wanted = picked.length ? String(picked[0]) : '';
+        var known = entry.options.some(function (option) { return option.opt.value === wanted; });
+        entry.select.value = known ? wanted : '';
+      } else if (entry.options.length) {
         entry.options.forEach(function (option) {
           option.input.checked = picked.indexOf(option.input.value) !== -1;
         });
-        if (entry.other && extra) {
-          entry.other.input.value = String(extra);
-          entry.other.wrap.hidden = false;
-        }
       } else if (entry.fields[0] && value !== undefined) {
         entry.fields[0].value = String(value);
+      }
+
+      if (entry.other && extra) {
+        entry.other.input.value = String(extra);
+        entry.other.wrap.hidden = false;
       }
     });
     applyVisibility();
@@ -1229,21 +1429,23 @@
     if (state.profession && professionSel) {
       var group = groupForProfession(state.profession);
       if (group) {
-        if (sectorSel) sectorSel.value = group.sector;
+        if (aboutForm) {
+          var radio = aboutForm.querySelector('input[name="sector"][value="' + group.sector + '"]');
+          if (radio) radio.checked = true;
+        }
         fillProfessions(group.sector, state.profession);
         questionsKey = '';
         renderQuestions();
       }
     }
 
-    var form = formFor(2);
-    if (form) {
+    if (detailsForm) {
       var full = [contact.first_name || '', contact.last_name || ''].join(' ').trim();
-      if (full) form.querySelector('[name="name"]').value = full;
-      if (contact.email) form.querySelector('[name="email"]').value = contact.email;
-      if (contact.telephone) form.querySelector('[name="telephone"]').value = contact.telephone;
+      if (full) detailsForm.querySelector('[name="name"]').value = full;
+      if (contact.email) detailsForm.querySelector('[name="email"]').value = contact.email;
+      if (contact.telephone) detailsForm.querySelector('[name="telephone"]').value = contact.telephone;
       if (state.method) {
-        var methodInput = form.querySelector('input[name="location"][value="' + state.method + '"]');
+        var methodInput = detailsForm.querySelector('input[name="location"][value="' + state.method + '"]');
         if (methodInput) methodInput.checked = true;
       }
     }
@@ -1255,6 +1457,7 @@
       var ts = Date.parse(state.slot_start);
       pendingSlot = ts ? isoOf(ts) : '';
     }
+    syncControls();
   }
 
   var resumeAsked = false;
@@ -1312,22 +1515,17 @@
     announce(message);
   }
 
-  /* A phone call needs a number we can dial; every other method does not. */
+  /* A phone call needs a number we can dial; every other method does not. The
+     field only shows for a telephone call, so it is hidden (and not required)
+     until that card is picked. */
   function syncPhoneRequirement() {
-    var form = formFor(2);
-    if (!form) return;
-    var phone = form.querySelector('[name="telephone"]');
-    if (!phone) return;
-    var choice = form.querySelector('input[name="location"]:checked');
+    if (!detailsForm) return;
+    var phone = detailsForm.querySelector('[name="telephone"]');
+    var field = modal.querySelector('[data-phone-field]');
+    var choice = detailsForm.querySelector('input[name="location"]:checked');
     var needed = !!choice && choice.value === 'phone';
-    phone.required = needed;
-
-    var hint = modal.querySelector('[data-phone-hint]');
-    if (hint) {
-      hint.textContent = needed
-        ? 'We will call this number at the time you choose'
-        : 'Only needed if we are calling you';
-    }
+    if (phone) phone.required = needed;
+    if (field) field.hidden = !needed;
   }
 
   /* ---------------------------------------------------------------- confirm -- */
@@ -1440,10 +1638,14 @@
       return;
     }
 
-    var details = formFor(2);
-    if (details && !details.checkValidity()) {
-      show(2, true);
-      details.reportValidity();
+    if (!selectedSlot) {
+      notify('Choose a time for your call before confirming.');
+      show('time', true);
+      return;
+    }
+    if (detailsForm && !detailsForm.checkValidity()) {
+      show('details', true);
+      detailsForm.reportValidity();
       return;
     }
 
@@ -1524,7 +1726,9 @@
 
     /* Storage refused: the booking exists, so say so here rather than sending
        the visitor to a page that would deny it. */
-    notifyWithWays('Your call is booked. Your invitation is on its way by email.');
+    announce('Booking confirmed');
+    notify('');
+    show('done', true);
   }
 
   function onConfirmError(error) {
@@ -1533,8 +1737,9 @@
     if (code === 'SLOT_UNAVAILABLE') {
       notify('That time was just taken. Choose another slot - everything else is kept.');
       pendingSlot = '';
+      selectedSlot = '';
       loadedRange = null;
-      show(1, true);
+      show('time', true);
       loadAvailability(todayInDiary().key, true);
       return;
     }
@@ -1571,13 +1776,13 @@
       return;
     }
 
-    /* Validation names the field the API refused; step 3 owns all of them. */
+    /* Validation names the field the API refused; each one belongs to a step. */
     if (error && error.status === 400) {
       var field = error.details && error.details.field ? String(error.details.field) : '';
       notify(error.message || 'Please check your details and try again.');
-      if (field.indexOf('contact.') === 0 || field === 'method' || field === 'slot_start') {
-        show(2, true);
-      }
+      if (field.indexOf('contact.') === 0 || field === 'method') show('details', true);
+      else if (field === 'slot_start') show('time', true);
+      else if (field === 'profession') show('about', true);
       return;
     }
 
@@ -1585,7 +1790,7 @@
       draftToken = '';
       draftStore(null);
       notifyWithWays('Your booking session ended. Start again, or');
-      show(0, true);
+      show('choose', true);
       return;
     }
 
@@ -1601,109 +1806,242 @@
     if (statusEl) statusEl.textContent = message || '';
   }
 
-  function formFor(index) {
-    return steps[index] ? steps[index].querySelector('[data-booking-form]') : null;
+  function flowPosition(key) {
+    return FLOW.indexOf(key);
   }
 
-  /* A step with no form is a step we cannot judge, so it passes. The sector and
-     profession selects and the slot radios are the only required controls in the
-     wizard; the profession select stays disabled until a sector is picked, and a
-     disabled control is barred from validation, so an empty sector alone is what
-     keeps step 1 invalid. Every question on step 4 is optional by design. */
-  function stepValid(index) {
-    var form = formFor(index);
+  function stepValid(key) {
+    if (key === 'choose' || key === 'done') return true;
+    if (key === 'time') return !!selectedSlot;
+    var form = formFor(key);
     return form ? form.checkValidity() : true;
   }
 
-  function syncControls() {
-    var step = steps[current];
-    var form = formFor(current);
-
-    if (nextBtn) {
-      /* A step that carries its own Next hides the footer one, so there is never
-         a second way to continue on screen. The questions are the last step, so
-         there the same button books the meeting and names itself after it. While
-         a booking is in flight it says so and cannot be pressed twice. */
-      nextBtn.hidden = !!(step && step.hasAttribute('data-booking-inline'));
-      nextBtn.disabled = busy || !stepValid(current);
-      nextBtn.textContent = busy
-        ? 'Booking...'
-        : (step === questionsPanel ? 'Book Meeting' : 'Continue');
-      if (form && form.id) nextBtn.setAttribute('form', form.id);
-    }
-    if (backBtn) {
-      backBtn.hidden = current === 0;
-      backBtn.disabled = busy;
-    }
-    /* The steps carry their own submit buttons (the slot chips' Next, the
-       details' Next, Book Meeting); barring them while a booking is in flight
-       is what stops one press becoming two bookings. */
-    Array.prototype.forEach.call(
-      modal.querySelectorAll('[data-booking-form] button[type="submit"]'),
-      function (button) { button.disabled = busy; }
-    );
-    if (step) modal.classList.toggle('is-wide', step.hasAttribute('data-booking-wide'));
+  function methodLabel() {
+    if (!detailsForm) return '';
+    var choice = detailsForm.querySelector('input[name="location"]:checked');
+    if (!choice) return '';
+    if (choice.value === 'phone') return 'Telephone call';
+    if (choice.value === 'teams') return 'Microsoft Teams';
+    if (choice.value === 'zoom') return 'Zoom';
+    return '';
   }
 
-  function show(index, moveFocus) {
-    if (index < 0 || index >= steps.length) return;
-    current = index;
+  function sectorProfLabel() {
+    var group = groupFor(selectedSector());
+    if (!group || !professionSel || !professionSel.value) return '';
+    var label = '';
+    (group.professions || []).forEach(function (profession) {
+      if (profession.id === professionSel.value) label = profession.label;
+    });
+    return label ? group.label + ' \u00b7 ' + label : '';
+  }
 
-    steps.forEach(function (el, i) { el.hidden = i !== index; });
+  function shortSlotText() {
+    if (!selectedSlot) return '';
+    var ts = Date.parse(selectedSlot);
+    return ts ? formatShortDate(ts) + ', ' + formatTime(ts) : '';
+  }
 
-    var active = steps[index];
-    var title = active.getAttribute('data-title');
-    var help = active.getAttribute('data-help');
+  function stepValue(key) {
+    if (key === 'time') return shortSlotText();
+    if (key === 'details') return methodLabel();
+    if (key === 'about') return sectorProfLabel();
+    return '';
+  }
+
+  /* The rail restates what has been answered so far: tick the finished steps,
+     mark the current one and show the value each finished step collected. */
+  function syncSteps() {
+    var position = currentKey === 'done' ? FLOW.length : flowPosition(currentKey);
+    stepEls.forEach(function (el) {
+      var key = el.getAttribute('data-booking-step');
+      var pos = flowPosition(key);
+      var done = currentKey === 'done' || (position >= 0 && pos >= 0 && pos < position);
+      var current = position >= 0 && position < FLOW.length && pos === position;
+      el.classList.toggle('is-done', done);
+      el.classList.toggle('is-current', current);
+
+      var num = el.querySelector('.bc-step__num');
+      if (num) num.textContent = done ? '\u2713' : (pos >= 0 ? String(pos + 1) : '');
+
+      var val = el.querySelector('.bc-step__val');
+      var sub = el.querySelector('.bc-step__u');
+      var text = done ? stepValue(key) : '';
+      if (val) {
+        val.textContent = text;
+        val.hidden = !text;
+      }
+      if (sub) sub.hidden = !!text;
+    });
+  }
+
+  function syncBars() {
+    if (!barsEl) return;
+    var flow = currentKey !== 'choose' && currentKey !== 'done';
+    barsEl.hidden = !flow;
+    if (!flow) return;
+    var position = flowPosition(currentKey);
+    barEls.forEach(function (bar, i) {
+      bar.classList.toggle('on', i <= position);
+    });
+  }
+
+  var recapKey = '';
+
+  function syncRecap() {
+    if (!recapEl) return;
+    var group = groupFor(selectedSector());
+    var profLabel = '';
+    if (group && professionSel && professionSel.value) {
+      (group.professions || []).forEach(function (profession) {
+        if (profession.id === professionSel.value) profLabel = profession.label;
+      });
+    }
+    var key = group && profLabel ? group.label + '|' + profLabel : '';
+    if (key === recapKey) return;
+    recapKey = key;
+    recapEl.textContent = '';
+    if (!key) {
+      recapEl.hidden = true;
+      return;
+    }
+    recapEl.hidden = false;
+    recapEl.appendChild(mark('span', '', group.label));
+    recapEl.appendChild(mark('span', '', profLabel));
+  }
+
+  function renderDoneSummary() {
+    if (!summaryEl) return;
+    summaryEl.textContent = '';
+    var start = selectedSlot ? Date.parse(selectedSlot) : 0;
+    var when = start ? formatFullDate(start) + ', ' + formatTime(start) : 'Not chosen';
+    var rows = [
+      ['Date and time', when],
+      ['Length', SLOT_MINUTES + ' minutes'],
+      ['How we\u2019ll meet', methodLabel() || 'Not chosen'],
+      ['About you', sectorProfLabel() || 'Not chosen']
+    ];
+    rows.forEach(function (row) {
+      var line = document.createElement('div');
+      line.appendChild(mark('span', '', row[0]));
+      line.appendChild(mark('b', '', row[1]));
+      summaryEl.appendChild(line);
+    });
+  }
+
+  function syncControls() {
+    var flow = currentKey !== 'choose' && currentKey !== 'done';
+    var valid = stepValid(currentKey);
+
+    if (footEl) footEl.hidden = currentKey === 'choose';
+    if (nextBtn) {
+      if (currentKey === 'done') {
+        nextBtn.disabled = false;
+        nextBtn.textContent = 'Close';
+      } else {
+        nextBtn.disabled = busy || (currentKey !== 'choose' && !valid);
+        nextBtn.textContent = busy
+          ? 'Booking...'
+          : (currentKey === 'questions' ? 'Confirm booking' : 'Next');
+      }
+    }
+    if (backBtn) {
+      backBtn.hidden = currentKey === 'choose' || currentKey === 'done';
+      backBtn.disabled = busy;
+    }
+    if (hintEl) {
+      hintEl.textContent = flow && !busy && !valid ? 'Please complete the required fields' : '';
+    }
+    syncBars();
+    syncSteps();
+    syncRecap();
+    syncDropdowns();
+  }
+
+  function show(key, moveFocus) {
+    if (!panels[key]) return;
+    closeDropdowns();
+    currentKey = key;
+
+    Object.keys(panels).forEach(function (name) { panels[name].hidden = name !== key; });
+
+    var active = panels[key];
+    var title = active.getAttribute('data-title') || '';
+    var help = active.getAttribute('data-help') || '';
+    var eyebrow = active.getAttribute('data-eyebrow') || '';
+    var position = flowPosition(key);
+    if (position >= 0) eyebrow = 'Step ' + (position + 1) + ' of ' + FLOW.length;
+
+    if (eyebrowEl) eyebrowEl.textContent = eyebrow;
     if (titleEl && title) titleEl.textContent = title;
     if (helpEl && help) helpEl.textContent = help;
 
-    if (index === 1) initCalendar();
-    if (index === 2) {
-      renderSummary();
-      syncPhoneRequirement();
-    }
-    if (steps[index] === questionsPanel) renderQuestions();
+    if (key === 'time') initCalendar();
+    if (key === 'details') syncPhoneRequirement();
+    if (key === 'questions') renderQuestions();
+    if (key === 'done') renderDoneSummary();
 
     if (body) body.scrollTop = 0;
     syncControls();
     if (title) announce(title);
 
     if (moveFocus) {
-      var target = active.querySelector('.booking-day.is-selected')
-        || active.querySelector('select:not([disabled]), input, button, a');
+      var target = active.querySelector('.bc-day.is-selected')
+        || active.querySelector('.bc-card')
+        || active.querySelector('button:not([disabled]), a[href], select:not([disabled]), input:not([disabled]), textarea:not([disabled])');
       if (target) target.focus({ preventScroll: true });
     }
   }
 
-  /* Options live inside collapsed dropdowns, and a browser cannot report or
-     scroll to a control it cannot see, so every closed dropdown holding a
-     missing answer is opened before the native message is shown. */
-  function openInvalidDropdowns(form) {
-    if (!form) return;
-    var controls = form.querySelectorAll('input, textarea, select');
-    Array.prototype.forEach.call(controls, function (control) {
-      if (!control.willValidate || control.disabled || control.checkValidity()) return;
-      var dd = control.closest('details.booking-dd');
-      if (dd && !dd.open) dd.open = true;
-    });
-  }
-
   function advance() {
     if (busy) return;
-    var form = formFor(current);
+    if (currentKey === 'choose') {
+      show('time', true);
+      return;
+    }
+    if (currentKey === 'done') {
+      closeNow();
+      return;
+    }
+    if (currentKey === 'time') {
+      if (!selectedSlot) {
+        syncControls();
+        return;
+      }
+      show('details', true);
+      saveDraft(false);
+      return;
+    }
+
+    var form = formFor(currentKey);
     if (form && !form.checkValidity()) {
-      openInvalidDropdowns(form);
       form.reportValidity();
       return;
     }
-    if (current + 1 < steps.length) {
-      /* Step 1 creates the draft (a profession is the first thing the server
-         needs); every later step patches it, so a closed tab can be resumed. */
-      saveDraft(current === 0);
-      show(current + 1, true);
-    } else {
-      confirmBooking(false);
+
+    if (currentKey === 'details') {
+      show('about', true);
+      saveDraft(false);
+      return;
     }
+    if (currentKey === 'about') {
+      /* The profession is the first thing the server needs, so the draft is
+         created on leaving this step; every later step patches it. */
+      saveDraft(!draftToken);
+      show('questions', true);
+      return;
+    }
+    confirmBooking(false);
+  }
+
+  function goBack() {
+    if (busy) return;
+    if (onQuestions() && showConfirm()) return;
+    var position = flowPosition(currentKey);
+    if (position < 0) return;
+    show(position === 0 ? 'choose' : FLOW[position - 1], true);
+    saveDraft(false);
   }
 
   /* No booking API (a static-only deploy): the external calendar is still a real
@@ -1732,7 +2070,7 @@
     }
     document.body.classList.add('is-locked');
     if (panel) panel.scrollTop = 0;
-    show(current, true);
+    show(currentKey, true);
     /* Warm Google's reCAPTCHA script while the visitor works through the
        steps, so confirming does not pay for a cold script load. */
     loadCaptcha(siteKey);
@@ -1740,12 +2078,14 @@
 
   function closeNow() {
     if (!isOpen()) return;
+    closeDropdowns();
     if (native) modal.close();
     else {
       modal.classList.remove('is-open');
       modal.removeAttribute('open');
     }
     document.body.classList.remove('is-locked');
+    if (currentKey === 'done') currentKey = 'choose';
   }
 
   /* Backing out of step 4 is where a long list of questions costs the meeting,
@@ -1757,12 +2097,12 @@
   }
 
   function onQuestions() {
-    return !!questionsPanel && steps[current] === questionsPanel;
+    return currentKey === 'questions';
   }
 
-  /* Cancel leaves the visitor on the questions; Book Meeting carries on to the
-     calendar with whatever has been answered, which is the whole point of the
-     prompt. */
+  /* Cancel leaves the visitor on the questions; Go back a step returns to the
+     previous step to change details; Book Meeting carries on with whatever
+     has been answered, which is the whole point of the prompt. */
   function showConfirm() {
     if (!confirmEl) return false;
     confirmEl.hidden = false;
@@ -1788,6 +2128,13 @@
     }
   });
 
+  /* A click anywhere else folds an open list back into its trigger. */
+  document.addEventListener('click', function (event) {
+    dropdowns.forEach(function (drop) {
+      if (drop.open && !drop.wrap.contains(event.target)) drop.close(false);
+    });
+  });
+
   modal.addEventListener('click', function (event) {
     /* A click whose target is the dialog itself landed on the backdrop. */
     if (event.target === modal) {
@@ -1795,11 +2142,23 @@
       return;
     }
 
-    /* An open disclosure closes when the click lands anywhere outside it,
-       which is what a dropdown is expected to do. */
-    Array.prototype.forEach.call(modal.querySelectorAll('details.booking-dd[open]'), function (dd) {
-      if (!dd.contains(event.target)) dd.open = false;
-    });
+    if (event.target.closest('[data-booking-start]')) {
+      advance();
+      return;
+    }
+
+    var enquiry = event.target.closest('[data-booking-enquiry]');
+    if (enquiry) {
+      event.preventDefault();
+      var contactHref = enquiry.getAttribute('href') || '/contact/';
+      closeNow();
+      if (typeof window.sialOpenContactModal === 'function') {
+        window.sialOpenContactModal();
+      } else {
+        window.location.assign(contactHref);
+      }
+      return;
+    }
 
     var retry = event.target.closest('[data-booking-retry]');
     if (retry) {
@@ -1817,49 +2176,61 @@
       moveMonth(-1);
       return;
     }
-    if (event.target.closest('[data-calendar-next]')) moveMonth(1);
+    if (event.target.closest('[data-calendar-next]')) {
+      moveMonth(1);
+      return;
+    }
+
+    var slot = event.target.closest('[data-slot]');
+    if (slot && !busy) {
+      selectedSlot = slot.getAttribute('data-slot') || '';
+      markSlot();
+      syncControls();
+      saveDraft(false);
+      if (selectedSlot) announce('Selected ' + shortSlotText());
+    }
   });
 
   modal.addEventListener('change', function (event) {
     var target = event.target;
     if (!target || !target.closest('[data-booking-form]')) return;
 
-    /* Picking a sector rebuilds the profession list; a slot only needs the row
-       it belongs to marked as chosen. */
-    if (target === sectorSel && sectorSel) fillProfessions(sectorSel.value, '');
-    if (target === sectorSel || target === professionSel) renderQuestions();
-    if (target.name === 'slot_start') markSlot(target);
-
-    if (questionsForm && questionsForm.contains(target)) {
+    if (target === professionSel) {
+      renderQuestions();
+    } else if (target.name === 'sector' && target.type === 'radio') {
+      /* Picking a sector rebuilds the profession list for it. */
+      fillProfessions(target.value, '');
+      renderQuestions();
+    } else if (target.name === 'location' && detailsForm && detailsForm.contains(target)) {
+      syncPhoneRequirement();
+    } else if (questionsForm && questionsForm.contains(target)) {
       applyExclusive(target);
       applyVisibility();
-
-      /* One answer means the dropdown has done its job, so it folds away and
-         the summary shows the choice. "Other" is the exception: the visitor
-         still has a box to type in, so the list stays open and the caret lands
-         in that box, whether the question takes one answer or several. */
-      var entry = entryFor(target.name);
-      if (entry && entry.dd) {
-        var chosen = null;
-        entry.options.forEach(function (option) {
-          if (option.input === target) chosen = option;
-        });
-        if (chosen && chosen.opt.other && target.checked && entry.other) {
-          entry.other.input.focus();
-        } else if (target.type === 'radio') {
-          entry.dd.open = false;
+      /* "Other" is the exception: the visitor still has a box to type in, so
+         the caret lands in that box as soon as the option is ticked. */
+      if (target.type === 'checkbox' && target.checked) {
+        var entry = entryFor(target.name);
+        if (entry && entry.other) {
+          var chosen = null;
+          entry.options.forEach(function (option) {
+            if (option.input === target) chosen = option;
+          });
+          if (chosen && chosen.opt.other) entry.other.input.focus();
         }
       }
     }
-    if (target.name === 'location') syncPhoneRequirement();
     saveDraft(false);
     syncControls();
   });
 
   /* Text fields only fire `input`; the debounce inside saveDraft keeps typing
-     from hammering the API, and an unchanged payload is never sent. */
+     from hammering the API, and an unchanged payload is never sent. The footer
+     button also re-checks as the visitor types, so it unfreezes immediately. */
   modal.addEventListener('input', function (event) {
-    if (event.target && event.target.closest('[data-booking-form]')) saveDraft(false);
+    if (event.target && event.target.closest('[data-booking-form]')) {
+      saveDraft(false);
+      syncControls();
+    }
   });
 
   modal.addEventListener('submit', function (event) {
@@ -1868,14 +2239,8 @@
     advance();
   });
 
-  if (backBtn) {
-    backBtn.addEventListener('click', function () {
-      if (busy) return;
-      if (onQuestions() && showConfirm()) return;
-      show(current - 1, true);
-      saveDraft(false);
-    });
-  }
+  if (nextBtn) nextBtn.addEventListener('click', advance);
+  if (backBtn) backBtn.addEventListener('click', goBack);
 
   if (confirmBook) {
     confirmBook.addEventListener('click', function () {
@@ -1886,6 +2251,19 @@
 
   if (confirmCancel) {
     confirmCancel.addEventListener('click', hideConfirm);
+  }
+
+  /* The way back the questions step otherwise lacks: step to the previous
+     panel with every answer and the chosen slot still in place. */
+  if (confirmBack) {
+    confirmBack.addEventListener('click', function () {
+      hideConfirm();
+      var position = flowPosition(currentKey);
+      if (position > 0) {
+        show(FLOW[position - 1], true);
+        saveDraft(false);
+      }
+    });
   }
 
   /* "Close form" is the plain way out of the wizard: nothing kept, nothing
@@ -1905,7 +2283,11 @@
   }
 
   modal.addEventListener('close', function () {
-    document.body.classList.remove('is-locked');
+    /* The contact popup can be opened as this dialog closes (Send an enquiry),
+       so only unlock the page when no dialog is still open. */
+    if (!document.querySelector('dialog[open]')) {
+      document.body.classList.remove('is-locked');
+    }
     /* Hand focus back to the button that opened the dialog, which is what a
        keyboard user expects after dismissing a modal. */
     if (lastFocus && typeof lastFocus.focus === 'function') {
@@ -1913,20 +2295,15 @@
     }
   });
 
-  /* Escape folds the prompt first, then an open dropdown, and only then asks its
-     question, so one key never skips two steps and the answers are never lost by
+  /* Escape closes the confirmation prompt first, and only then asks its
+     question, so one key never skips two steps and answers are never lost by
      accident. */
   modal.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
     if (confirmEl && !confirmEl.hidden) {
       hideConfirm();
       event.preventDefault();
-      return;
     }
-    var open = modal.querySelector('details.booking-dd[open]');
-    if (!open) return;
-    open.open = false;
-    event.preventDefault();
   });
 
   /* A native dialog closes itself on Escape through this event; intercepting it
@@ -1944,9 +2321,12 @@
   });
 
   /* A page can pre-select the sector (see booking.json page_defaults) without
-     the visitor touching anything, so the dropdowns and the footer have to start
-     in the right state. The calendar waits until its step is opened. */
+     the visitor touching anything, so the sector tiles, profession dropdown and
+     questions have to start in the right state. The calendar waits until its
+     step is opened. */
+  if (professionSel) enhanceSelect(professionSel);
   initProfessions();
+  renderQuestions();
   syncPhoneRequirement();
   syncControls();
 
@@ -1954,8 +2334,8 @@
      never has to remember that a half-finished booking exists. */
   resumeDraft();
 
-  /* /book-a-call/ opens the wizard over its own hero so the visitor starts at
-     step 1 without a second click; every other page waits for a CTA. */
+  /* /book-a-call/ opens the wizard over its own hero; every other page waits
+     for a CTA. */
   if (autoOpen) {
     window.setTimeout(function () { open(); }, 0);
   }

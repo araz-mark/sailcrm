@@ -813,16 +813,25 @@ form[aria-busy="true"] [type="submit"]{opacity:.7;cursor:progress}
   .proof__items{flex-wrap:wrap;row-gap:14px}
 }
 
-/* Home proof strip: the Medics Money credential is the same review badge the
-   footer carries (logo, approved mark, gold stars and 33 reviews) rather than
-   another line of star text. The supplied PNG is a screenshot matted on the
-   footer navy, so the stored asset has that matte lifted to white and the card
-   padding trimmed; the height makes the badge the most prominent mark in the
-   row while keeping "33 Reviews" readable beside the award and Google items. */
+/* Home proof strip: the Medics Money credential mirrors the footer widget
+   (logo, approved mark, gold stars and live review count) instead of a baked
+   screenshot, so the count updates whenever Medics Money updates it. The
+   static PNG in the markup is kept as the pre-widget/no-JS fallback. The
+   remote widget sets its own 120px/80px image widths and 12px caption; these
+   descendant rules scale it to the badge height the row was designed around. */
 .proof__item--mm{flex:none}
-.proof__item--mm img{display:block;width:auto;height:110px}
+.proof__item--mm .proof__mm{display:block}
+.proof__item--mm .proof__mm a{display:block;line-height:1.2}
+.proof__item--mm .proof__mm-fallback img{display:block;width:auto;height:110px}
+.proof__item--mm .mmedic-review-widget{display:block;color:var(--ink);font-weight:600;text-decoration:none}
+.proof__item--mm .mmedic-review-widget>div>img{width:148px;height:auto}
+.proof__item--mm .mmedic-ratings{font-size:14px;line-height:1.2}
+.proof__item--mm .mmedic-ratings img{width:96px;height:auto}
 @media (max-width:640px){
-  .proof__item--mm img{height:92px}
+  .proof__item--mm .proof__mm-fallback img{height:92px}
+  .proof__item--mm .mmedic-review-widget>div>img{width:124px}
+  .proof__item--mm .mmedic-ratings img{width:80px}
+  .proof__item--mm .mmedic-ratings{font-size:12.5px}
 }
 
 /* Home section intros: the sentence that sits under a section heading (Who we
@@ -929,189 +938,230 @@ p.section-intro{margin-top:28px;font-size:16.5px;line-height:1.75}
 .legal-body h3+p{margin-top:10px}
 
 /* Booking wizard ------------------------------------------------------------- */
-/* One modal for the "Discuss your query" call to actions. Step 1 is two native
-   dropdowns - the sector, then the professions inside it - because a wall of 21
-   pills reads as a long form and buries the one choice the visitor came to make.
+/* One dialog for the "Discuss your query" call to actions. It is a two-column
+   layout: a navy rail (brand, live step tracker, phone number) and the working
+   area on the right. Every class is namespaced .bc-* so the widget's generic
+   names cannot collide with the page's own styles.
 
-   There is no step counter on purpose: the wizard asks its questions without
-   announcing how many are left, so it never feels longer than it is.
-
-   The shell reuses .profile-modal for the overlay, .profile-modal__close for the
-   close button and .field for the controls, so it reads as the same design
-   language as /contact/ rather than as a bolted-on widget. */
-.booking-modal{width:min(520px,calc(100vw - 24px));max-width:520px;max-height:calc(100vh - 24px)}
-.booking-modal .profile-modal__panel{display:flex;flex-direction:column;max-height:calc(100vh - 24px);overflow:hidden;padding:30px 30px 22px}
-
-.booking-modal__eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--teal-dark);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.booking-modal__dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(56,194,203,.22)}
-.booking-modal__title{margin-top:12px;padding-right:46px;color:var(--ink);font-family:var(--font-display);font-size:25px;font-weight:600;line-height:1.15;letter-spacing:-.02em}
-.booking-modal__note{margin-top:7px;color:var(--muted);font-size:14px;line-height:1.5}
-
-.booking-modal__body{flex:1 1 auto;min-height:0;margin-top:18px;overflow-y:auto;overscroll-behavior:contain}
-.booking-step[hidden]{display:none}
-.booking-fields{display:grid;gap:15px}
-/* .field is the site's own form control; these only tighten it for a modal
-   (12.5px label, 52px control) and leave every other form on the site alone. */
-.booking-modal .field{gap:7px;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.4}
-.booking-modal .field select{min-height:52px;padding:0 14px;color:var(--ink);font-size:16px;font-weight:500;cursor:pointer}
-.booking-modal .field select:disabled{background:var(--mist);color:var(--muted);cursor:default}
-
-.booking-modal__foot{display:flex;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line-soft)}
-/* The action keeps its own width and sits at the end of the row, so a short
-   label like "Book Meeting" never becomes a full-width bar. */
-.booking-modal__next{flex:0 0 auto;margin-left:auto;min-height:50px}
-.booking-modal__back{min-height:50px}
-/* .btn sets display:inline-flex as an author rule, which beats the user-agent
-   [hidden] rule, so hiding the Back button on step 1 needs to be stated here. */
-.booking-modal__back[hidden]{display:none}
-.booking-modal__next[disabled]{cursor:default;opacity:.55}
-.booking-modal__next[hidden]{display:none}
-.booking-modal__fine{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.5}
-.booking-modal__fine a{color:var(--ink);text-decoration:underline}
-/* A failed confirm explains itself beside the button that failed, and the
-   availability error offers the phone number and the external calendar, so a
-   diary we cannot read is never a dead end. */
-.booking-modal__error{margin-top:12px;color:#a32020;font-size:12.5px;font-weight:600;line-height:1.5}
-.booking-modal__error a{color:inherit;text-decoration:underline}
-.booking-slots__empty a{color:var(--ink);text-decoration:underline}
-/* "Try again" sits in the same dashed box as those two links, so it is worn
-   like a link rather than left looking like a browser default button. */
-.booking-slots__retry{padding:0;border:0;background:0 0;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
-.booking-slots__retry:focus-visible{outline:2px solid var(--teal-dark);outline-offset:2px}
-/* The hint under the phone field: a smaller, lighter line than its label. */
-.field__hint{color:var(--muted);font-size:11.5px;font-weight:500;line-height:1.4}
-
-/* Step 2: date and time ---------------------------------------------------- */
-/* Two columns while there is room for them - month grid on the left, the times
-   for the chosen day scrolling on the right - and one column on a phone. The
-   modal widens only for this step; step 1 stays a narrow form. */
-.booking-modal.is-wide{width:min(780px,calc(100vw - 24px));max-width:780px}
-.booking-datetime{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-
-.booking-calendar__bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.booking-calendar__month{margin:0;color:var(--ink);font-family:var(--font-display);font-size:15px;font-weight:600;letter-spacing:-.01em}
-.booking-calendar__nav{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:0 0;color:var(--ink);cursor:pointer;transition:background-color .16s var(--ease),opacity .16s var(--ease)}
-.booking-calendar__nav:hover:not(:disabled){background:var(--mist)}
-.booking-calendar__nav:disabled{opacity:.25;cursor:default}
-.booking-calendar__nav:focus-visible{outline:2px solid var(--teal-dark);outline-offset:2px}
-
-.booking-calendar__week,.booking-calendar__grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.booking-calendar__week{margin-top:16px}
-.booking-calendar__week span{color:var(--muted);font-size:11px;font-weight:600;text-align:center}
-.booking-calendar__grid{margin-top:6px}
-
-/* Days with a free slot carry the tint; days without one stay plain text, so the
-   grid reads as "these are bookable, those are not" without a second legend. */
-.booking-day{position:relative;display:inline-flex;align-items:center;justify-content:center;aspect-ratio:1;min-height:34px;padding:0;border:0;border-radius:50%;background:0 0;color:var(--ink);font:inherit;font-size:13.5px;font-weight:500;cursor:default;transition:background-color .16s var(--ease),color .16s var(--ease)}
-.booking-day.is-open{background:rgba(11,122,133,.09);cursor:pointer}
-.booking-day.is-open:hover{background:rgba(11,122,133,.18)}
-.booking-day.is-selected{background:var(--ink);color:var(--surface);font-weight:600}
-.booking-day:disabled{color:var(--muted);opacity:.5}
-.booking-day:focus-visible{outline:2px solid var(--teal-dark);outline-offset:2px}
-.booking-day.is-today::after{content:"";position:absolute;left:50%;bottom:5px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:currentColor}
-
-.booking-calendar__zone{display:flex;align-items:center;gap:7px;margin-top:20px;color:var(--muted);font-size:12.5px;font-weight:500;line-height:1.4}
-.booking-calendar__zone svg{flex:none;color:var(--ink)}
-.booking-calendar__clock{color:var(--ink);font-weight:600}
-
-.booking-slots__day{margin:0 0 10px;color:var(--ink);font-size:13.5px;font-weight:600}
-.booking-slots__list{display:grid;gap:8px;max-height:356px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
-.booking-slots__empty{margin:0;padding:18px 14px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:13px;line-height:1.5;text-align:center}
-
-/* A slot is a chip until it is picked; picking one splits the row into the
-   chosen time and the Next button, the shape the calendar we are replacing
-   already uses, so the step behaves the way visitors expect. */
-.booking-slot{display:flex;align-items:stretch;gap:8px}
-.booking-slot__label{flex:1 1 0;display:block;min-width:0}
-.booking-slot input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.booking-slot__pick{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:0 12px;border:1px solid rgba(0,35,82,.18);border-radius:9px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;transition:border-color .16s var(--ease),background-color .16s var(--ease)}
-.booking-slot__pick:hover{border-color:var(--teal-dark);background:rgba(56,194,203,.08)}
-.booking-slot input:focus-visible+.booking-slot__pick{outline:2px solid var(--teal-dark);outline-offset:2px}
-.booking-slot.is-selected .booking-slot__pick{border-color:var(--ink);background:var(--ink);color:var(--surface);cursor:default}
-.booking-slot__next{display:none;flex:0 0 auto;min-height:46px;padding:0 22px;border:0;border-radius:9px;background:var(--teal);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.booking-slot__next:hover{background:#2fb2bb}
-.booking-slot__next:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.booking-slot.is-selected .booking-slot__next{display:inline-flex;align-items:center;justify-content:center}
-
-/* Step 3: the appointment on the left, the details form on the right. */
-.booking-details{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:26px}
-.booking-host{padding-right:26px;border-right:1px solid var(--line-soft)}
-.booking-host__logo{display:block;width:104px;height:auto;margin:0 0 20px}
-.booking-host__photo{display:block;width:58px;height:58px;border:1px solid var(--line);border-radius:50%;object-fit:cover;object-position:50% 18%}
-.booking-host__name{margin:10px 0 0;color:var(--muted);font-size:12.5px;font-weight:600}
-.booking-host__role{margin:1px 0 0;color:var(--muted);font-size:11.5px;font-weight:500}
-.booking-host__event{margin:8px 0 0;color:var(--ink);font-family:var(--font-display);font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
-.booking-host__facts{display:grid;gap:9px;margin:18px 0 0;padding:0;list-style:none}
-.booking-host__facts li{display:flex;align-items:flex-start;gap:8px;color:var(--ink);font-size:12.5px;font-weight:500;line-height:1.45}
-.booking-host__facts svg{flex:none;margin-top:2px;color:var(--muted)}
-.booking-host__note{margin:16px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6}
-
-.booking-detail{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
-.booking-detail__fields{display:grid;gap:14px;width:100%}
-.booking-detail .field input{min-height:46px;padding:0 14px;font-size:15px}
-.booking-modal .field textarea{min-height:88px;padding:10px 14px;color:var(--ink);font-size:15px;font-weight:400;resize:vertical}
-
-.booking-choices{display:grid;gap:8px;margin:0;padding:0;border:0}
-.booking-choices__legend{padding:0;margin-bottom:2px;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.4}
-.booking-choice{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid rgba(0,35,82,.18);border-radius:9px;background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:500;cursor:pointer;transition:border-color .16s var(--ease),background-color .16s var(--ease)}
-.booking-choice:hover{border-color:var(--teal-dark);background:rgba(56,194,203,.07)}
-.booking-choice input{flex:none;width:15px;height:15px;margin:0;border:1px solid rgba(0,35,82,.35);border-radius:50%;background:var(--surface);appearance:none;-webkit-appearance:none;cursor:pointer;transition:box-shadow .16s var(--ease),border-color .16s var(--ease)}
-.booking-choice input:checked{border-color:var(--ink);box-shadow:inset 0 0 0 4px var(--ink)}
-.booking-choice input:focus-visible{outline:2px solid var(--teal-dark);outline-offset:2px}
-.booking-choice svg{flex:none;color:var(--muted)}
-.booking-choice:has(input:checked){border-color:var(--ink);background:rgba(11,122,133,.07)}
-.booking-detail__next{min-height:48px;padding:0 28px}
-
-/* Step 4 — the qualification questions. One compact scrolling stack rather than
-   a screen per question: every question is a numbered line whose answers sit
-   collapsed in a dropdown, so the step reads as a short checklist instead of a
-   wall of chips. Text answers run full width, and a conditional follow-up or
-   note appears directly under the control that asked for it. */
-.booking-questions{display:grid;gap:14px}
-.booking-questions__list{display:grid;gap:24px}
-.booking-questions__intro{margin:0;color:var(--muted);font-size:12.5px;line-height:1.55}
-.booking-questions__heading{margin:2px 0 0;padding-top:14px;border-top:1px solid var(--line-soft);color:var(--teal-dark);font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
-.booking-q{margin:0;padding:0;border:0;min-width:0}
-.booking-q[hidden]{display:none}
-.booking-q__label{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;padding:0;color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.35}
-.booking-q__text{min-width:0}
-.booking-q__num{display:inline-block;min-width:16px;height:16px;margin-right:6px;padding:0 5px;border-radius:var(--pill);background:var(--mist);color:var(--muted);font-size:10px;font-weight:700;line-height:16px;text-align:center;vertical-align:1px}
-.booking-q__num:empty{display:none}
-.booking-q__help{margin:5px 0 0;color:var(--muted);font-size:11.5px;line-height:1.5}
-
-/* The dropdown: a <details> disclosure so it works without JavaScript, with the
-   current answer (or how many answers) repeated in its summary. */
-.booking-dd{margin-top:8px}
-.booking-dd>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:0 12px;border:1px solid #d5dae0;border-radius:8px;background:var(--surface);color:var(--muted);font-size:13.5px;line-height:1.35;cursor:pointer;transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
-.booking-dd>summary::-webkit-details-marker{display:none}
-.booking-dd>summary:hover{border-color:var(--teal-dark)}
-.booking-dd[open]>summary{border-color:var(--teal-dark);box-shadow:0 0 0 3px rgba(56,194,203,.16)}
-.booking-dd.is-filled>summary{color:var(--muted);font-weight:400}
-.booking-dd__value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.booking-dd__chevron{flex:none;width:8px;height:8px;margin-top:-4px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg);transition:transform .18s var(--ease)}
-.booking-dd[open] .booking-dd__chevron{margin-top:2px;transform:rotate(-135deg)}
-.booking-dd__panel{display:grid;gap:1px;max-height:264px;margin-top:6px;padding:5px;overflow:auto;border:1px solid rgba(0,35,82,.12);border-radius:10px;background:var(--surface);box-shadow:0 10px 24px rgba(0,35,82,.07)}
-.booking-opt{display:flex;align-items:flex-start;gap:9px;padding:8px;border-radius:7px;color:var(--muted);font-size:12.5px;font-weight:400;line-height:1.4;cursor:pointer;transition:background-color .14s var(--ease),color .14s var(--ease)}
-.booking-opt[hidden]{display:none}
-.booking-opt:hover{background:var(--mist)}
-.booking-opt input{flex:none;width:14px;height:14px;margin:1px 0 0;accent-color:var(--teal-dark);cursor:pointer}
-.booking-opt input:focus-visible{outline:2px solid var(--teal-dark);outline-offset:2px}
-.booking-opt:has(input:checked){background:rgba(11,122,133,.1);color:var(--body)}
-.booking-q__input{display:block;width:100%;min-height:42px;margin-top:9px;padding:0 12px;border:1px solid #d5dae0;border-radius:8px;background:var(--surface);color:var(--body);font:inherit;font-size:14px}
-.booking-q__area{display:block;width:100%;min-height:84px;margin-top:9px;padding:10px 12px;border:1px solid #d5dae0;border-radius:8px;background:var(--surface);color:var(--body);font:inherit;font-size:14px;line-height:1.5;resize:vertical}
-.booking-q__input:focus-visible,.booking-q__area:focus-visible{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
-.booking-q__other{margin-top:4px;padding:0 8px 4px 31px}
-.booking-q__other[hidden]{display:none}
-.booking-q__other .booking-q__input{margin-top:0}
-.booking-q__notes{display:grid;gap:8px;margin-top:9px}
-.booking-q__notes:empty{display:none}
-.booking-q__note{margin:0;padding:10px 12px;border-left:3px solid var(--teal);border-radius:0 8px 8px 0;background:var(--mist);color:var(--ink);font-size:12px;line-height:1.55}
-.booking-q__quote{justify-self:start;min-height:38px;padding:0 16px}
+   The shell reuses .profile-modal for the overlay and ::backdrop; .bc-modal
+   then sets this wizard's own width, height and grid. */
+.bc-modal{width:min(1100px,calc(100vw - 32px));max-width:1100px;max-height:none}
+.bc-modal .profile-modal__panel{display:grid;grid-template-columns:330px minmax(0,1fr);width:100%;height:min(800px,calc(100vh - 40px));max-height:calc(100vh - 40px);overflow:hidden;padding:0;border-radius:28px;background:var(--surface)}
+.bc-modal [hidden]{display:none!important}
 
 /* Browsers without <dialog>.showModal() fall back to the open attribute, which
    is a plain in-flow box: this makes it the same centred overlay. */
-.booking-modal.is-open{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;width:100%;max-width:none;max-height:none;margin:0;padding:16px;background:rgba(0,25,61,.62)}
-.booking-modal.is-open .profile-modal__panel{max-height:calc(100vh - 32px)}
+.bc-modal.is-open{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;width:100%;max-width:none;max-height:none;margin:0;padding:0;background:rgba(0,25,61,.62)}
+.bc-modal.is-open .profile-modal__panel{height:min(800px,calc(100vh - 32px));max-height:calc(100vh - 32px)}
+
+.bc-side{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:40px 34px 32px;background:var(--ink);color:#fff}
+.bc-side__tri{position:absolute;right:-60px;bottom:-60px;color:var(--teal);pointer-events:none}
+.bc-side__eb{margin:0 0 10px;color:var(--teal);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.bc-side__title{margin:0;color:#fff;font-family:var(--font-display);font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.02em}
+.bc-side__p{margin:8px 0 0;color:rgba(255,255,255,.75);font-size:15px;line-height:1.5}
+.bc-side__len{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:18px;padding:6px 14px;border-radius:999px;background:var(--teal-soft);color:var(--ink);font-size:13.5px;font-weight:600;white-space:nowrap}
+.bc-steps{position:relative;display:flex;flex-direction:column;margin:30px 0 0;padding:0;list-style:none}
+.bc-step{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding-bottom:22px}
+.bc-step__line{position:absolute;left:19px;top:42px;bottom:2px;width:2px;background:rgba(255,255,255,.18)}
+.bc-step--last .bc-step__line{display:none}
+.bc-step.is-done .bc-step__line{background:var(--teal)}
+.bc-step__num{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:2px solid rgba(255,255,255,.3);border-radius:50%;background:var(--ink);color:rgba(255,255,255,.7);font-family:var(--font-display);font-size:15px;font-weight:600}
+.bc-step.is-current .bc-step__num{border-color:var(--teal);background:var(--teal);color:var(--ink)}
+.bc-step.is-done .bc-step__num{border-color:#fff;background:#fff;color:var(--ink)}
+.bc-step__body{display:block;min-width:0}
+.bc-step__t{display:block;padding-top:2px;color:rgba(255,255,255,.7);font-family:var(--font-display);font-size:16px;font-weight:600;line-height:1.3}
+.bc-step.is-current .bc-step__t,.bc-step.is-done .bc-step__t{color:#fff}
+.bc-step__u{display:block;margin-top:3px;color:rgba(255,255,255,.55);font-size:13px;line-height:1.45}
+.bc-step__val{display:block;margin-top:3px;color:var(--teal);font-size:13px;font-weight:600;line-height:1.45}
+.bc-side__foot{position:relative;margin:auto 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.75);font-size:14px;line-height:1.5}
+.bc-side__foot a{color:#fff;font-weight:600;text-decoration:none}
+.bc-side__foot a:hover{text-decoration:underline}
+
+.bc-main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+.bc-close{position:absolute;top:24px;right:24px;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .16s var(--ease),color .16s var(--ease)}
+.bc-close:hover{border-color:var(--ink);color:var(--teal-dark)}
+.bc-head{padding:36px 48px 0}
+.bc-eyebrow{margin:0 0 8px;color:var(--teal-dark);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.bc-title{margin:0;padding-right:56px;color:var(--ink);font-family:var(--font-display);font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+.bc-intro{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.55}
+.bc-bars{display:flex;gap:6px;margin-top:20px}
+.bc-bars i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.bc-bars i.on{background:var(--teal)}
+.bc-body{flex:1 1 auto;min-height:0;padding:26px 48px 28px;overflow-y:auto;overscroll-behavior:contain}
+.bc-error{margin:0;padding:12px 48px 0;color:#a32020;font-size:12.5px;font-weight:600;line-height:1.5}
+.bc-error a{color:inherit;text-decoration:underline}
+.bc-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 48px;border-top:1px solid var(--line);background:var(--surface)}
+.bc-link{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font-family:var(--font-display);font-size:15px;font-weight:600;cursor:pointer}
+.bc-link:hover{text-decoration:underline}
+.bc-hint{color:var(--muted);font-size:13.5px}
+.bc-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:2px solid transparent;border-radius:999px;font-family:var(--font-display);font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .16s var(--ease),opacity .16s var(--ease)}
+.bc-btn--ink{background:var(--ink);color:#fff}
+.bc-btn--ink:hover{background:#003676}
+.bc-btn[disabled]{opacity:.35;cursor:not-allowed}
+.bc-fine{margin:0;padding:0 48px 16px;color:var(--muted);font-size:11.5px;line-height:1.5}
+.bc-fine a{color:var(--ink);text-decoration:underline}
+.bc-modal :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.bc-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Welcome: the three ways in. */
+.bc-choose{display:grid;gap:16px}
+.bc-card{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;width:100%;min-height:104px;padding:20px 22px 20px 24px;border:2px solid #d6e2ea;border-radius:24px;background:var(--surface);color:var(--ink);font-family:var(--font-display);text-align:left;text-decoration:none;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.bc-card:hover{border-color:var(--ink);box-shadow:0 14px 30px -18px rgba(0,25,61,.45);transform:translateY(-1px)}
+.bc-card__ic{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;background:var(--teal-soft);color:var(--ink)}
+.bc-card__body{min-width:0}
+.bc-card h3{margin:0;color:inherit;font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.bc-card p{margin:4px 0 0;color:var(--muted);font-size:15.5px;line-height:1.5}
+.bc-card--pri{min-height:120px;border-color:var(--ink);background:var(--ink);box-shadow:0 18px 36px -20px rgba(0,25,61,.7)}
+.bc-card--pri h3{color:#fff;font-size:25px}
+.bc-card--pri p{color:rgba(255,255,255,.75)}
+.bc-card--pri .bc-card__ic{background:rgba(56,194,203,.16);color:var(--teal)}
+.bc-card--pri:hover{border-color:#003676;background:#003676}
+.bc-card--off{background:#f9fafb;cursor:default}
+.bc-card--off:hover{border-color:#d6e2ea;box-shadow:none;transform:none}
+.bc-card--off h3,.bc-card--off .bc-card__ic{opacity:.7}
+.bc-card__go{display:flex;align-items:center;justify-content:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .15s}
+.bc-card:hover .bc-card__go{transform:translateX(4px)}
+.bc-card--pri .bc-card__go{width:58px;height:58px;background:var(--teal);color:var(--ink)}
+.bc-card--off:hover .bc-card__go{transform:none}
+.bc-tag{padding:5px 12px;border-radius:999px;background:var(--mist);color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+
+/* Fields, format cards and sector tiles. */
+.bc-qt{margin:0 0 4px;color:var(--ink);font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1.35}
+.bc-qs{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.bc-gap{margin-top:24px}
+.bc-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bc-fld{display:flex;flex-direction:column;gap:7px;min-width:0}
+.bc-fld label{color:var(--ink);font-size:14px;font-weight:600;line-height:1.4}
+.bc-input,.bc-area,.bc-select{width:100%;min-height:50px;padding:12px 16px;border:1.5px solid #d6e2ea;border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:15.5px;line-height:1.4}
+.bc-input:focus-visible,.bc-area:focus-visible,.bc-select:focus-visible{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.bc-area{min-height:96px;resize:vertical}
+.bc-select{max-width:520px;padding-right:48px;-webkit-appearance:none;appearance:none;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23002352' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+.bc-select:hover{border-color:var(--teal)}
+.bc-req{color:var(--teal-dark)}
+/* Custom select: the native popup cannot be styled, so booking.js pairs every
+   .bc-select with a listbox that matches the fields and cards around it. */
+.bc-drop{position:relative;width:100%;max-width:520px}
+.bc-drop>.bc-select{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
+.bc-drop__btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:12px 16px;border:1.5px solid #d6e2ea;border-radius:14px;background:var(--surface);color:var(--ink);font-family:var(--font-display);font-size:15.5px;font-weight:500;line-height:1.4;text-align:left;cursor:pointer;transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
+.bc-drop__btn:hover:not(:disabled){border-color:var(--teal)}
+.bc-drop__btn:focus-visible,.bc-drop.is-open .bc-drop__btn{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.bc-drop.is-disabled .bc-drop__btn{background:var(--mist);color:var(--muted);cursor:default}
+.bc-drop__label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-drop__label.is-placeholder{color:var(--muted)}
+.bc-drop__arw{flex:none;color:var(--ink);transition:transform .18s var(--ease)}
+.bc-drop.is-open .bc-drop__arw{transform:rotate(180deg)}
+.bc-drop.is-disabled .bc-drop__arw{opacity:.4}
+.bc-drop__menu{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 8px);display:flex;flex-direction:column;gap:2px;max-height:290px;padding:8px;overflow-y:auto;overscroll-behavior:contain;border:1.5px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 22px 48px -18px rgba(0,25,61,.38),0 4px 12px rgba(0,25,61,.06);scrollbar-width:thin;scrollbar-color:#d6e2ea transparent;animation:bcDropIn .14s var(--ease)}
+.bc-drop.is-up .bc-drop__menu{top:auto;bottom:calc(100% + 8px)}
+.bc-drop__menu::-webkit-scrollbar{width:8px}
+.bc-drop__menu::-webkit-scrollbar-track{background:transparent}
+.bc-drop__menu::-webkit-scrollbar-thumb{border-radius:999px;background:#d6e2ea}
+.bc-drop__menu[hidden]{display:none}
+@keyframes bcDropIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.bc-drop__opt{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;width:100%;min-height:44px;padding:10px 14px;border:0;border-radius:11px;background:transparent;color:var(--ink);font-family:var(--font-display);font-size:15px;font-weight:500;line-height:1.35;text-align:left;cursor:pointer;transition:background-color .12s var(--ease)}
+.bc-drop__opt:hover,.bc-drop__opt:focus{outline:none;background:var(--mist)}
+.bc-drop__opt--ph{color:var(--muted);font-weight:400}
+.bc-drop__opt.bc-drop__opt--ph[aria-selected="true"]{background:transparent;font-weight:400}
+.bc-drop__opt--ph .bc-drop__tick{display:none}
+.bc-drop__opt[aria-selected="true"]{background:#f4fbfc;font-weight:600}
+.bc-drop__opt[aria-selected="true"]:hover,.bc-drop__opt[aria-selected="true"]:focus{background:#e8f7f9}
+.bc-drop__opt-label{min-width:0}
+.bc-drop__tick{display:inline-flex;flex:none;align-items:center;justify-content:center;color:var(--teal-dark);opacity:0;transition:opacity .12s var(--ease)}
+.bc-drop__opt[aria-selected="true"] .bc-drop__tick{opacity:1}
+.bc-phone{margin-top:20px;max-width:380px}
+.bc-fmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.bc-fm{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 18px;border:1.5px solid #d6e2ea;border-radius:18px;background:var(--surface);color:var(--ink);font-family:var(--font-display);cursor:pointer;transition:border-color .16s var(--ease),box-shadow .16s var(--ease),background-color .16s var(--ease)}
+.bc-fm:hover{border-color:var(--teal)}
+.bc-fm:has(input:checked){border-color:var(--ink);background:#f4fbfc;box-shadow:inset 0 0 0 1px var(--ink)}
+.bc-fm:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.bc-fm b{font-size:15.5px;font-weight:600}
+.bc-fm__s{color:var(--muted);font-family:var(--font-display);font-size:13px;line-height:1.4}
+.bc-fm__ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--teal-soft);color:var(--ink)}
+.bc-fm:has(input:checked) .bc-fm__ic{background:var(--ink);color:var(--teal)}
+.bc-sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bc-st{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px 16px;border:1.5px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);font-family:var(--font-display);font-size:15px;font-weight:600;line-height:1.3;text-align:center;cursor:pointer;transition:border-color .16s var(--ease),box-shadow .16s var(--ease),background-color .16s var(--ease)}
+.bc-st:hover{border-color:var(--teal)}
+.bc-st:has(input:checked){border-color:var(--ink);background:#f4fbfc;box-shadow:inset 0 0 0 1px var(--ink)}
+.bc-st:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.bc-st__ill{position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--teal-soft);color:var(--ink)}
+.bc-st__ill::after{content:"";position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:var(--teal);opacity:.5}
+.bc-st:has(input:checked) .bc-st__ill{background:var(--ink);color:var(--teal)}
+.bc-blk{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+
+/* Step 1: date and time ----------------------------------------------------- */
+/* The month grid sits on the left and the times for the chosen day scroll on
+   the right; both are built by booking.js from the diary's live availability.
+   Days with a free slot carry the tint, bare days stay plain text, and the
+   selected day or slot turns navy. */
+.bc-cal{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px;align-items:start}
+.bc-cal__left,.bc-cal__right{min-width:0}
+.bc-cal__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.bc-cal__bar b{color:var(--ink);font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:-.01em}
+.bc-cal__navs{display:inline-flex;gap:6px}
+.bc-arw{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .16s var(--ease),opacity .16s var(--ease)}
+.bc-arw:hover:not(:disabled){border-color:var(--teal)}
+.bc-arw:disabled{opacity:.3;cursor:default}
+.bc-week,.bc-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.bc-week span{padding-bottom:4px;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.bc-day{position:relative;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0;border:0;border-radius:14px;background:transparent;color:#9aa6b6;font-family:var(--font-display);font-size:15px;font-weight:500;cursor:default;transition:background-color .16s var(--ease),color .16s var(--ease),box-shadow .16s var(--ease)}
+.bc-day.is-blank{visibility:hidden}
+.bc-day.is-open{background:#eef7fa;color:var(--ink);font-weight:600;cursor:pointer}
+.bc-day.is-open:hover{box-shadow:inset 0 0 0 1.5px var(--teal)}
+.bc-day.is-selected{background:var(--ink);color:#fff}
+.bc-day.is-today::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+.bc-zone{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.4}
+.bc-zone svg{flex:none;color:var(--ink)}
+.bc-zone__clock{color:var(--ink);font-weight:600}
+.bc-slotday{margin:0 0 12px;color:var(--ink);font-family:var(--font-display);font-size:14.5px;font-weight:600;line-height:1.35}
+.bc-slots{display:flex;flex-direction:column;gap:10px;max-height:336px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+.bc-slot{min-height:48px;padding:0 12px;border:1.5px solid #d6e2ea;border-radius:14px;background:var(--surface);color:var(--ink);font-family:var(--font-display);font-size:15px;font-weight:600;cursor:pointer;transition:border-color .16s var(--ease),background-color .16s var(--ease),color .16s var(--ease)}
+.bc-slot:hover{border-color:var(--teal)}
+.bc-slot.is-selected{border-color:var(--ink);background:var(--ink);color:#fff}
+.bc-slots__empty{margin:0;padding:18px 14px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13.5px;line-height:1.55;text-align:center}
+.bc-slots__empty a{color:var(--ink);font-weight:600;text-decoration:underline}
+.bc-slots__retry{margin-left:4px;padding:0;border:0;background:none;color:var(--teal-dark);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+
+/* Step 4: the qualification questions --------------------------------------- */
+/* Generated from booking_form.json: universal questions plus the chosen
+   profession's section. Multi-answer options are checkbox buttons that carry
+   their own tick, singles are selects, and a note or other-field follows the
+   control that asked for it. */
+.bc-recap{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.bc-recap span{padding:6px 14px;border-radius:999px;background:var(--mist);color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.4}
+.bc-qlist{display:grid;gap:24px}
+.bc-qintro{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.bc-qheading{margin:2px 0 -8px;padding-top:18px;border-top:1px solid var(--line);color:var(--teal-dark);font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.bc-q{margin:0;padding:0;border:0;min-width:0}
+.bc-q[hidden]{display:none}
+.bc-q .bc-qt{display:block;padding:0;margin:0 0 6px;color:var(--ink);font-family:var(--font-display);font-size:15.5px;font-weight:600;line-height:1.4}
+.bc-q .bc-qs{margin:0 0 10px}
+.bc-qn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:var(--teal-soft);color:var(--ink);font-size:12.5px;font-weight:700;line-height:1;vertical-align:1px}
+.bc-qn:empty{display:none}
+.bc-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bc-op{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 16px;border:1.5px solid #d6e2ea;border-radius:14px;background:var(--surface);color:var(--ink);font-family:var(--font-display);font-size:15px;font-weight:500;line-height:1.35;text-align:left;cursor:pointer;transition:border-color .16s var(--ease),background-color .16s var(--ease)}
+.bc-op[hidden]{display:none}
+.bc-op:hover{border-color:var(--teal)}
+.bc-op:has(input:checked){border-color:var(--ink);background:#f4fbfc;font-weight:600}
+.bc-op:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.bc-op__t{min-width:0}
+.bc-ck{display:flex;flex:none;align-items:center;justify-content:center;width:22px;height:22px;margin-left:auto;border:1.5px solid #c3ced9;border-radius:6px;color:transparent;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.bc-op:has(input:checked) .bc-ck{border-color:var(--ink);background:var(--ink);color:#fff}
+.bc-q__other{margin-top:10px;max-width:420px}
+.bc-q__notes{display:grid;gap:8px;margin-top:10px}
+.bc-q__notes:empty{display:none}
+.bc-qnote{margin:0;padding:10px 14px;border-left:3px solid var(--teal);border-radius:0 12px 12px 0;background:var(--mist);color:var(--ink);font-size:13px;line-height:1.55}
+.bc-q__quote{justify-self:start;align-self:flex-start;display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);font-family:var(--font-display);font-size:13.5px;font-weight:600;text-decoration:none}
+.bc-q__quote:hover{border-color:var(--teal-dark);color:var(--teal-dark)}
+
+/* Fallback confirmation shown only when sessionStorage refused the record the
+   thank-you page reads, so the booking exists but cannot be handed over. */
+.bc-done{display:flex;flex-direction:column;align-items:center;padding-top:8px;text-align:center}
+.bc-done__c{display:flex;align-items:center;justify-content:center;width:84px;height:84px;margin-bottom:20px;border-radius:50%;background:var(--teal-soft);color:var(--ink)}
+.bc-done__sum{width:100%;max-width:520px;margin-top:4px;border:1.5px solid var(--line);border-radius:20px;text-align:left}
+.bc-done__sum div{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.bc-done__sum div:last-child{border-bottom:none}
+.bc-done__sum span{color:var(--muted)}
+.bc-done__sum b{text-align:right}
 
 /* The "book without answering" prompt. It sits in the dialog rather than in the
    scrolling body, so it covers the whole card wherever the list is scrolled. */
@@ -1122,6 +1172,9 @@ p.section-intro{margin-top:28px;font-size:16.5px;line-height:1.75}
 .booking-confirm__text{margin:8px 0 0;color:var(--body);font-size:12.5px;line-height:1.6}
 .booking-confirm__actions{display:flex;gap:10px;margin-top:18px}
 .booking-confirm__actions .btn{flex:1 1 0;justify-content:center;min-height:46px}
+/* Returning to the previous step sits under the two choices at full width so
+   it reads as a deliberate way back, not as a third rival to Book Meeting. */
+.booking-confirm__back{display:flex;width:100%;min-height:44px;margin-top:10px}
 /* The third answer is the quiet one: it ends the whole enquiry rather than
    keeping it alive, so it reads as a link under the two real choices. */
 .booking-confirm__dismiss{display:block;width:100%;margin-top:6px;padding:9px 0 2px;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;line-height:1.5;text-decoration:underline;cursor:pointer}
@@ -1156,19 +1209,39 @@ p.section-intro{margin-top:28px;font-size:16.5px;line-height:1.75}
 .thanks__help{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:12.5px;line-height:1.6;text-align:left}
 .thanks__help a{color:var(--ink);text-decoration:underline}
 
-@media (max-width:760px){
-  .booking-datetime{grid-template-columns:minmax(0,1fr);gap:22px}
-  .booking-slots__list{max-height:210px}
-  .booking-details{grid-template-columns:minmax(0,1fr);gap:22px}
-  .booking-host{padding:0 0 20px;border-right:0;border-bottom:1px solid var(--line-soft)}
+@media (max-width:860px){
+  .bc-modal,.bc-modal.is-open{width:100vw;max-width:100vw;height:100vh;max-height:100vh;margin:0}
+  .bc-modal.is-open{align-items:stretch;padding:0}
+  .bc-modal .profile-modal__panel,.bc-modal.is-open .profile-modal__panel{grid-template-columns:minmax(0,1fr);height:100vh;max-height:100vh;border-radius:0}
+  .bc-side{padding:20px 20px 16px}
+  .bc-side__tri,.bc-side__foot,.bc-side__p,.bc-step__u,.bc-step__val{display:none}
+  .bc-side__title{font-size:22px}
+  .bc-side__len{margin-top:10px}
+  .bc-steps{flex-direction:row;gap:8px;margin-top:14px}
+  .bc-step{grid-template-columns:28px minmax(0,1fr);gap:6px;padding-bottom:0}
+  .bc-step__line{display:none}
+  .bc-step__num{width:28px;height:28px;font-size:13px}
+  .bc-step__t{padding-top:3px;font-size:12.5px}
+  .bc-head,.bc-body,.bc-foot,.bc-error,.bc-fine{padding-left:20px;padding-right:20px}
+  .bc-close{top:16px;right:16px}
+  .bc-title{font-size:22px}
+  .bc-cal,.bc-two,.bc-fmt,.bc-opts{grid-template-columns:minmax(0,1fr)}
+  .bc-sec{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bc-slots{max-height:230px}
+  .bc-card{grid-template-columns:52px minmax(0,1fr) auto;gap:14px;min-height:0;padding:16px}
+  .bc-card__ic{width:52px;height:52px;border-radius:14px}
+  .bc-card h3{font-size:19px}
+  .bc-card--pri{min-height:0}
+  .bc-card--pri h3{font-size:21px}
+  .bc-card__go{width:44px;height:44px}
+  .bc-card--pri .bc-card__go{width:48px;height:48px}
+  .bc-card__go svg{width:22px;height:22px}
 }
 
 @media (max-width:640px){
-  .booking-modal .profile-modal__panel{padding:24px 20px 18px}
-  .booking-modal__title{font-size:22px}
-  .booking-modal__next{flex:1 1 100%;min-height:48px}
-  .booking-modal__back{flex:1 1 100%;min-height:46px}
-  .booking-modal.is-open{align-items:flex-start;overflow:auto}
+  .bc-sec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bc-done__sum div{flex-direction:column;gap:2px}
+  .bc-done__sum b{text-align:left}
   .thanks{padding:36px 0 56px}
   .thanks__card{padding:30px 20px 26px}
   .thanks__title{font-size:22px}

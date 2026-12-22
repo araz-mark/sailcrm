@@ -628,13 +628,21 @@
     }
   });
 
+  /* The booking wizard's "Send an enquiry" card closes its own dialog and calls
+     this to open the contact popup in place, without leaving the page. */
+  window.sialOpenContactModal = open;
+
   /* A click whose target is the dialog itself landed on the backdrop. */
   modal.addEventListener('click', function (event) {
     if (event.target === modal) close();
   });
 
   modal.addEventListener('close', function () {
-    document.body.classList.remove('is-locked');
+    /* The booking dialog may hand over to this popup, so only unlock the page
+       when no dialog is still open. */
+    if (!document.querySelector('dialog[open]')) {
+      document.body.classList.remove('is-locked');
+    }
     /* Hand the focus back to the button that opened the dialog, which is what a
        keyboard user expects after dismissing a modal. */
     if (lastFocus && typeof lastFocus.focus === 'function') {

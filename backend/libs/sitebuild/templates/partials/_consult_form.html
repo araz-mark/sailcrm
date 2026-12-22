@@ -9,10 +9,10 @@
       pushed the card to about twice the height of the hero copy next to it.
 
    2. Button and dialog - a page that sets `consult_modal` gets the button
-      "Submit your question" instead, which opens the same form in a <dialog>.
-      Only the deadline-campaign page (pages/tax-returns.html) opts in, because
-      its card leads with a video and the form underneath it would double the
-      height of the hero.
+      "Submit your question" instead, which opens the same form in the shared
+      <dialog> from base.html. Only the deadline-campaign page
+      (pages/tax-returns.html) opts in, because its card leads with a video and
+      the form underneath it would double the height of the hero.
 
    Either shape posts the same fields to the same CRM intake route as /contact/
    - site.json api.base_url + api.lead_endpoint - so the sector pages and the
@@ -71,10 +71,6 @@
   {% include "partials/_contact_form.html" %}
   {% endif %}
 </div>
-
-{% if consult_modal %}
-{% include "partials/_contact_modal.html" %}
-{% endif %}
 
 {% if consult_video_src %}
 <dialog class="profile-modal video-modal" id="videoModal" aria-labelledby="video-modal-title">

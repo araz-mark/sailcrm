@@ -27,6 +27,10 @@
    query" CTA. It sits after the footer so the dialog is out of the reading
    flow and out of the tab order until it is opened. #}
 {% include "partials/_booking_modal.html" %}
+{# The contact query popup shares the shared contact form and is available on
+   every page so the booking wizard's "Send an enquiry" card can open it
+   without navigating away to /contact/. #}
+{% include "partials/_contact_modal.html" %}
 {% include "partials/_scripts.html" %}
 {# A page's own script, loaded after the shared ones. Same rule as the head
    block: the fee builder's calculator ships only on the page that has it. #}

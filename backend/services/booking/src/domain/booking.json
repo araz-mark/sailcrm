@@ -26,28 +26,32 @@
   },
   "steps": [
     {
-      "id": "sector",
-      "label": "Sector",
-      "title": "Which best describes you?",
-      "help": "Pick the closest match so we bring the right accountant to the call."
-    },
-    {
-      "id": "availability",
-      "label": "Time",
-      "title": "Select a date and time",
-      "help": "Pick a day, then a 30-minute slot. Times are shown in UK time."
+      "id": "time",
+      "label": "Pick a time",
+      "sub": "Choose a day and time",
+      "title": "Pick a day and time",
+      "help": "Choose a time for your free 30-minute call."
     },
     {
       "id": "details",
-      "label": "Details",
-      "title": "Enter your details",
-      "help": "So we know who we are speaking to and how to reach you."
+      "label": "Your details",
+      "sub": "Contact details and how to meet",
+      "title": "Your details",
+      "help": "Tell us how to reach you and how you\u2019d like to meet."
+    },
+    {
+      "id": "about",
+      "label": "About you",
+      "sub": "Your sector and role",
+      "title": "Tell us about you",
+      "help": "Choose your sector and the option that best describes you."
     },
     {
       "id": "questions",
-      "label": "Questions",
-      "title": "A few questions about your work",
-      "help": "So the right accountant joins the call prepared."
+      "label": "A few questions",
+      "sub": "Helps us prepare for your call",
+      "title": "A few quick questions",
+      "help": "Your answers help us prepare for your call."
     }
   ],
   "groups": [

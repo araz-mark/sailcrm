@@ -1,10 +1,10 @@
-{# Contact query popup. One dialog per page, opened by any [data-consult-open]
-   element; handler: website/assets/js/forms.js (its last IIFE). The form it
-   holds is the shared contact form (partials/_contact_form.html), in the DOM at
-   load, so the same lead-submit block above owns submission.
+{# Contact query popup. Rendered once per page from base.html, opened by any
+   [data-consult-open] element or by the booking wizard's "Send an enquiry"
+   card; handler: website/assets/js/forms.js (its last IIFE). The form it holds
+   is the shared contact form (partials/_contact_form.html), in the DOM at load,
+   so the same lead-submit block above owns submission to /public/leads.
 
-   Used by the tax-returns hero card (button + dialog) and the homepage
-   "Switching takes one email" tile. Set before including:
+   Pages may set before including (as index.html does at the top of the file):
      contact_modal_title    - dialog heading, default "Submit your question"
      contact_modal_note     - supporting line under the heading
      contact_modal_form_key - data-form-key, default "free_consultation" #}

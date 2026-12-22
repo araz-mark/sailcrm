@@ -35,37 +35,38 @@ def _row(question_id: str, section: str, values: list, text=None, position: int 
 def test_a_stored_slug_is_labelled_with_the_wording_the_visitor_read() -> None:
     answers, _ = booking_service._answer_evidence(
         "gp-partner",
-        [_row("meeting_objective", "universal", ["switch"])],
+        [_row("current_accountant_status", "universal", ["yes-considering-change"])],
     )
 
-    assert answers[0]["answer_labels"] == ["Discuss switching from my current accountant"]
+    assert answers[0]["answer_labels"] == ["Yes – considering changing"]
     assert answers[0]["section_label"] == "General questions"
     # The slug stays, because that is what reporting queries on.
-    assert answers[0]["answer_values"] == ["switch"]
+    assert answers[0]["answer_values"] == ["yes-considering-change"]
 
 
 def test_a_profession_section_is_titled_and_its_answers_are_labelled() -> None:
     answers, unanswered = booking_service._answer_evidence(
         "gp-practice",
-        [_row("practice_contract_type", "gp-practice", ["gms"])],
+        [_row("practice_role", "gp-practice", ["practice-manager"])],
     )
 
-    assert answers[0]["answer_labels"] == ["General Medical Services (GMS)"]
+    assert answers[0]["answer_labels"] == ["Practice manager"]
     assert answers[0]["section_label"] == "About your practice"
-    # The practice's own wording replaces the universal motivation question, so
-    # it must not be offered back to staff as something the visitor skipped.
-    assert "enquiry_motivation" not in {item["question_id"] for item in unanswered}
-    assert "practice_services" in {item["question_id"] for item in unanswered}
+    # Only this profession's bank is offered back: its own section plus the
+    # universal questions, nothing borrowed from another section.
+    unanswered_ids = {item["question_id"] for item in unanswered}
+    assert "practice_motivation" in unanswered_ids
+    assert "marketing_source" in unanswered_ids
 
 
 def test_an_answered_question_is_not_listed_as_unanswered() -> None:
     _, unanswered = booking_service._answer_evidence(
         "gp-partner",
-        [_row("meeting_objective", "universal", ["switch"], position=3)],
+        [_row("marketing_source", "universal", ["google-website"], position=3)],
     )
 
     ids = {item["question_id"] for item in unanswered}
-    assert "meeting_objective" not in ids
+    assert "marketing_source" not in ids
     assert "current_accountant_status" in ids
     # Order follows the form, so the drawer lists blanks the way the wizard asked.
     assert unanswered[0]["question_id"] == "current_accountant_status"
@@ -147,11 +148,11 @@ def test_the_projection_and_the_staff_models_agree() -> None:
         row["profession"],
         [
             {
-                "question_id": "meeting_objective",
+                "question_id": "current_accountant_status",
                 "section": "universal",
-                "question_label": "What are you hoping to achieve from our initial meeting?",
+                "question_label": "Do you currently have an accountant?",
                 "answer_type": "single",
-                "answer_values": ["switch"],
+                "answer_values": ["yes-considering-change"],
                 "answer_text": None,
                 "position": 0,
             }
@@ -164,11 +165,11 @@ def test_the_projection_and_the_staff_models_agree() -> None:
     assert detail.duration_minutes == 30
     assert detail.qualification["priority"] == "high"
     assert detail.answers[0].answer_labels == [
-        "Discuss switching from my current accountant"
+        "Yes – considering changing"
     ]
     assert detail.answers[0].section_label == "General questions"
     assert {item.question_id for item in detail.unanswered} >= {
-        "current_accountant_status"
+        "marketing_source"
     }
 
     page = ListBookingsResponse(

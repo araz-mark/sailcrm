@@ -44,7 +44,11 @@ DRAFT = {
     "email": "alex@example.com",
     "telephone": "+447700900123",
     "telephone_raw": "07700 900123",
-    "answers": {"meeting_objective": ["switch"], "services_required": ["type2-forms"]},
+    "answers": {
+        "current_accountant_status": ["yes-considering-change"],
+        "marketing_source": ["google-website"],
+        "services_required": ["type2-pension-forms"],
+    },
     "quote_reference": None,
     "source_page": "/salaried-gps/",
     "expires_at": datetime.now(timezone.utc) + timedelta(days=7),
@@ -278,8 +282,9 @@ async def test_answers_are_read_from_the_draft_not_the_request() -> None:
     await service.confirm(_payload(), token="draft-token")
 
     assert service.persisted["answers"] == {
-        "meeting_objective": ["switch"],
-        "services_required": ["type2-forms"],
+        "current_accountant_status": ["yes-considering-change"],
+        "marketing_source": ["google-website"],
+        "services_required": ["type2-pension-forms"],
     }
     assert service.persisted["questions_skipped"] is False
 

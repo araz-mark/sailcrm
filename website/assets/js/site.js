@@ -12,22 +12,42 @@
   });
 
   /* Medics Money reviews widget --------------------------------------- */
+  /* The Medics Money script only writes into #mmreviews (the id is baked
+     into the remote file), so the proof-strip badge mirrors the footer's
+     DOM once the widget arrives. One script and one request feed both
+     badges, keeping the review count in step everywhere it appears. */
   var mount = document.getElementById('mmreviews');
   if (!mount) return;
 
-  function decorate() {
-    var link = mount.querySelector('a');
+  var mirrors = document.querySelectorAll('[data-mmreviews-mirror]');
+
+  function decorate(el) {
+    var link = el.querySelector('a');
     if (!link) return;
     link.setAttribute('rel', 'noopener');
     var text = (link.textContent || '').replace(/\s+/g, ' ').trim();
     if (text) link.setAttribute('aria-label', 'Read our ' + text + ' on Medics Money');
   }
 
+  function mirror() {
+    var link = mount.querySelector('a');
+    if (!link || (' ' + link.className + ' ').indexOf(' mmedic-review-widget ') === -1) return;
+    var html = mount.innerHTML;
+    Array.prototype.forEach.call(mirrors, function (el) {
+      if (el.getAttribute('data-mm-synced') === 'true') return;
+      el.innerHTML = html;
+      el.setAttribute('data-mm-synced', 'true');
+    });
+    decorate(mount);
+    Array.prototype.forEach.call(mirrors, decorate);
+  }
+
   try {
-    new MutationObserver(decorate).observe(mount, { childList: true, subtree: true });
+    new MutationObserver(mirror).observe(mount, { childList: true, subtree: true });
   } catch (err) {
     /* Older browsers: the fallback link below still works. */
   }
+  mirror();
 
   var script = document.createElement('script');
   script.src = 'https://connect.medicsmoney.co.uk/reviews/js/da1813ba-9e30-5f2d-944b-afe7284e1432';
