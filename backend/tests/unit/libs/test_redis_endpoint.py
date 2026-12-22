@@ -25,6 +25,15 @@ def _config(url: str, ssl: bool, cert_reqs: str = "none") -> SimpleNamespace:
     return SimpleNamespace(redis_url=url, ssl=ssl, ssl_cert_reqs=cert_reqs)
 
 
+def test_upstash_host_requires_tls_even_with_flag_unset() -> None:
+    # Upstash port 6379 closes plaintext sockets, so the host alone selects TLS.
+    cfg = _config("redis://default:pw@eager-weevil.upstash.io:6379/0", False)
+
+    assert uses_tls(cfg) is True
+    assert endpoint_url(cfg) == "rediss://default:pw@eager-weevil.upstash.io:6379/0"
+    assert connection_kwargs(cfg)["ssl_cert_reqs"] == "none"
+
+
 def test_plain_scheme_is_upgraded_when_ssl_is_on() -> None:
     cfg = _config("redis://default:pw@db.upstash.io:6379/0", True)
 
